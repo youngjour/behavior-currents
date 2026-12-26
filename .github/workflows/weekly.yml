@@ -1,17 +1,13 @@
-# The weekly summary — **enabled** in 0U (U9).
+# The weekly summary.
+#
+# ★ **Manual only in this repository** (issue #1, R0). The `schedule:` trigger
+# this file carried in urban-currents was removed before the history was ever
+# pushed here: nothing runs until a person presses the button. Comments below
+# that describe a cron slot describe the service this code was copied from.
 #
 # Seven days of outcomes, spend and sends, in one mail. It is cheap and
 # stateless — reads `content/runs_log/`, writes nothing — so it needs neither
 # the embedding model nor write permission.
-#
-# Turned on for two reasons and the second is the real one:
-#
-#   1. the summary itself, once a provider exists;
-#   2. **it is a heartbeat.** Everything else in this repository only notices a
-#      problem when the pipeline runs. If the daily schedule stops firing —
-#      GitHub disables schedules on repositories with 60 days of no activity,
-#      and the scheduler comparison in 0k could not establish whether the bot's
-#      own commits reset that clock — there is nothing to notice it with.
 #
 # Because `deliver.backend` is `file`, the mail reaches nobody. So the signal
 # is **the job's own outcome**: `uc weekly --send` now exits non-zero when the
@@ -22,11 +18,6 @@ name: weekly
 
 on:
   workflow_dispatch:
-
-  # 07:00 KST Monday = 22:00 UTC Sunday. After the daily run, so the week it
-  # summarises includes the morning it is sent.
-  schedule:
-    - cron: "0 22 * * 0"
 
 permissions:
   contents: read
@@ -56,25 +47,8 @@ jobs:
       # count seven JSON files would be four minutes for nothing.
       - run: uv sync --frozen
 
-      # ★ 1P: `deliver.backend` is `smtp` (Resend) since 2026-10-05, so this
-      # should now go **green** by actually mailing `UC_ALERT_RECIPIENT`. A red
-      # Sunday from here on means the send did not land — a missing secret
-      # (named in the log), or Resend refusing it. It is also the path used
-      # to send 1P's one real verification mail, by `workflow_dispatch`.
-      #
-      # Before 1P, with `deliver.backend: file`, this wrote an .eml into the
-      # runner's filesystem and the runner was then destroyed. **So this step
-      # was expected to fail every Sunday until a provider was chosen**, and
-      # that was the design: `uc weekly --send` now
-      # exits non-zero when the send reached nobody (0U, U9), GitHub mails the
-      # owner when a scheduled workflow fails, and that mail is currently the
-      # only route by which "this repository's cron is still alive" arrives in
-      # a person's inbox. The checklist in OPERATIONS.md sets the backend last;
-      # when it is set, this goes green and starts meaning something else.
-      #
-      # The summary is written into the job page either way, so a red run is
-      # still readable — `pipefail` keeps the command's exit code rather than
-      # `tee`'s.
+      # `deliver.backend` is `file` here (issue #1, R0), so a manual run writes an
+      # .eml into the runner, reaches nobody, and goes red saying so.
       - name: Send the summary
         env:
           UC_SMTP_USER: ${{ secrets.UC_SMTP_USER }}

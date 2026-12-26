@@ -1,14 +1,9 @@
-# The daily run — **enabled** since 2026-08-19 (commit 478c187, a pre-0W
-# SHA: `prompts/` was removed from the history in 0W and every hash before
-# that point changed).
+# The daily run.
 #
-# The `schedule:` block below is live and fires at 21:00 UTC. It was turned on
-# after the checklist in docs/OPERATIONS.md §"Turning the schedule on", which is
-# ordered so that nothing can reach a stranger before someone has read what it
-# would have said. That ordering still holds. Since 1P `deliver.backend` is
-# `smtp` (Resend), which reaches **one operator address** for alerts; the issue
-# itself goes to nobody until `UC_PREVIEW_RECIPIENT` exists, and on 2026-10-05
-# it does not (see the alerting step below, 0U U2, and 1P).
+# ★ **Manual only in this repository** (issue #1, R0). The `schedule:` trigger
+# this file carried in urban-currents was removed before the history was ever
+# pushed here: nothing runs until a person presses the button. Comments below
+# that describe a cron slot describe the service this code was copied from.
 #
 # Why this file exists before it runs: a scheduler that is written the day it is
 # needed is written under time pressure, and the parts that get skipped are the
@@ -35,37 +30,10 @@ on:
         default: false
         type: boolean
 
-  # ENABLED 2026-08-19 (commit 478c187, pre-0W SHA), after working through the checklist in
-  # docs/OPERATIONS.md — which is ordered so that nothing can reach a stranger
-  # before a person has read what it would have said. **Read it again before
-  # turning this off or changing the hour**: the ordering is the safeguard, not
-  # the comment, and the deadman job (09:00 UTC) will go red 36 hours after the
-  # last run-log row whether the schedule was disabled on purpose or not.
-  #
-  # 06:00 KST = 21:00 UTC the previous day. GitHub's scheduler is best-effort
-  # and routinely runs late under load.
-  #
-  # ★ That used to be described here as costing nothing, and on 2026-08-26 it
-  # cost a day. This slot is three hours from midnight UTC; the 08-26 run
-  # started at about 00:35 on 08-27, dated itself from the clock, and published
-  # an 08-27 issue. The reassurance was not wrong about the seven-day window, it
-  # simply never did the arithmetic on the three hours of headroom the hour
-  # itself leaves — and `uc catch-up` did not in fact retry "anything missed",
-  # only days that had left a row behind.
-  #
-  # Both are fixed rather than worked around, so the hour did not need to move:
-  # the run is dated from the slot (see "Resolve the issue date" below), and
-  # catch-up walks the calendar. **If this hour changes, change
-  # `daily.slot_hour_utc` in `config/pipeline.yaml` and `SLOT_HOUR_UTC` below in
-  # the same commit** — `tests/test_slot_date.py` checks all three agree.
-  #
-  # A cron that never fires is caught by a missing run-log row, not by anybody
-  # noticing the mail did not arrive — and since the 08-26 batch `deadman.yml`
-  # looks for gaps behind the newest row as well as for the newest row's age.
-  #
-  schedule:
-    - cron: "0 21 * * *"
-    
+  # No `schedule:` (issue #1, R0). When one is added, its hour must equal
+  # `daily.slot_hour_utc` in `config/pipeline.yaml` and `SLOT_HOUR_UTC` below;
+  # `tests/test_slot_date.py` pins those two and asserts there is no cron.
+
 # One run at a time, and a queued run waits rather than cancels: the pipeline
 # holds its own file lock, and a cancelled job would leave that lock behind for
 # the stale-reclaim path to clean up later. Belt and braces, cheaply.
@@ -88,10 +56,9 @@ jobs:
       # silence and left us guessing where the time went (hotfix 2, H5-3).
       PYTHONUNBUFFERED: "1"
 
-      # ★ The hour of the `cron:` slot above, in UTC, and the same number as
-      # `daily.slot_hour_utc` in `config/pipeline.yaml`. Three copies of one
-      # fact is two too many, so `tests/test_slot_date.py` reads all three out
-      # of the files and fails if they disagree.
+      # ★ The hour a run's date is resolved against, in UTC, and the same number
+      # as `daily.slot_hour_utc` in `config/pipeline.yaml`. `tests/test_slot_date.py`
+      # reads both out of the files and fails if they disagree.
       #
       # It is here rather than only in config because the last step in this job
       # runs under `always()` — including when the install never finished, which

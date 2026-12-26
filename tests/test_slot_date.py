@@ -101,7 +101,7 @@ def test_the_hour_comes_from_config_when_it_is_not_passed(repo):
 
 
 # --------------------------------------------------------------------------
-# The hour is written down three times. It must be the same number.
+# The hour is written down twice. It must be the same number.
 # --------------------------------------------------------------------------
 
 
@@ -109,28 +109,27 @@ def _daily_yml() -> str:
     return (ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8")
 
 
-def test_the_cron_the_config_and_the_workflow_env_agree():
-    """Three copies of one fact, pinned.
+def test_the_config_and_the_workflow_env_agree():
+    """Two copies of one fact, pinned.
 
-    `config/pipeline.yaml` holds it for the pipeline, `daily.yml`'s `cron:` is
-    the thing itself, and `SLOT_HOUR_UTC` in the same file exists for the
-    `always()` step that has to work when the install did not. Nothing stops
-    someone moving the cron and leaving the other two behind — except this.
+    `config/pipeline.yaml` holds it for the pipeline, and `SLOT_HOUR_UTC` in
+    `daily.yml` exists for the `always()` step that has to work when the install
+    did not. The third copy was the `cron:` itself, and this repository has none
+    (issue #1, R0) — asserted here, so that whoever adds one is sent back to
+    this test to pin its hour with the other two.
     """
     workflow = yaml.safe_load(_daily_yml())
     # `on` is parsed as the boolean True by YAML 1.1, which is why it is fetched
     # this way rather than by name.
     triggers = workflow.get("on", workflow.get(True))
-    crons = [entry["cron"] for entry in triggers["schedule"]]
-    assert len(crons) == 1, crons
-    cron_hour = int(crons[0].split()[1])
+    assert "schedule" not in triggers
 
     env_hour = int(workflow["jobs"]["daily"]["env"]["SLOT_HOUR_UTC"])
 
     config = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text(encoding="utf-8"))
     config_hour = int(config["daily"]["slot_hour_utc"])
 
-    assert cron_hour == env_hour == config_hour
+    assert env_hour == config_hour
 
 
 def test_the_workflow_passes_a_date_rather_than_letting_the_clock_decide():

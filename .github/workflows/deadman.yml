@@ -1,5 +1,10 @@
 # The dead man's handle (phase 0U, U9).
 #
+# ★ **Manual only in this repository** (issue #1, R0). The `schedule:` trigger
+# this file carried in urban-currents was removed before the history was ever
+# pushed here: nothing runs until a person presses the button. Comments below
+# that describe a cron slot describe the service this code was copied from.
+#
 # Every other alarm in this repository is inside the pipeline, which means every
 # alarm depends on the pipeline running. The failure this exists for is the one
 # where it does not run at all:
@@ -39,16 +44,10 @@
 # recent the last entry is** — the freshness question is not a weaker version of
 # the completeness question, it is a different one, and no threshold on the
 # first can answer the second.
-#
-# It runs at 09:00 UTC, twelve hours off the daily's 21:00. Two jobs on the same
-# cron die together and a watchdog that dies with the thing it watches is
-# decoration.
 name: deadman
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 9 * * *"
 
 permissions:
   contents: read

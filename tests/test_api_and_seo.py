@@ -50,6 +50,8 @@ from pipeline.render.site import (
     item_index,
 )
 
+BASE = "https://example.org/urban-currents"
+
 DAY = date(2026, 8, 18)
 QUIET = date(2026, 8, 17)
 FILLED = date(2026, 8, 16)
@@ -93,7 +95,9 @@ def _issue(d, keys, *, backfilled=False, headline=True) -> Issue:
 
 
 @pytest.fixture
-def built(repo):
+def built(repo, configure):
+    # A deployed sub-path, stated here: the committed `site.base_url` is empty.
+    configure({"site.base_url": BASE})
     return _build_all()
 
 
@@ -553,23 +557,22 @@ def test_the_page_does_not_claim_the_pipeline_skips_weekends(built):
     assert "seven days a week" in text
 
 
-def test_the_cron_and_the_sentence_agree():
-    """Pinned against the workflow rather than against a remembered fact."""
+def test_no_workflow_runs_on_a_schedule():
+    """Issue #1, R0: nothing here runs until a person starts it.
+
+    Read from the real checkout, not `paths.ROOT`: that is monkeypatched to a
+    temporary tree by the `repo` fixture and carries no workflows.
+    """
     import yaml
 
-    # The real checkout, not `paths.ROOT`: that is monkeypatched to a temporary
-    # tree by the `repo` fixture and carries no workflows.
     real_root = pathlib.Path(__file__).resolve().parent.parent
-    workflow = yaml.safe_load(
-        (real_root / ".github/workflows/daily.yml").read_text(encoding="utf-8")
-    )
-    triggers = workflow.get("on", workflow.get(True))
-    days_of_week = [entry["cron"].split()[4] for entry in triggers["schedule"]]
-
-    assert days_of_week == ["*"], (
-        "the daily cron restricts the day of the week, so the home page's "
-        "'seven days a week' has stopped being true"
-    )
+    workflows = sorted((real_root / ".github/workflows").glob("*.y*ml"))
+    assert workflows
+    for path in workflows:
+        workflow = yaml.safe_load(path.read_text(encoding="utf-8"))
+        # `on` is parsed as the boolean True by YAML 1.1.
+        triggers = workflow.get("on", workflow.get(True))
+        assert "schedule" not in triggers, path.name
 
 
 def test_the_page_says_what_the_selection_is_for(built):

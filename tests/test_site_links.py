@@ -154,17 +154,18 @@ def test_links_stay_relative_without_a_base_url(repo, monkeypatch):
     assert not [h for h in hrefs if h.startswith(("http://", "https://"))]
 
 
-def test_the_feed_is_absolute_under_a_base_url(repo):
+def test_the_feed_is_absolute_under_a_base_url(repo, configure):
     """And with a domain, the feed must be absolute — it is read elsewhere.
 
     A relative `href` in a feed resolves against whatever reader is displaying
     it, which is not this site (0X, X2/X3).
     """
+    base = "https://example.org/urban-currents"
+    configure({"site.base_url": base})
     _seed(repo)
     build_site()
     feed = (paths.ROOT / "site" / "feed.xml").read_text(encoding="utf-8")
 
-    base = "https://latentpublics.com/urban-currents"
     assert f'href="{base}/issues/2026-08-12.html"' in feed
     assert f'<link rel="self" href="{base}/feed.xml"/>' in feed
     entry_links = re.findall(r'<link href="([^"]+)"/>', feed)

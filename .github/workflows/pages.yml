@@ -35,6 +35,9 @@
 # The failure is already loud in three other places (the red job, the alert,
 # and `deadman.yml`); adding a fourth by silently reshaping the site would make
 # it less clear, not more.
+#
+# This file never had a `schedule:`. `workflow_run` follows `daily`, and in this
+# repository `daily` only runs when a person dispatches it (issue #1, R0).
 name: pages
 
 on:

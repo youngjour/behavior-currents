@@ -37,9 +37,8 @@ import pytest
 def no_real_mail(monkeypatch):
     """No test may open an SMTP connection, whatever the environment holds.
 
-    ★ 1P. `config/pipeline.yaml` says `deliver.backend: smtp` now, and the
-    real config is what most tests read. Until then "the default sends
-    nothing" was the protection; now it is credentials being absent, and a
+    ★ 1P. The real config is what most tests read, and some tests select
+    `smtp` on purpose. What protects those is credentials being absent, and a
     developer's `.env` with `UC_SMTP_*` in it would have turned the suite into
     a mailer aimed at `UC_ALERT_RECIPIENT`. Two layers, because either alone
     has a gap: the variables are cleared (but `load_env()` may re-read
@@ -83,6 +82,34 @@ def repo(tmp_path: Path, monkeypatch):
     paths.ensure_dirs()
     yield tmp_path
     config.reset_caches()
+
+
+@pytest.fixture()
+def configure(repo):
+    """Set dotted keys in the throwaway copy of `config/pipeline.yaml`.
+
+    For tests about behaviour the committed config does not select — SMTP
+    delivery, a deployed base URL. They state what they need instead of
+    inheriting it from whatever the service happens to be set to.
+    """
+    import yaml
+
+    from pipeline import config
+
+    path = repo / "config" / "pipeline.yaml"
+
+    def _set(values: dict) -> None:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for dotted, value in values.items():
+            *parents, leaf = dotted.split(".")
+            node = data
+            for key in parents:
+                node = node[key]
+            node[leaf] = value
+        path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+        config.reset_caches()
+
+    return _set
 
 
 @pytest.fixture()

@@ -397,37 +397,14 @@ daily:
   smoke_summaries: 3
 
 deliver:
-  # `smtp` since 1P (2026-10-05), through Resend. Before that it was `file`,
-  # which writes an .eml into the runner and sends nothing — and through
-  # 2026-09-17..27, eleven days of arXiv refusing every request, the third-day
-  # alert was decided on 09-19, written into a runner, and destroyed with it.
-  #
-  # **What this switch turns on is operator mail only**, and that is checked,
-  # not assumed. Two independent recipient switches sit behind it:
-  #   - failure/silence/weekly alerts go to `UC_ALERT_RECIPIENT` — one address;
-  #   - the issue itself goes to `UC_PREVIEW_RECIPIENT` — one address, and on
-  #     2026-10-05 that secret does not exist, so `deliver()` returns
-  #     `no_recipients` and sends nothing.
-  # There is no subscriber list. A pipeline that can mail strangers by
-  # accident is not a pipeline anyone should leave running unattended; adding
-  # `UC_PREVIEW_RECIPIENT` is the step that starts reader mail, and it is a
-  # separate decision.
-  #
-  # `smtp` needs UC_SMTP_USER and UC_SMTP_PASSWORD in the environment plus a
-  # host here. If any of the three is missing the backend falls back to `file`
-  # and **says which** — on stderr, in the send result, and in `uc status` —
-  # because a missing password should cost a send, not a day, and must not
-  # look like alerting is on.
-  backend: smtp
-  # Must be an address on a domain verified in Resend (`send.latentpublics.com`).
-  # There is no fallback to the SMTP user name any more; see SmtpBackend.
-  sender: "Urban Currents <no-reply@send.latentpublics.com>"
+  # `file` writes an `.eml` under `runs/` and sends nothing to anybody (issue #1,
+  # R0). urban-currents delivers through a mail provider; neither its sender nor
+  # its host is inherited here. How this service sends is a separate decision,
+  # and until it is made `sender` is absent and `smtp.host` is null, so that
+  # selecting `smtp` by accident falls back to `file` and says so.
+  backend: file
   smtp:
-    # Resend: smtp.resend.com, 587 with STARTTLS (465/2465 are implicit TLS,
-    # which `SmtpBackend` does not speak). The **user name is the literal
-    # string `resend`** — not an email address; putting an address in
-    # UC_SMTP_USER fails authentication. The password is a Resend API key.
-    host: smtp.resend.com
+    host: null
     port: 587
 
   # RFC 8058 one-click needs an endpoint, and there is no domain yet. Left null
@@ -438,41 +415,14 @@ deliver:
   unsubscribe_mailto: null
 
 site:
-  # The address, decided (phase 0X). The organisation's domain is attached to
-  # `latentpublics.github.io`, and this repository deploys into a **sub-path**
-  # of it. No custom domain is set on this repository: setting one would take
-  # `latentpublics.com` for this project alone and push the organisation site
-  # off it.
-  #
-  # The sub-path is the part that has to be got right. Absolute URLs are used
-  # only where the format demands them — the feed is read on other sites, and
-  # `<loc>` in a sitemap is required by the protocol to be a full URL. Links
-  # between pages stay relative, so the built site still opens from the
-  # filesystem, which is how it is reviewed.
-  base_url: "https://latentpublics.com/urban-currents"
+  # Empty until there is a domain (issue #1, R0). An absolute URL invented before
+  # the address exists is a link to nowhere, so everything stays relative and the
+  # built site opens from the filesystem.
+  base_url: ""
 
-  # ★ CORS, **measured after a deploy, never assumed** (Launch A, A1-2).
-  #
-  # The batch that added the API expected GitHub Pages not to send an
-  # `Access-Control-Allow-Origin` header, which would have made the raw
-  # repository files the only address a browser could use. Measured on
-  # 2026-08-24 against the live deploy, that is wrong: Pages sends `*`, and so
-  # does `raw.githubusercontent.com`. The difference that does exist is the
-  # content type and the preflight, and those are what the sentence below says.
-  #
-  # This is prose on a published page, so it is English and it is here rather
-  # than in the template: a claim about somebody else's HTTP behaviour has to be
-  # re-measured when the host changes, and a value in config is a thing you can
-  # see is stale. Re-measure with:
-  #   curl -sSI https://latentpublics.com/urban-currents/api/index.json
-  cors_note: >-
-    Measured on 2026-08-24: this address answers with
-    Access-Control-Allow-Origin *, so a browser on any origin may read it.
-    The same files under raw.githubusercontent.com do too, but arrive as
-    text/plain rather than application/json, and the repository layout is not
-    part of the promise below — prefer these addresses. Only simple requests
-    work: a preflight (OPTIONS) is answered 405, so send a plain GET and do
-    not add custom headers.
+  # A sentence about the host's CORS behaviour, printed on the API page. It is a
+  # measurement of a live deploy, and there is no deploy to measure.
+  cors_note: ""
 
   # ★ One switch for "is this thing public yet" (phase 0X, X5).
   #
@@ -486,8 +436,8 @@ site:
   # or the reverse — and this project has met that shape often enough to stop
   # building it. `tests/test_publish_switch.py` pins both directions.
   #
-  # G5 flips this line and nothing else.
-  published: true
+  # False here: a service still being built is not indexed (issue #1, R0).
+  published: false
 
   # ★ How many recent days are still filling in (phase 0Z, Z2).
   #

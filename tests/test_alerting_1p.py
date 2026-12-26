@@ -1,7 +1,9 @@
 """Alerting reaches a person (phase 1P).
 
-`deliver.backend` is `smtp` now (Resend). What is pinned here is everything a
-switch like that could get wrong without anybody noticing:
+The committed config selects `file` and names no sender or host (issue #1, R0).
+The SMTP path is still in the code, so the tests about it configure it
+themselves. What is pinned is everything that switch could get wrong without
+anybody noticing:
 
 - the fallback to `file` when a secret is missing is **said**, not silent;
 - the From is the configured sender, never the SMTP user name (`resend`);
@@ -24,8 +26,16 @@ DAY = date(2026, 10, 5)
 FAKE_PASSWORD = "re_FAKE0000000000000000000000000000"
 
 
+SENDER = "Test Sender <no-reply@example.org>"
+
+
 @pytest.fixture
-def smtp_env(repo, monkeypatch):
+def smtp_env(repo, configure, monkeypatch):
+    configure({
+        "deliver.backend": "smtp",
+        "deliver.sender": SENDER,
+        "deliver.smtp.host": "smtp.example.org",
+    })
     monkeypatch.setenv("UC_SMTP_USER", "resend")
     monkeypatch.setenv("UC_SMTP_PASSWORD", FAKE_PASSWORD)
     return repo
@@ -84,14 +94,13 @@ def fake_smtp(monkeypatch):
 # --------------------------------------------------------------------------
 
 
-def test_the_committed_config_is_resend(repo):
+def test_the_committed_config_sends_nowhere(repo):
     from pipeline.config import cfg
 
-    assert cfg("deliver.backend") == "smtp"
-    assert cfg("deliver.smtp.host") == "smtp.resend.com"
-    assert int(cfg("deliver.smtp.port")) == 587
-    assert cfg("deliver.sender").endswith("@send.latentpublics.com>")
-    # Untouched, on purpose (1P, "하지 않을 것" 6).
+    assert cfg("deliver.backend") == "file"
+    # Nothing inherited from the service this was copied from.
+    assert cfg("deliver.smtp.host") is None
+    assert cfg("deliver.sender") is None
     assert cfg("deliver.unsubscribe_url") is None
     assert cfg("deliver.unsubscribe_mailto") is None
 
@@ -151,7 +160,7 @@ def test_from_is_the_configured_sender_not_the_user_name(smtp_env, fake_smtp):
 
     SmtpBackend().send(_message())
     (email,) = fake_smtp.sent
-    assert email["From"] == "Urban Currents <no-reply@send.latentpublics.com>"
+    assert email["From"] == SENDER
     assert email["From"] != "resend"
 
 
