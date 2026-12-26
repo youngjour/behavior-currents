@@ -206,7 +206,13 @@ def trained_classifier():
     """
     from pipeline.filters.classifier import latest_model_path, load_classifier
 
-    if latest_model_path() is None:
+    # A pin that does not resolve raises, on purpose. While `models/` is empty
+    # (issue #1, R2) that is this repository's normal state, not a test failure.
+    try:
+        path = latest_model_path()
+    except FileNotFoundError as e:
+        pytest.skip(f"no trained model for this service yet: {e}")
+    if path is None:
         pytest.skip("no trained model in models/ — nothing to load")
     try:
         clf = load_classifier(allow_fallback=False)

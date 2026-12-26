@@ -232,6 +232,9 @@ def test_model_version_is_pinned_not_inferred(repo, monkeypatch):
     from pipeline.filters import classifier as clf_mod
     from pipeline.paths import MODELS
 
+    # The module copied `MODELS` at import, so without this the lookup reads the
+    # real `models/` and the stubs below are never what is found.
+    monkeypatch.setattr(clf_mod, "MODELS", MODELS)
     MODELS.mkdir(parents=True, exist_ok=True)
     for name in ("clf-v1-2026-08-13", "clf-v2-2026-08-13", "clf-v3-2026-08-13"):
         (MODELS / f"{name}.joblib").write_bytes(b"stub")
