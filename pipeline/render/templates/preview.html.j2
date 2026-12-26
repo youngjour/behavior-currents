@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Urban Currents — {{ issue.date }}</title>
+<title>Behavior Currents — {{ issue.date }}</title>
 <style>
 {{ css }}
 </style>
@@ -13,7 +13,7 @@
 <body>
 <main class="uc-issue" data-date="{{ issue.date }}" data-run-id="{{ issue.run_id }}">
   <header class="uc-issue__masthead">
-    <h1 class="uc-issue__title">Urban Currents</h1>
+    <h1 class="uc-issue__title">Behavior Currents</h1>
     <p class="uc-issue__date">{{ issue.date }}</p>
   </header>
 
@@ -65,7 +65,7 @@
     </p>
     <p class="uc-headline__line">
       {%- if issue.is_quiet -%}
-      a quiet day in urban data science
+      a quiet day in behavior-based architectural and urban research
       {%- elif not issue.has_headline -%}
       nothing cleared the headline bar today — the day's papers are below
       {%- else -%}

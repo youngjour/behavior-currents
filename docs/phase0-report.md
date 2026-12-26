@@ -1,3 +1,5 @@
+> This is the Phase 0 record of urban-currents. None of these figures describe this service (behavior-currents).
+
 # Urban Currents — Phase 0 report
 
 Generated 2026-10-06T02:58:32+00:00 by `uc report`. Every figure below is computed from files in this repository; anything not measured says so.

@@ -1,67 +1,44 @@
-# Urban Currents — working conventions
+# Behavior Currents — working conventions
 
-Read `docs/PRD-phase0.md` before changing pipeline behaviour. The PRD is the
-specification; if something in it looks wrong, record the problem rather than
-editing the document.
+This code was copied, history included, from `latentpublics/urban-currents` at
+`01f57b2f`. That repository is a separate service that is still running: **read
+it, never write to it** — no commits, pull requests or issues.
+
+`docs/PRD-phase0.md` is the specification of *that* service. It still explains
+why the pipeline behaves as it does, so read it before changing pipeline
+behaviour, but its subject, sources and thresholds are not decisions about this
+one. The scope of this service is not defined yet (issue #2).
+
+The package is still called `urban-currents` and the command is still `uc`, on
+purpose. Renaming them is separate work.
+
+## Where the working record goes
+
+**Here, in public.** There is no private notes repository.
+
+- **Directives are issues.** Read the issue, and the comments on it, first.
+- **Reports are pull request bodies**: what changed, what was measured and over
+  what population, what was left alone and why.
+- **What is left over becomes a new issue**, not a line in a report.
+- There is no `prompts/` directory. Do not create one.
+
+Everything written here is read by strangers. Do not put secrets, personal data
+or unfinished judgements about named people in an issue, a pull request or a
+commit message.
+
+Comments in the code cite batches ("0Q", "1P") and `D`-numbers. Those refer to
+the urban-currents working record, which is not public; the comment is meant to
+stand on its own. Commit SHAs quoted from before that repository's history was
+rewritten no longer resolve.
 
 ## Standing rules
 
 - **English for anything published or executed.** Code, comments, docstrings,
   identifiers, commit messages, `README.md`, render templates, and everything
-  under `content/`.
-  **Korean is allowed for internal working documents** — everything under
-  `prompts/`, and `docs/PRD-phase0.md`, which is the specification and has been
-  Korean and committed since the first milestone. The line is what a reader
-  outside the project sees, not what language a thought arrived in.
-
-  `docs/` no longer holds analysis or decision notes. Since G4b it holds five
-  files and nothing else: the specification (`PRD-phase0.md`), the generated
-  report (`phase0-report.md`), the phase 0 ledger (`phase0-ledger.md`), and the
-  two operations manuals (`OPERATIONS.md`, `OPERATIONS.ko.md`). `README.md` has
-  described `docs/` that way for a long time; G4b made the description true.
-
-## Where the working record goes
-
-**`latentpublics/urban-currents-notes`, private.** It holds `prompts/` — the
-directives, the completion reports and `DECISIONS.md` — and the fourteen
-analysis, review and decision documents that used to sit in `docs/`.
-
-Neither appears in this repository's history. `prompts/` was removed in 0W and
-the fourteen documents in G4b, both with `git filter-repo`, before this
-repository was made public. The notes repository was built by the mirror of the
-same operation, so those documents kept their history: `git log` on any of them
-still reaches the batch that wrote it.
-
-This is a decision about audience, not a demotion. The record names people,
-quotes unfinished judgements and discusses third parties, and it remains the
-only account of why the code is the way it is. `CLAUDE.md` once argued the
-opposite — that keeping analysis out of git risked losing it, because *"a
-re-clone would have lost them"*. That worry was right and is answered rather
-than abandoned: the documents are still in git, still versioned, still
-recoverable by clone, in a repository whose audience is the project.
-
-The habit is unchanged:
-
-- Read the directive in `prompts/`, work, and **write the completion report to
-  `prompts/reports/`** as a file, as before.
-- Continue the `D`-number sequence in `prompts/reports/DECISIONS.md`.
-- Expect `git status` to show nothing for any of it. `.gitignore` excludes
-  `prompts/` wholesale, and a commit that adds a file under it is a mistake.
-- Do **not** point at either repository's private files from anything that is
-  committed here. `docs/`, `README.md` and code comments are read by people who
-  will not have them; cite the batch ("0Q") and restate the fact and its
-  denominator instead of linking a path. Numbers and populations always survive
-  the move — dropping them is what the pointer was worth. G4b rewrote sixteen
-  such pointers that way, in workflow comments, the operations manuals, the
-  ledger and one collector docstring.
-- Two scripts still write into `docs/` — `repo_link_audit.py` and
-  `journals_rebuild_review_render.py`. Their output is gitignored, because a
-  re-run would otherwise put a deliberately removed document back into a public
-  repository.
-
-Commit SHAs quoted in documents written before 0W or G4b refer to a pre-rewrite
-history and no longer resolve. They are left in place with a note rather than
-deleted: evidence that has become unreachable is still evidence that existed.
+  under `content/`. Issues and pull requests may be in Korean, and so are
+  `docs/PRD-phase0.md`, `docs/phase0-ledger.md` and `docs/OPERATIONS.ko.md`.
+- **Nothing runs on a schedule.** Workflows are `workflow_dispatch` only until an
+  issue decides otherwise; a test asserts it.
 - **`content/` is pipeline output. Never hand-edit it.** That includes
   `content/items/`, `content/issues/`, `content/entities/`, and
   `content/graph/edges.jsonl`. To change what is in there, change the stage that

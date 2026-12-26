@@ -76,7 +76,7 @@ def render_text(
     )
 
     out: list[str] = []
-    out.append("URBAN CURRENTS")
+    out.append("BEHAVIOR CURRENTS")
     out.append(str(issue.date))
     if issue.covers_from and issue.covers_to:
         out.append(f"covering work published {issue.covers_from} to {issue.covers_to}")
@@ -109,7 +109,7 @@ def render_text(
     # item cleared the headline bar", and printing "a quiet day" over nine
     # papers is what that confusion looked like to a reader.
     if issue.is_quiet:
-        out.append(_wrap("A quiet day in urban data science."))
+        out.append(_wrap("A quiet day in behavior-based architectural and urban research."))
     elif issue.headline.line:
         out.append(_wrap(issue.headline.line))
     else:

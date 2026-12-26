@@ -668,13 +668,13 @@ def email_subject(issue: Issue) -> str:
     # `is_quiet` counts what was published; the stored `quiet_day` answers a
     # different question and is wrong on two published days (0Z, Z1).
     if issue.is_quiet:
-        return f"Urban Currents {issue.date} — a quiet day"
+        return f"Behavior Currents {issue.date} — a quiet day"
     line = (issue.headline.line or "").strip()
     head = line.split(". ")[0].rstrip(".")
     if len(head) > 60:
         head = head[:60].rsplit(" ", 1)[0] + "…"
     n = len(issue.items)
-    return f"Urban Currents {issue.date} — {n} papers" + (f": {head}" if head else "")
+    return f"Behavior Currents {issue.date} — {n} papers" + (f": {head}" if head else "")
 
 
 def write_email(

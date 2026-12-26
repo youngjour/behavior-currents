@@ -320,7 +320,7 @@ def test_a_day_with_no_headline_still_shows_every_card(repo):
     html = render_issue(_issue_with([item], quiet=True), [item])
 
     # The day had an item, so it is not quiet however the flag reads.
-    assert "a quiet day in urban data science" not in html
+    assert "a quiet day in behavior-based architectural and urban research" not in html
     assert "nothing cleared the headline bar" in html
     assert "uc-headline--unranked" in html
 
@@ -334,7 +334,7 @@ def test_a_day_with_no_items_renders_the_quiet_line(repo):
     """The other half: when the day really did publish nothing, it says so."""
     html = render_issue(_issue_with([], quiet=True), [])
 
-    assert "a quiet day in urban data science" in html
+    assert "a quiet day in behavior-based architectural and urban research" in html
     assert "uc-headline--quiet" in html
 
 

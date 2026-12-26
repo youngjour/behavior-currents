@@ -542,19 +542,14 @@ def test_llms_txt_waits_for_the_publish_switch(built_unpublished, monkeypatch):
 # --------------------------------------------------------------------------
 
 
-def test_the_page_does_not_claim_the_pipeline_skips_weekends(built):
-    """It said "Every weekday morning" and had since the schedule went on.
-
-    `daily.yml`'s only cron is `0 21 * * *`. The archive has Saturday and
-    Sunday issues in it. The sentence was not a rounding error about a
-    schedule, it was a claim about the method that the method contradicts —
-    and it survived because it sounds like the shape of such a thing.
-    """
-    html = build_home().read_text(encoding="utf-8")
-    text = " ".join(html.split())
+def test_the_page_claims_no_cadence(built):
+    """Nothing runs on a schedule here and how often to publish is undecided, so
+    the page must not promise a rhythm the workflows do not have."""
+    text = " ".join(build_home().read_text(encoding="utf-8").split())
 
     assert "weekday" not in text
-    assert "seven days a week" in text
+    assert "seven days a week" not in text
+    assert "Every morning" not in text
 
 
 def test_no_workflow_runs_on_a_schedule():
@@ -576,26 +571,14 @@ def test_no_workflow_runs_on_a_schedule():
 
 
 def test_the_page_says_what_the_selection_is_for(built):
-    """Added in S5. The page explained the mechanism and never the intent.
-
-    Deliberately checked at the level the claim is made: who labelled, that it
-    was by hand, and that the classifier extends the judgement rather than
-    holding one. Nothing here asserts how many people or by what procedure,
-    because that is not written down anywhere the page could read it from.
-    """
+    """The subject is stated, and so is the fact that its scope is not settled.
+    A page describing hand labels and a trained judgement would be describing
+    another service's."""
     text = " ".join(build_home().read_text(encoding="utf-8").split())
 
-    assert "Institute for Latent Publics judges it" in text
-    assert "labelled here, by hand" in text
-    assert "it does not form one of its own" in text
-
-
-def test_the_field_is_not_confused_with_the_journal_of_the_same_name(built):
-    """*Computational Urban Science* is a journal we track. The sentence means
-    the field, and the capitalisation is the only thing that says which."""
-    text = " ".join(build_home().read_text(encoding="utf-8").split())
-
-    assert "urban AI and computational urban science" in text
+    assert "behavior-based architectural and urban research" in text
+    assert "has not been settled yet" in text
+    assert "labelled here, by hand" not in text
 
 
 def test_each_measured_row_is_explained_with_what_it_does_not_say(built):

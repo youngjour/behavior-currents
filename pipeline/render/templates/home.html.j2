@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Urban Currents</title>
+<title>Behavior Currents</title>
 {{ head_extras }}
 <style>
 {{ css }}
@@ -28,8 +28,8 @@
 
   <header class="uc-mission">
     <h1 class="uc-mission__title">
-      A daily scan of urban data science: what appeared, what it found, and why
-      it matters.
+      A scan of behavior-based architectural and urban research: what
+      appeared, what it found, and why it matters.
     </h1>
     <p class="uc-mission__lede">
       {{ stats.arxiv_categories }} arXiv categories, {{ stats.journals }} journals —
@@ -136,34 +136,24 @@
       is absent the sentence is left out rather than printed with a zero. -#}
   <section class="uc-method">
     <h2 class="uc-method__h2">How this is made</h2>
-    {#- ★ "Every weekday morning" was wrong and had been since the schedule was
-        turned on (0Z-F, S5). `daily.yml`'s only cron is `0 21 * * *` — every
-        day, weekends included, and the archive shows Saturday and Sunday
-        issues. It is the kind of error that survives because it sounds like
-        the shape of the thing rather than a claim about it. -#}
+    {#- No cadence is claimed. This said "every morning, seven days a week",
+        which was true of the service this was copied from; here nothing runs on
+        a schedule (issue #1) and how often to publish is undecided (issue #2). -#}
     <p class="uc-method__p">
-      Every morning, seven days a week, an unattended pipeline reads
+      Each time it is run, a pipeline reads
       {{ stats.arxiv_categories }} arXiv categories and {{ stats.journals }}
       journals. A journal article enters because a journal we track published
       it. An arXiv preprint enters on a classifier's probability, above a floor
       set from labelled examples. Neither path is asked to fill a quota, which
       is why some days are short and some are empty.
     </p>
-    {#- What the filter is *for*, which the page had never said (0Z-F, S5).
-        Deliberately short on provenance: who labelled and to what standard is
-        not written down anywhere this template can read, so the claim stops at
-        what is checkable — the labels are ours, they were applied by hand, and
-        the classifier extends a human judgement rather than replacing it.
-
-        "computational urban science" is lower-cased on purpose. *Computational
-        Urban Science* is also one of the journals in `vocab/journals.yaml`, and
-        the sentence means the field. -#}
+    {#- What the filter is *for*. The scope has no operational definition yet
+        (issue #2 measures it) and no classifier has been trained for it, so the
+        page says that instead of describing a judgement nobody has made. -#}
     <p class="uc-method__p">
-      <strong>What we are looking for:</strong> work that matters to urban AI
-      and computational urban science, as the Institute for Latent Publics
-      judges it. The examples the floor is set from were labelled here, by
-      hand, paper by paper. The classifier is a way of applying that judgement
-      to more papers than a person can read — it does not form one of its own.
+      <strong>What we are looking for:</strong> behavior-based architectural and urban research.
+      Exactly what that includes has not been settled yet, and no classifier has
+      been trained for it.
     </p>
     {%- if quality %}
     <p class="uc-method__p">

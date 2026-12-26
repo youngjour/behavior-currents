@@ -74,7 +74,7 @@ def _issue(items: list[Item]) -> Issue:
 def _message(items: list[Item], issue: Issue) -> Message:
     web = render_issue(issue, items)
     return Message(
-        subject="Urban Currents 2026-08-11 — 3 papers",
+        subject="Behavior Currents 2026-08-11 — 3 papers",
         html=to_email(web),
         text=render_text(issue, items),
         issue_date=DAY,
@@ -140,7 +140,7 @@ def test_the_plain_text_is_written_not_stripped(repo):
     text = render_text(_issue(items), items)
 
     assert "<" not in text
-    assert "URBAN CURRENTS" in text
+    assert "BEHAVIOR CURRENTS" in text
     assert "Why it matters —" in text
     # Wrapped to a readable measure — but a line may run past it when it is a
     # single unbreakable token, because a URL split across two lines is a link
@@ -314,7 +314,7 @@ def test_the_file_backend_writes_a_readable_eml(repo):
     assert raw.exists()
 
     parsed = email_lib.message_from_bytes(raw.read_bytes())
-    assert parsed["Subject"].startswith("Urban Currents")
+    assert parsed["Subject"].startswith("Behavior Currents")
     assert result["recipients"] == 1
 
 

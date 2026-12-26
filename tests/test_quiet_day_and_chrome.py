@@ -221,7 +221,7 @@ def test_nav_is_the_same_everywhere(repo):
     }
     labels = {name: [label for _, label in links] for name, links in navs.items()}
 
-    assert labels["index.html"] == ["Urban Currents", "Latest", "Archive"]
+    assert labels["index.html"] == ["Behavior Currents", "Latest", "Archive"]
     assert len({tuple(v) for v in labels.values()}) == 1, labels
     for name, html in ((n, _read(n)) for n in navs):
         assert "uc-nav__lang" in _nav_html(html), name

@@ -107,7 +107,7 @@ def test_a_reader_can_leave_the_page(pages):
         assert 'href="../archive.html"' in body, f"{d}: no way to the archive"
         assert ">Latest<" in body, f"{d}: no way to the newest issue"
         assert ">Archive<" in body
-        assert ">Urban Currents<" in body, f"{d}: the brand is not a link out"
+        assert ">Behavior Currents<" in body, f"{d}: the brand is not a link out"
 
 
 def test_the_days_either_side_are_reachable(pages):
@@ -128,7 +128,7 @@ def test_the_date_heading_survived_the_fix(pages):
     """0Z's Z6 is deliberate and stays: the h1 is the day, not the brand."""
     for d, html in pages.items():
         assert f'<h1 class="uc-issue__title">{d}</h1>' in html
-        assert '<h1 class="uc-issue__title">Urban Currents</h1>' not in html
+        assert '<h1 class="uc-issue__title">Behavior Currents</h1>' not in html
 
 
 # --------------------------------------------------------------------------
@@ -154,7 +154,7 @@ def test_the_email_keeps_its_brand_and_its_dateline(repo):
     """★ The reason this is removed in the build and not in the template.
 
     An email has no navigation carrying the brand two lines above the heading,
-    so its h1 stays "Urban Currents" — and then the dateline is the only thing
+    so its h1 stays "Behavior Currents" — and then the dateline is the only thing
     telling a reader which day they were sent. Same template, two outputs, and
     only one of them is allowed to lose the line.
     """
@@ -166,7 +166,7 @@ def test_the_email_keeps_its_brand_and_its_dateline(repo):
     items = [store.load_item(k) for k in issue.items]
     head = _masthead(render_issue(issue, [i for i in items if i], []))
 
-    assert '<h1 class="uc-issue__title">Urban Currents</h1>' in head
+    assert '<h1 class="uc-issue__title">Behavior Currents</h1>' in head
     assert f'<p class="uc-issue__date">{d}</p>' in head
 
 

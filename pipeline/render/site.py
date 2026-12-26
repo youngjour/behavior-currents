@@ -499,15 +499,15 @@ def build_home(out: Optional[Path] = None) -> Path:
     # engine shows is the same sentence the page opens with, built from the
     # archive rather than typed into the template.
     description = (
-        f"{stats['arxiv_categories']} arXiv categories and {stats['journals']} journals, "
-        f"read every day. {stats['published_days']} issues since {stats['first_month']}; "
+        f"{stats['arxiv_categories']} arXiv categories and {stats['journals']} journals. "
+        f"{stats['published_days']} issues since {stats['first_month']}; "
         f"{stats['total_published']} papers worth your time, and the quiet days said so."
     )
     html = env.get_template("home.html.j2").render(
         head_extras=Markup(head_extras(
             description=description,
             path="",
-            title="Urban Currents — a daily scan of urban data science",
+            title="Behavior Currents — a scan of behavior-based architectural and urban research",
             jsonld=ld_home(stats, _base_url()),
         )),
         quality=selection_quality(),
@@ -608,7 +608,7 @@ def build_archive(out: Optional[Path] = None) -> list[Path]:
             else (paths.ROOT / "site" / "archive" / f"{month['key']}.html")
         )
         month_desc = (
-            f"Urban Currents issues from {month['label']}: {month['published']} "
+            f"Behavior Currents issues from {month['label']}: {month['published']} "
             f"published, {month['quiet']} quiet, {month['missing']} not seen."
         )
         html = env.get_template("archive.html.j2").render(
@@ -616,7 +616,7 @@ def build_archive(out: Optional[Path] = None) -> list[Path]:
                 root,
                 description=month_desc,
                 path="archive.html" if newest else f"archive/{month['key']}.html",
-                title=f"Urban Currents — Archive — {month['label']}",
+                title=f"Behavior Currents — Archive — {month['label']}",
             )),
             nav=nav_links(root, lead),
             stats=stats,
@@ -727,7 +727,7 @@ def build_design_review(out: Optional[Path] = None) -> Path:
     html = (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-        "<title>Urban Currents — design review</title>\n<style>\n"
+        "<title>Behavior Currents — design review</title>\n<style>\n"
         f"{css}\n"
         ".uc-review__screen { border-top: 4px solid var(--uc-ink); margin: 3rem 0 0; "
         "padding-top: 0.5rem; }\n"
@@ -860,7 +860,7 @@ def build_issue_pages(out_dir: Optional[Path] = None) -> list[Path]:
                 "../",
                 description=issue_summary(issue, items),
                 path=f"issues/{issue.date}.html",
-                title=f"Urban Currents {issue.date}",
+                title=f"Behavior Currents {issue.date}",
                 og_type="article",
                 jsonld=ld_issue(issue, items, _base_url(), issue_summary(issue, items)),
             )
@@ -869,7 +869,7 @@ def build_issue_pages(out_dir: Optional[Path] = None) -> list[Path]:
         )
         # ★ The site's copy titles the page with its **date** (0Z, Z6).
         #
-        # `preview.html.j2` puts "Urban Currents" in the h1 because in the
+        # `preview.html.j2` puts "Behavior Currents" in the h1 because in the
         # email that is the only title there is. On the site the nav already
         # carries the brand two lines above, so the h1 repeated it and the page
         # never said, in its own heading, which day it was. Swapped here rather
@@ -877,7 +877,7 @@ def build_issue_pages(out_dir: Optional[Path] = None) -> list[Path]:
         # still has exactly one h1, which `test_render_contract` requires.
         html = _replace_once(
             html,
-            '<h1 class="uc-issue__title">Urban Currents</h1>',
+            '<h1 class="uc-issue__title">Behavior Currents</h1>',
             f'<h1 class="uc-issue__title">{issue.date}</h1>',
             f"date heading for {issue.date}",
         )
@@ -885,7 +885,7 @@ def build_issue_pages(out_dir: Optional[Path] = None) -> list[Path]:
         # say the date is saying it twice (0Z-E). `uc-issue__date` was the
         # masthead's dateline back when the h1 was the brand; the swap above
         # took its job. Removed here and **only here** — in the email the h1
-        # is still "Urban Currents", because an email has no navigation
+        # is still "Behavior Currents", because an email has no navigation
         # carrying the brand two lines up, and that dateline is the only
         # thing telling a reader which day they were sent.
         #
@@ -930,7 +930,7 @@ def nav_links(root: str = "", latest: Optional[Issue] = None) -> list[dict]:
     return [
         # The brand is a link now: it is the obvious way back to the landing
         # page and a reader will try it whether or not it works.
-        {"label": "Urban Currents", "href": f"{root}index.html", "cls": "uc-nav__brand"},
+        {"label": "Behavior Currents", "href": f"{root}index.html", "cls": "uc-nav__brand"},
         {"label": "Latest", "href": target, "cls": ""},
         {"label": "Archive", "href": f"{root}archive.html", "cls": ""},
     ]
@@ -1025,8 +1025,8 @@ def _periodical(base: str) -> dict:
     """
     node = {
         "@type": "Periodical",
-        "name": "Urban Currents",
-        "description": "A daily scan of urban data science research.",
+        "name": "Behavior Currents",
+        "description": "A scan of behavior-based architectural and urban research.",
         "publisher": {"@type": "Organization", "name": "Institute for Latent Publics"},
     }
     if base:
@@ -1040,8 +1040,8 @@ def ld_home(stats: dict, base: str) -> dict:
     site = {
         "@context": SCHEMA,
         "@type": "WebSite",
-        "name": "Urban Currents",
-        "description": "A daily scan of urban data science research.",
+        "name": "Behavior Currents",
+        "description": "A scan of behavior-based architectural and urban research.",
         "inLanguage": "en",
         "publisher": {"@type": "Organization", "name": "Institute for Latent Publics"},
         "mainEntity": _periodical(base),
@@ -1066,7 +1066,7 @@ def ld_issue(issue: Issue, items: dict, base: str, summary: str) -> dict:
     node = {
         "@context": SCHEMA,
         "@type": "PublicationIssue",
-        "name": f"Urban Currents {issue.date}",
+        "name": f"Behavior Currents {issue.date}",
         "datePublished": str(issue.date),
         "inLanguage": "en",
         "isPartOf": _periodical(base),
@@ -1107,9 +1107,9 @@ def ld_api(base: str, days: int) -> dict:
     node = {
         "@context": SCHEMA,
         "@type": "Dataset",
-        "name": "Urban Currents issues",
+        "name": "Behavior Currents issues",
         "description": (
-            "Daily issues of Urban Currents as JSON: which papers were selected "
+            "Issues of Behavior Currents as JSON: which papers were selected "
             "on which day, the state of each day, and the scores behind them."
         ),
         "creator": {"@type": "Organization", "name": "Institute for Latent Publics"},
@@ -1189,7 +1189,7 @@ def head_extras(
     base = _base_url()
     parts = [
         f'<link rel="alternate" type="application/atom+xml" '
-        f'title="Urban Currents" href="{root}feed.xml">'
+        f'title="Behavior Currents" href="{root}feed.xml">'
     ]
     if description:
         parts.append(f'<meta name="description" content="{_attr(description)}">')
@@ -1209,7 +1209,7 @@ def head_extras(
         parts.append(f'<meta name="twitter:description" content="{_attr(description)}">')
     if title or description:
         parts.append(f'<meta property="og:type" content="{_attr(og_type)}">')
-        parts.append('<meta property="og:site_name" content="Urban Currents">')
+        parts.append('<meta property="og:site_name" content="Behavior Currents">')
         # `summary`, not `summary_large_image`: the large card wants an image.
         parts.append('<meta name="twitter:card" content="summary">')
     if canonical:
@@ -1255,7 +1255,7 @@ def issue_summary(issue: Issue, items: Optional[dict[str, Item]] = None) -> str:
     """
     items = item_index() if items is None else items
     summary = issue.headline.line or (
-        "A quiet day in urban data science." if issue.is_quiet
+        "A quiet day in behavior-based architectural and urban research." if issue.is_quiet
         else f"{len(issue.items)} papers; none cleared the headline bar."
         if issue.items else ""
     )
@@ -1329,9 +1329,9 @@ def build_feed(out: Optional[Path] = None) -> Path:
         summary = issue_summary(issue, items)
         entries.append(
             "  <entry>\n"
-            f"    <title>Urban Currents {issue.date}</title>\n"
+            f"    <title>Behavior Currents {issue.date}</title>\n"
             f'    <link href="{escape(link)}"/>\n'
-            f"    <id>urn:urban-currents:issue:{issue.date}</id>\n"
+            f"    <id>urn:behavior-currents:issue:{issue.date}</id>\n"
             f"    <updated>{issue.date}T00:00:00Z</updated>\n"
             f"    <summary>{escape(summary)}</summary>\n"
             "  </entry>"
@@ -1344,15 +1344,15 @@ def build_feed(out: Optional[Path] = None) -> Path:
     # validators reject it, which is a poor way to be discovered (0X, X3).
     author = (
         "  <author>\n"
-        "    <name>Urban Currents</name>\n"
+        "    <name>Behavior Currents</name>\n"
         "  </author>\n"
     )
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<feed xmlns="http://www.w3.org/2005/Atom">\n'
-        "  <title>Urban Currents</title>\n"
-        "  <subtitle>A daily scan of urban data science</subtitle>\n"
-        "  <id>urn:urban-currents:feed</id>\n"
+        "  <title>Behavior Currents</title>\n"
+        "  <subtitle>A scan of behavior-based architectural and urban research</subtitle>\n"
+        "  <id>urn:behavior-currents:feed</id>\n"
         f"  <updated>{updated}</updated>\n"
         + author
         + f"  {self_link}\n"
@@ -1477,14 +1477,14 @@ def build_api_docs(out: Optional[Path] = None) -> Path:
         (TEMPLATE_DIR / "base.css.j2").read_text(encoding="utf-8"), "assets/fonts/"
     )
     description = (
-        "Every Urban Currents issue as JSON: which papers were selected on which "
+        "Every Behavior Currents issue as JSON: which papers were selected on which "
         "day, what state the day was in, and who owns which part of it."
     )
     html = env.get_template("api.html.j2").render(
         head_extras=Markup(head_extras(
             description=description,
             path="api.html",
-            title="Urban Currents — API",
+            title="Behavior Currents — API",
             jsonld=ld_api(base, len(rows)),
         )),
         nav=nav_links("", latest),
@@ -1540,9 +1540,9 @@ def build_llms_txt(out: Optional[Path] = None) -> Optional[Path]:
         return f"- [{label}]({base}/{path}): {note}" if base else f"- {label} ({path}): {note}"
 
     lines = [
-        "# Urban Currents",
+        "# Behavior Currents",
         "",
-        "> A daily scan of urban data science research, published by the Institute "
+        "> A scan of behavior-based architectural and urban research, published by the Institute "
         "for Latent Publics. Papers are selected from arXiv by a classifier and "
         "from a journal whitelist; each day says what it looked at, what it "
         "published, and when it published nothing.",

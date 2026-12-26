@@ -163,7 +163,7 @@ def test_an_unknown_selector_shape_raises_rather_than_passing_through():
 def test_the_subject_line_rule(repo):
     items = [_item(i) for i in range(3)]
     subject = email_subject(_issue(items))
-    assert subject.startswith("Urban Currents 2026-08-11 — 3 papers")
+    assert subject.startswith("Behavior Currents 2026-08-11 — 3 papers")
     assert "A full sentence here" in subject
 
     quiet = Issue(date=date(2026, 8, 12), items=[], quiet_day=True)

@@ -254,8 +254,8 @@ def build_api(out_dir: Optional[Path] = None) -> list[Path]:
     latest = latest_issue(issues)
     index = {
         "schema_version": SCHEMA_VERSION,
-        "name": "Urban Currents",
-        "description": "A daily scan of urban data science research.",
+        "name": "Behavior Currents",
+        "description": "A scan of behavior-based architectural and urban research.",
         "site": f"{base}/" if base else None,
         "documentation": f"{base}/api.html" if base else "api.html",
         "feed": f"{base}/feed.xml" if base else "feed.xml",
