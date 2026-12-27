@@ -94,3 +94,9 @@ def test_the_page_is_blind_offline_and_ignored_by_git():
 
 def test_auc_counts_a_tie_as_half():
     assert ts.auc([2, 3], [1, 2]) == 0.875
+
+
+def test_reach_goes_by_the_strongest_verdict_a_paper_carries():
+    verdict = {"a": "in", "b": "part", "c": "out"}
+    rows = [{"traditions": dict.fromkeys(carried, 1)} for carried in ("abc", "bc", "b", "c")]
+    assert ts.reach(rows, verdict) == {"papers": 4, "in": 1, "part": 2, "out": 1}

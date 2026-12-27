@@ -260,6 +260,15 @@ def mismatches(judged: list[dict], verdict: dict[str, str]) -> list[dict]:
     return out
 
 
+def reach(rows: list[dict], verdict: dict[str, str]) -> dict[str, int]:
+    """What the list can still change under any-in: papers it drops, papers that
+    enter only through a tradition judged "part", and papers that no condition
+    can touch because they also carry one judged "in"."""
+    strongest = ("in", "part", "out")
+    got = Counter(min((verdict[t] for t in r["traditions"]), key=strongest.index) for r in rows)
+    return {"papers": len(rows), "in": got["in"], "part": got["part"], "out": got["out"]}
+
+
 def check(export: dict, wanted: list[str], sample_id: str) -> None:
     if export.get("sample") != sample_id:
         sys.exit("this export belongs to another page")
@@ -335,6 +344,17 @@ def score(path: Path) -> None:
                     [f"k>={k}, of the {len(inside)} IN", *series_line([len(p & inside) for p in present])]]
     print(f"chosen rule: {picked[title]}\n\n" + survey.table([f"papers a week{head[0]}", *head[1:]], volume))
     print(survey.table(["traditions with a paper that week", *head[1:]], breadth))
+
+    # Written after the verdicts were in; it describes the list and picks nothing.
+    groups = [("the papers of #6", judged),
+              *((f"#6, judged {v}", [r for r in judged if (r["verdict"] == "in") == (v == "yes")])
+                for v in ("yes", "no")),
+              *((f"26 weeks, research types, k>={k}",
+                 [r for r in rows if r["research"] and r["k"] >= k]) for k in survey.KS)]
+    print(survey.table(["papers under any-in", "all", "carry one judged in", "only part (or part and out)",
+                        "dropped"],
+                       [[name, *(f"{x:,}" for x in reach(group, verdict).values())]
+                        for name, group in groups]))
 
     found = mismatches(judged, verdict)
     found.sort(key=lambda m: (not m["against"], VERDICTS.index(m["verdict"]), names[m["id"]]))
