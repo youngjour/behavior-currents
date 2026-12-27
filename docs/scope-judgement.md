@@ -37,6 +37,10 @@ shuffled order. k, band, week, traditions and clusters are in a separate file th
 scoring step reads, and it refuses to run until all 120 rows are judged. Both files are ignored
 by git, because the page holds publishers' abstracts.
 
+Later on 2026-12-27 the operator asked for Korean titles and abstracts beside the originals.
+Claude translated all 120 from row id, title and abstract alone, without the key. Sample, order,
+row ids and key are unchanged. The page says that the original counts where the two differ.
+
 ## Rule
 
 As registered in issue #6: the lowest k whose band has a "yes" share of at least 0.80, and the
