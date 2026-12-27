@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- Nothing is loaded and nothing can be sent: the browser enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Scope gate</title>
+<style>
+:root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 22%, transparent); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 1rem 1.25rem 9rem; font: 17px/1.6 system-ui, sans-serif; }
+header { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .85rem; }
+progress { flex: 1; min-width: 8rem; }
+details { font-size: .9rem; border-bottom: 1px solid var(--line); padding: .5rem 0; }
+h1 { font-size: 1.4rem; line-height: 1.3; margin: 1.25rem 0 .4rem; }
+[lang=ko] { word-break: keep-all; }
+button { font: inherit; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent; color: inherit; cursor: pointer; }
+header button { padding: .2rem .6rem; }
+button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+footer { position: fixed; inset: auto 0 0; background: Canvas; border-top: 1px solid var(--line); padding: .75rem 1.25rem; }
+footer > div { max-width: 43.5rem; margin: auto; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+kbd { font: inherit; font-weight: 700; margin-right: .35rem; }
+#title_ko { font-size: 1.15rem; font-weight: 600; margin: 0 0 .4rem; }
+#criteria { position: sticky; top: 0; background: Canvas; border-bottom: 1px solid var(--line); padding: .5rem 0; font-size: .9rem; }
+#criteria p { margin: .25rem 0; padding: .2rem .5rem; border-left: 3px solid transparent; }
+#criteria p.now { border-left-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
+#criteria span { display: block; }
+#abstract { border-top: 1px solid var(--line); padding-top: .8rem; }
+#ask { flex: 1 1 100%; font-weight: 600; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <span id="count"></span><progress id="bar"></progress>
+  <button id="undo" title="U or Backspace">Undo (U)</button>
+  <button class="save" data-half="0">Download file 1</button>
+  <button class="save" data-half="1">Download file 2</button>
+  <button id="load" title="Continue from a downloaded file">Load file</button>
+  <input id="file" type="file" accept=".json" hidden>
+</header>
+<p id="warn" role="alert" hidden></p>
+<details open>
+  <summary>How to answer</summary>
+  <p>Answer A and B on their own. If A is no, answer B for whatever setting the paper does study.</p>
+  <p>Go by the title and abstract alone. If they do not show it, the answer is no.</p>
+  <p>The last question is your own view, whatever A and B came to. Where the two part, the criteria
+  are what failed, so do not go back to make them match.</p>
+  <p>The Korean text is a machine translation. Where it and the original differ, the original counts.</p>
+</details>
+<section id="criteria" aria-label="Criteria"></section>
+<main id="paper">
+  <h1 id="title"></h1>
+  <p id="title_ko" lang="ko"></p>
+  <p id="abstract_ko" lang="ko"></p>
+  <p id="abstract"></p>
+</main>
+<main id="done" hidden>
+  <h1>All judged</h1>
+  <p>Download both files now. They exist only in this browser until you do. Hand over file 1 first,
+  and keep file 2 until the prompt is frozen.</p>
+</main>
+<footer><div id="answers">
+  <span id="ask"></span>
+  <button data-key="1"><kbd>1</kbd><span id="yes"></span></button>
+  <button data-key="2"><kbd>2</kbd><span id="no"></span></button>
+</div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DATA = JSON.parse($("data").textContent);
+const KEY = "scope-gate-" + DATA.sample;
+const STEPS = ["a", "b", "run"];
+const TOTAL = DATA.rows.length;
+
+// rows: answers so far per paper, finished once `at` is set. spent: seconds per paper, kept across undo and reload.
+let state = { sample: DATA.sample, rows: {}, spent: {}, history: [] };
+let current = null, visibleSince = null, shownAt = null;
+
+function warn(text) { $("warn").textContent = text; $("warn").hidden = !text; }
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { warn("This browser is not saving progress. Download the results before closing."); }
+}
+const finished = (id) => Boolean(state.rows[id]?.at);
+const step = () => STEPS.find((q) => state.rows[current.row]?.[q] === undefined);
+
+// `seconds` counts only while the page is in view; `seconds_wall` also counts
+// time away from it.
+function settle() {
+  if (!current) return;
+  const now = performance.now();
+  const t = state.spent[current.row] ??= { seconds: 0, seconds_wall: 0 };
+  if (visibleSince !== null) { t.seconds += (now - visibleSince) / 1000; visibleSince = now; }
+  t.seconds_wall += (now - shownAt) / 1000;
+  shownAt = now;
+}
+
+$("criteria").replaceChildren(...DATA.criteria.map((c) => {
+  const p = document.createElement("p"); p.id = "criterion_" + c.id.toLowerCase();
+  const en = document.createElement("span"); en.textContent = `${c.id}. ${c.text}`;
+  const ko = document.createElement("span"); ko.textContent = c.ko; ko.lang = "ko";
+  p.append(en, ko); return p;
+}));
+
+function show() {
+  current = DATA.rows.find((r) => !finished(r.row)) || null;
+  const done = DATA.rows.filter((r) => finished(r.row)).length;
+  $("count").textContent = `${done} / ${TOTAL}`;
+  $("bar").max = TOTAL; $("bar").value = done;
+  $("undo").disabled = !state.history.length;
+  $("paper").hidden = $("answers").hidden = !current; $("done").hidden = Boolean(current);
+  if (!current) return;
+  for (const f of ["title", "title_ko", "abstract", "abstract_ko"]) $(f).textContent = current[f];
+  shownAt = performance.now();
+  visibleSince = document.hidden ? null : shownAt;
+  ask();
+  scrollTo(0, 0);
+}
+
+function ask() {
+  const q = step(), r = state.rows[current.row] || {};
+  const word = (x) => (x ? "yes" : "no");
+  for (const c of ["a", "b"]) $("criterion_" + c).classList.toggle("now", c === q);
+  $("undo").disabled = !state.history.length;
+  if (q === "run") {
+    const both = r.a && r.b;
+    $("ask").textContent = `A ${word(r.a)}, B ${word(r.b)}: the criteria say ${both ? "in" : "out"}. Whatever they say, would you run it?`;
+    $("yes").textContent = "Run it"; $("no").textContent = "Leave it out";
+  } else {
+    $("ask").textContent = `Question ${q.toUpperCase()}` + (q === "b" ? ` (A: ${word(r.a)})` : "");
+    $("yes").textContent = "Yes"; $("no").textContent = "No";
+  }
+}
+
+function press(key) {
+  if (!current || (key !== "1" && key !== "2")) return;
+  const id = current.row, q = step(), row = state.rows[id] ??= {};
+  row[q] = key === "1";
+  state.history.push([id, q]);
+  settle();
+  if (q !== "run") { persist(); ask(); return; }
+  const t = state.spent[id];
+  Object.assign(row, { at: new Date().toISOString(),
+    seconds: Math.round(t.seconds * 10) / 10, seconds_wall: Math.round(t.seconds_wall * 10) / 10 });
+  persist(); show();
+}
+function undo() {
+  if (!state.history.length) return;
+  settle();
+  const [id, q] = state.history.pop();
+  delete state.rows[id][q];
+  for (const f of ["at", "seconds", "seconds_wall"]) delete state.rows[id][f];
+  persist();
+  if (current?.row === id) ask(); else show();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "u" || e.key === "U" || e.key === "Backspace") { e.preventDefault(); undo(); }
+  else press(e.key);
+});
+document.querySelectorAll("[data-key]").forEach((b) => b.addEventListener("click", () => {
+  b.blur(); press(b.dataset.key);
+}));
+$("undo").addEventListener("click", () => { $("undo").blur(); undo(); });
+document.querySelectorAll(".save").forEach((b) => b.addEventListener("click", () => {
+  settle(); persist(); b.blur();
+  const part = DATA.halves[b.dataset.half];
+  const rows = Object.fromEntries(DATA.rows.filter((r) => r.part === part && finished(r.row))
+    .map((r) => [r.row, state.rows[r.row]]));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ sample: DATA.sample, part, rows }, null, 1)],
+    { type: "application/json" }));
+  a.download = `scope-gate-${Number(b.dataset.half) + 1}-${part}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}));
+$("load").addEventListener("click", () => { $("load").blur(); $("file").click(); });
+// Adds what the file holds and this browser does not; never replaces an answer.
+$("file").addEventListener("change", async () => {
+  let s = null;
+  try { s = JSON.parse(await $("file").files[0].text()); } catch { /* reported below */ }
+  $("file").value = "";
+  if (!s || s.sample !== DATA.sample || !s.rows) { warn("That file is not a result of this page."); return; }
+  settle();
+  for (const [id, r] of Object.entries(s.rows)) {
+    if (finished(id)) continue;
+    state.history = state.history.filter(([x]) => x !== id);
+    state.rows[id] = r;
+    state.spent[id] = { seconds: r.seconds, seconds_wall: r.seconds_wall };
+    state.history.push(...STEPS.map((q) => [id, q]));
+  }
+  warn(""); persist(); show();
+});
+document.addEventListener("visibilitychange", () => {
+  settle();
+  visibleSince = document.hidden ? null : performance.now();
+  if (document.hidden) persist();
+});
+addEventListener("pagehide", () => { settle(); persist(); });
+
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && s.sample === DATA.sample && s.rows && s.spent && Array.isArray(s.history)) state = s;
+} catch { warn("Saved progress could not be read. Load a downloaded file if you have one."); }
+show();
+</script>
+</body>
+</html>
