@@ -108,3 +108,14 @@ def test_the_key_stays_closed_until_every_row_is_judged():
     with pytest.raises(SystemExit, match="no valid verdict"):
         sj.check({"sample": "s", "rows": {"a": yes, "b": {"verdict": "out", "reason": None}}}, key)
     sj.check({"sample": "s", "rows": {"a": yes, "b": yes}}, key)
+
+
+def test_a_partial_translation_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(sj, "OUT", tmp_path)
+    assert sj.translations(["a", "b"]) == {}
+    (tmp_path / "translate").mkdir()
+    one = {"a": {"title_ko": "t", "abstract_ko": ""}}
+    (tmp_path / "translate" / "out-1.json").write_text(json.dumps(one), encoding="utf-8")
+    assert sj.translations(["a"]) == one
+    with pytest.raises(SystemExit, match="1 rows have no translation"):
+        sj.translations(["a", "b"])

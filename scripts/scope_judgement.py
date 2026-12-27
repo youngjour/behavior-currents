@@ -56,7 +56,8 @@ NOT_COMPARABLE = "any urban-currents label set: another subject and another ques
 VERDICTS = ("in", "out", "unsure")
 REASONS = ("not_the_field", "not_our_kind", "cannot_tell")
 # The whole of what the page may know about a paper.
-SHOWN = ("row", "title", "authors", "year", "venue", "type", "abstract", "doi")
+SHOWN = ("row", "title", "title_ko", "authors", "year", "venue", "type", "abstract",
+         "abstract_ko", "doi")
 
 
 def band_name(band: int) -> str:
@@ -186,6 +187,20 @@ def sample_id(row_ids: list[str]) -> str:
     return hashlib.sha256("|".join(row_ids).encode()).hexdigest()[:12]
 
 
+def translations(row_ids: list[str]) -> dict[str, dict]:
+    """Korean titles and abstracts for the judge, from `translate/out-*.json`.
+
+    Made outside this script from row id, title and abstract alone. All or none:
+    a page translated in part would be read unevenly.
+    """
+    found: dict[str, dict] = {}
+    for path in sorted((OUT / "translate").glob("out-*.json")):
+        found |= json.loads(path.read_text(encoding="utf-8"))
+    if found and (lost := set(row_ids) - set(found)):
+        sys.exit(f"{len(lost)} rows have no translation; nothing written")
+    return found
+
+
 def sample() -> None:
     papers = json.loads((OUT / "frame.json").read_text(encoding="utf-8"))["papers"]
     chosen = draw(papers)
@@ -203,6 +218,7 @@ def sample() -> None:
 
     pop = survey.load_population()
     cluster_of = {t["id"]: t["cluster"] for t in pop["traditions"]}
+    korean = translations([p["row"] for p in chosen])
     rows, key = [], []
     for p in chosen:
         w = records[p["id"]]
@@ -212,6 +228,8 @@ def sample() -> None:
             "authors": ", ".join(names[:3]) + (" et al." if len(names) > 3 else ""),
             "year": w["publication_year"], "type": w["type"],
             "venue": survey.source_of(w).get("display_name") or "",
+            "title_ko": korean.get(p["row"], {}).get("title_ko", ""),
+            "abstract_ko": korean.get(p["row"], {}).get("abstract_ko", ""),
             "abstract": abstracts[p["id"]] or "", "doi": dois.get(p["id"], ""),
         })
         key.append({
@@ -231,6 +249,7 @@ def sample() -> None:
     print("key sha256", hashlib.sha256(key_text.encode()).hexdigest())
     print("papers per week", sorted(Counter(p["week"] for p in chosen).items()))
     print("abstracts", dict(Counter(k["abstract_source"] for k in key)))
+    print("translated", len(korean))
     print("open", OUT / "judge.html")
 
 
