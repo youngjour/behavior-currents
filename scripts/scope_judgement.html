@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- Nothing is loaded and nothing can be sent: the browser enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Scope judgement</title>
+<style>
+:root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 22%, transparent); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 1rem 1.25rem 9rem; font: 17px/1.6 system-ui, sans-serif; }
+header { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .85rem; }
+progress { flex: 1; min-width: 8rem; }
+details { font-size: .9rem; border-bottom: 1px solid var(--line); padding: .5rem 0; }
+h1 { font-size: 1.4rem; line-height: 1.3; margin: 1.25rem 0 .4rem; }
+.meta { font-size: .9rem; opacity: .8; margin: 0; }
+#abstract { white-space: pre-wrap; }
+button { font: inherit; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent; color: inherit; cursor: pointer; }
+header button { padding: .2rem .6rem; }
+button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+footer { position: fixed; inset: auto 0 0; background: Canvas; border-top: 1px solid var(--line); padding: .75rem 1.25rem; }
+footer > div { max-width: 43.5rem; margin: auto; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+kbd { font: inherit; font-weight: 700; margin-right: .35rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <span id="count"></span><progress id="bar"></progress>
+  <button id="undo" title="U or Backspace">Undo (U)</button>
+  <button id="save">Download results</button>
+  <button id="load" title="Continue from a downloaded file">Load file</button>
+  <input id="file" type="file" accept=".json" hidden>
+</header>
+<p id="warn" role="alert" hidden></p>
+<details open>
+  <summary>What is being asked</summary>
+  <p>Does this paper belong to the subject of the review? Its question: <em>How have researchers tried
+  to find out what people actually do in built environments, and how have they tried to feed that
+  knowledge back into planning and design?</em></p>
+  <p>Without an abstract, judge from the title, venue and authors, or follow the DOI link. If you
+  are unsure, say so; do not force it.</p>
+</details>
+<main id="paper">
+  <h1 id="title"></h1>
+  <p class="meta" id="authors"></p>
+  <p class="meta" id="where"></p>
+  <p class="meta"><a id="doi" target="_blank" rel="noopener noreferrer"></a></p>
+  <p id="abstract"></p>
+</main>
+<main id="done" hidden>
+  <h1>All judged</h1>
+  <p>Download the results now. They exist only in this browser until you do.</p>
+</main>
+<footer>
+  <div id="verdicts">
+    <button data-key="1"><kbd>1</kbd>Yes, it belongs</button>
+    <button data-key="2"><kbd>2</kbd>No</button>
+    <button data-key="3"><kbd>3</kbd>I do not know</button>
+  </div>
+  <div id="reasons" hidden>
+    <span>No, because:</span>
+    <button data-key="1"><kbd>1</kbd>Not the field</button>
+    <button data-key="2"><kbd>2</kbd>The field, but not our kind</button>
+    <button data-key="3"><kbd>3</kbd>Cannot tell (abstract lacking)</button>
+    <button data-key="Escape"><kbd>Esc</kbd>Back</button>
+  </div>
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DATA = JSON.parse($("data").textContent);
+const KEY = "scope-judgement-" + DATA.sample;
+const VERDICTS = { 1: "in", 2: "out", 3: "unsure" };
+const REASONS = { 1: "not_the_field", 2: "not_our_kind", 3: "cannot_tell" };
+
+// rows: finished verdicts. spent: seconds so far per row, kept across undo and reload.
+let state = { sample: DATA.sample, rows: {}, spent: {}, history: [] };
+let asking = false, current = null, visibleSince = null, shownAt = null;
+
+function warn(text) { $("warn").textContent = text; $("warn").hidden = !text; }
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { warn("This browser is not saving progress. Download the results before closing."); }
+}
+function usable(s) {
+  return s && s.sample === DATA.sample && s.rows && s.spent && Array.isArray(s.history);
+}
+
+// `seconds` counts only while the page is in view; `seconds_wall` also counts
+// time away from it, such as reading the paper behind its DOI link.
+function settle() {
+  if (!current) return;
+  const now = performance.now();
+  const t = state.spent[current.row] ??= { seconds: 0, seconds_wall: 0 };
+  if (visibleSince !== null) { t.seconds += (now - visibleSince) / 1000; visibleSince = now; }
+  t.seconds_wall += (now - shownAt) / 1000;
+  shownAt = now;
+}
+
+function show() {
+  asking = false;
+  current = DATA.rows.find((r) => !state.rows[r.row]) || null;
+  const done = Object.keys(state.rows).length;
+  $("count").textContent = `${done} / ${DATA.rows.length}`;
+  $("bar").max = DATA.rows.length; $("bar").value = done;
+  $("undo").disabled = !state.history.length;
+  $("paper").hidden = !current; $("done").hidden = !!current;
+  $("verdicts").hidden = !current; $("reasons").hidden = true;
+  if (!current) return;
+  $("title").textContent = current.title;
+  $("authors").textContent = current.authors;
+  $("where").textContent = [current.year, current.venue, current.type].filter(Boolean).join(" · ");
+  $("doi").textContent = current.doi ? "doi.org/" + current.doi : "";
+  if (current.doi) $("doi").href = "https://doi.org/" + encodeURI(current.doi).replace(/[?#]/g, encodeURIComponent);
+  else $("doi").removeAttribute("href");
+  $("abstract").textContent = current.abstract || "[No abstract available]";
+  shownAt = performance.now();
+  visibleSince = document.hidden ? null : shownAt;
+  scrollTo(0, 0);
+}
+
+function record(verdict, reason) {
+  settle();
+  const t = state.spent[current.row];
+  state.rows[current.row] = {
+    verdict, reason, at: new Date().toISOString(),
+    seconds: Math.round(t.seconds * 10) / 10, seconds_wall: Math.round(t.seconds_wall * 10) / 10,
+  };
+  state.history.push(current.row);
+  persist(); show();
+}
+function undo() {
+  if (asking) { ask(false); return; }
+  if (!state.history.length) return;
+  settle();
+  delete state.rows[state.history.pop()];
+  persist(); show();
+}
+function ask(on) { asking = on; $("verdicts").hidden = on; $("reasons").hidden = !on; }
+function press(key) {
+  if (!current) return;
+  if (asking) {
+    if (key === "Escape") ask(false);
+    else if (REASONS[key]) record("out", REASONS[key]);
+  } else if (key === "2") ask(true);
+  else if (VERDICTS[key]) record(VERDICTS[key], null);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "u" || e.key === "U" || e.key === "Backspace") { e.preventDefault(); undo(); }
+  else press(e.key);
+});
+document.querySelectorAll("[data-key]").forEach((b) => b.addEventListener("click", () => {
+  b.blur(); press(b.dataset.key);
+}));
+$("undo").addEventListener("click", () => { $("undo").blur(); undo(); });
+$("save").addEventListener("click", () => {
+  settle(); persist(); $("save").blur();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: "application/json" }));
+  a.download = "scope-judgement.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+$("load").addEventListener("click", () => { $("load").blur(); $("file").click(); });
+$("file").addEventListener("change", async () => {
+  let s = null;
+  try { s = JSON.parse(await $("file").files[0].text()); } catch { /* reported below */ }
+  $("file").value = "";
+  if (!usable(s)) { warn("That file is not a result of this page."); return; }
+  if (Object.keys(s.rows).length < Object.keys(state.rows).length) {
+    warn("That file holds fewer judgements than this browser does; it was not loaded."); return;
+  }
+  warn(""); state = s; persist(); show();
+});
+document.addEventListener("visibilitychange", () => {
+  settle();
+  visibleSince = document.hidden ? null : performance.now();
+  if (document.hidden) persist();
+});
+addEventListener("pagehide", () => { settle(); persist(); });
+
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (usable(s)) state = s;
+} catch { warn("Saved progress could not be read. Load a downloaded file if you have one."); }
+show();
+</script>
+</body>
+</html>
