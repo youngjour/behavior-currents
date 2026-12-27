@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- Nothing is loaded and nothing can be sent: the browser enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Tradition scope</title>
+<style>
+:root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 22%, transparent); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 1rem 1.25rem 9rem; font: 17px/1.6 system-ui, sans-serif; }
+header { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .85rem; }
+progress { flex: 1; min-width: 8rem; }
+details { font-size: .9rem; border-bottom: 1px solid var(--line); padding: .5rem 0; }
+h1 { font-size: 1.4rem; line-height: 1.3; margin: 1.25rem 0 .4rem; }
+.meta { font-size: .9rem; opacity: .8; margin: 0; }
+[lang=ko] { word-break: keep-all; }
+#name_ko { font-size: 1.15rem; font-weight: 600; margin: 0 0 .4rem; }
+h2 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+.note { font-size: .85rem; opacity: .8; margin: .2rem 0; }
+li { margin-bottom: .5rem; }
+li [lang=ko], li small, .en { display: block; }
+li small { opacity: .7; }
+table { border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--line); padding: .15rem 1rem .15rem 0; text-align: right; font-variant-numeric: tabular-nums; }
+#condition { font: inherit; flex: 1 1 100%; padding: .5rem; }
+button { font: inherit; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent; color: inherit; cursor: pointer; }
+header button { padding: .2rem .6rem; }
+button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+footer { position: fixed; inset: auto 0 0; background: Canvas; border-top: 1px solid var(--line); padding: .75rem 1.25rem; }
+footer > div { max-width: 43.5rem; margin: auto; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+kbd { font: inherit; font-weight: 700; margin-right: .35rem; }
+#partial { width: 100%; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <span id="count"></span><progress id="bar"></progress>
+  <button id="undo" title="U or Backspace">Undo (U)</button>
+  <button id="save">Download results</button>
+  <button id="load" title="Continue from a downloaded file">Load file</button>
+  <input id="file" type="file" accept=".json" hidden>
+</header>
+<p id="warn" role="alert" hidden></p>
+<details open>
+  <summary>What is being asked</summary>
+  <p>Does this tradition belong in a digest of new papers for readers interested in what people
+  actually do in built environments and how that knowledge returns to planning and design? The
+  review includes all 35 as the history of that knowledge. The digest may take fewer.</p>
+  <p>"Only in part" needs one sentence saying which papers of the tradition are in. That sentence
+  becomes the specification of a later gate, and it will be <strong>committed to the public
+  repository</strong>. The paper titles will not.</p>
+  <p>The Korean text is a machine translation. Where it and the original differ, the original counts.</p>
+</details>
+<main id="paper">
+  <h1 id="name"></h1>
+  <p id="name_ko" lang="ko"></p>
+  <p class="meta" id="cluster"></p>
+  <h2>Scope note in the review</h2>
+  <div id="note"></div>
+  <h2>Screening debates in the review</h2>
+  <ul id="screening"></ul>
+  <h2>All debates the review follows here</h2>
+  <ul id="debates"></ul>
+  <h2>Volume</h2>
+  <table><thead><tr><th>cites at least</th><th>1</th><th>2</th><th>3</th><th>5</th></tr></thead>
+    <tbody><tr id="weekly"></tr></tbody></table>
+  <p class="note">Median papers a week citing that many of this tradition's works, all types.</p>
+  <h2>Papers that carry only this tradition</h2>
+  <p id="sole"></p>
+  <h2 id="titles_head"></h2>
+  <p class="note">Drawn at random, not by citations, from the last 26 weeks.</p>
+  <ol id="titles"></ol>
+</main>
+<main id="done" hidden>
+  <h1>All judged</h1>
+  <p>Download the results now. They exist only in this browser until you do.</p>
+</main>
+<footer>
+  <div id="verdicts">
+    <button data-key="1"><kbd>1</kbd>In</button>
+    <button data-key="2"><kbd>2</kbd>Out</button>
+    <button data-key="3"><kbd>3</kbd>Only in part</button>
+  </div>
+  <form id="partial" hidden>
+    <label for="condition">Which papers of this tradition are in? One sentence.</label>
+    <input id="condition" type="text" autocomplete="off" maxlength="400">
+    <button type="submit" id="keep"><kbd>Enter</kbd>Save as "only in part"</button>
+    <button type="button" id="back"><kbd>Esc</kbd>Back</button>
+  </form>
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DATA = JSON.parse($("data").textContent);
+const KEY = "tradition-scope-" + DATA.sample;
+const VERDICTS = { 1: "in", 2: "out" };
+
+// rows: finished verdicts. drafts: conditions typed so far. spent: seconds so far per row, kept across undo and reload.
+let state = { sample: DATA.sample, rows: {}, spent: {}, drafts: {}, history: [] };
+let asking = false, current = null, visibleSince = null, shownAt = null;
+
+function warn(text) { $("warn").textContent = text; $("warn").hidden = !text; }
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { warn("This browser is not saving progress. Download the results before closing."); }
+}
+function usable(s) {
+  return s && s.sample === DATA.sample && s.rows && s.spent && s.drafts && Array.isArray(s.history);
+}
+
+// `seconds` counts only while the page is in view; `seconds_wall` also counts
+// time away from it.
+function settle() {
+  if (!current) return;
+  const now = performance.now();
+  const t = state.spent[current.id] ??= { seconds: 0, seconds_wall: 0 };
+  if (visibleSince !== null) { t.seconds += (now - visibleSince) / 1000; visibleSince = now; }
+  t.seconds_wall += (now - shownAt) / 1000;
+  shownAt = now;
+}
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e;
+}
+function pair(text, ko) {
+  const out = [el("span", text, "en")];
+  if (ko) { out.push(el("span", ko)); out[1].lang = "ko"; }
+  return out;
+}
+function list(id, items, none) {
+  $(id).replaceChildren(...(items.length ? items.map((x) => {
+    const li = document.createElement("li");
+    li.append(...pair(x.text, x.ko)); if (x.venue) li.append(el("small", x.venue));
+    return li;
+  }) : [el("li", none, "note")]));
+}
+const percent = (x) => (100 * x).toFixed(1) + "%";
+
+function show() {
+  asking = false; $("partial").hidden = true;
+  current = DATA.rows.find((r) => !state.rows[r.id]) || null;
+  const done = Object.keys(state.rows).length;
+  $("count").textContent = `${done} / ${DATA.rows.length}`;
+  $("bar").max = DATA.rows.length; $("bar").value = done;
+  $("undo").disabled = !state.history.length;
+  $("paper").hidden = !current; $("done").hidden = !!current;
+  $("verdicts").hidden = !current;
+  if (!current) return;
+  for (const f of ["name", "name_ko"]) $(f).textContent = current[f];
+  $("cluster").textContent = "Cluster: " + [current.cluster, current.cluster_ko].filter(Boolean).join(" · ");
+  $("note").replaceChildren(...(current.scope_note
+    ? pair(current.scope_note, current.scope_note_ko) : [el("p", "The review states none.", "note")]));
+  list("screening", current.screening_debates, "The review states none.");
+  list("debates", current.debates, "The review states none.");
+  $("weekly").replaceChildren(el("th", "a week"), ...["1", "2", "3", "5"].map((k) => el("td", String(current.weekly[k]))));
+  $("sole").textContent = `${percent(current.sole_own)} of the ${current.pool} papers citing 3 or more of its works `
+    + `carry no other tradition. Of all papers that cite 3 or more works of the review and at least one of this `
+    + `tradition, ${percent(current.sole_any)} carry no other.`;
+  $("titles_head").textContent = `${current.titles.length} of those ${current.pool} papers`;
+  list("titles", current.titles, "");
+  shownAt = performance.now();
+  visibleSince = document.hidden ? null : shownAt;
+  scrollTo(0, 0);
+}
+
+function record(verdict, condition) {
+  settle();
+  const t = state.spent[current.id];
+  state.rows[current.id] = {
+    verdict, condition, at: new Date().toISOString(),
+    seconds: Math.round(t.seconds * 10) / 10, seconds_wall: Math.round(t.seconds_wall * 10) / 10,
+  };
+  state.history.push(current.id);
+  persist(); show();
+}
+function undo() {
+  if (asking) { ask(false); return; }
+  if (!state.history.length) return;
+  settle();
+  delete state.rows[state.history.pop()];
+  persist(); show();
+}
+function ask(on) {
+  asking = on; $("verdicts").hidden = on; $("partial").hidden = !on;
+  if (on) { $("condition").value = state.drafts[current.id] || ""; $("condition").focus(); }
+  else $("condition").blur();
+}
+function press(key) {
+  if (!current || asking) return;
+  if (key === "3") ask(true);
+  else if (VERDICTS[key]) record(VERDICTS[key], null);
+}
+$("condition").addEventListener("input", () => { state.drafts[current.id] = $("condition").value; persist(); });
+// Enter also ends a Korean syllable being composed; that Enter must not save.
+$("condition").addEventListener("keydown", (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === "Escape") { e.preventDefault(); ask(false); }
+});
+$("partial").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = $("condition").value.trim();
+  if (!text) { warn("Without a sentence this is on hold, not judged. Write one, or go back."); return; }
+  warn(""); $("condition").blur(); record("part", text);
+});
+$("back").addEventListener("click", () => ask(false));
+
+document.addEventListener("keydown", (e) => {
+  if (asking || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "u" || e.key === "U" || e.key === "Backspace") { e.preventDefault(); undo(); }
+  else {
+    if (e.key === "3") e.preventDefault(); // or the 3 lands in the field it opens
+    press(e.key);
+  }
+});
+document.querySelectorAll("[data-key]").forEach((b) => b.addEventListener("click", () => {
+  b.blur(); press(b.dataset.key);
+}));
+$("undo").addEventListener("click", () => { $("undo").blur(); undo(); });
+$("save").addEventListener("click", () => {
+  settle(); persist(); $("save").blur();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: "application/json" }));
+  a.download = "tradition-scope.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+$("load").addEventListener("click", () => { $("load").blur(); $("file").click(); });
+$("file").addEventListener("change", async () => {
+  let s = null;
+  try { s = JSON.parse(await $("file").files[0].text()); } catch { /* reported below */ }
+  $("file").value = "";
+  if (!usable(s)) { warn("That file is not a result of this page."); return; }
+  if (Object.keys(s.rows).length < Object.keys(state.rows).length) {
+    warn("That file holds fewer judgements than this browser does; it was not loaded."); return;
+  }
+  warn(""); state = s; persist(); show();
+});
+document.addEventListener("visibilitychange", () => {
+  settle();
+  visibleSince = document.hidden ? null : performance.now();
+  if (document.hidden) persist();
+});
+addEventListener("pagehide", () => { settle(); persist(); });
+
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (usable(s)) state = s;
+} catch { warn("Saved progress could not be read. Load a downloaded file if you have one."); }
+show();
+</script>
+</body>
+</html>
