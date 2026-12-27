@@ -213,6 +213,12 @@ llm:
     # how that is spelled for a whole prompt file.
     prompt_version: "synthesis/daily@0.4.0"
     max_tokens: 400
+  # Two questions on whether a paper is in scope (issue #9). Not called by the
+  # daily run. The prompt may be edited twice at most, 0.2.0 and 0.3.0, before it
+  # is frozen; `scripts/scope_gate.py` refuses any other version.
+  scope_gate:
+    prompt_version: "scope/gate@0.1.0"
+    max_tokens: 400
 
 gate:
   # Low-volume, high-yield categories skip the keyword gate entirely (PRD §5.3).
