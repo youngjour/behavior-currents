@@ -85,3 +85,34 @@ of the 535 a week: a long list, and how to show it is left to the issue that bui
 The gate sends titles and abstracts to the provider set under `llm` in `config/pipeline.yaml`.
 **This is how the service is designed to run**, by the operator's decision in issue #9. It is
 looser than the "leaves the device" wording of #6. Abstracts are still never committed or published.
+
+---
+
+# Results
+
+## Tuning: two edits, written before the sealed half was opened
+
+All 80 papers had been judged. The tuning half only:
+
+| prompt | A and B | kappa | A | B |
+| --- | ---: | ---: | ---: | ---: |
+| `0.1.0` | 29/40 | 0.444 | 35/40 | 26/40 |
+| `0.2.0` | 32/40 | 0.595 | 32/40 | 31/40 |
+| `0.3.0` | 32/40 | 0.595 | 33/40 | 31/40 |
+
+- **`0.2.0`.** Most of the disagreement was on B. The model said no to reviews and to interview
+  studies that also offer a framework, and yes to house prices, to marmosets and to simulated
+  survey answers. The edit says that people are human, that a framework beside a finding is still a
+  finding, that a review can report one, and that prices and measures computed from maps are not by
+  themselves behavior. For A it said that a place which only locates the data is not enough.
+- **`0.3.0`.** That sentence on A was too narrow: it lost a study of the residents of a coastal
+  district and a facility-location paper. It was replaced: residents studied as residents count, and
+  so does where facilities go; a wide region, a landscape, a laboratory or a digital space does not.
+
+Both edits are spent and no third is asked for, because what is left on "A and B" is mostly not the
+prompt's to fix. Skin-cancer rates by state, park access computed from maps, and a
+facility-location tool with no user study were each judged a yes on B, which the sentence as
+written does not support. Of two similar park-access papers one was judged yes on B and the other
+no. Bending the prompt to those answers would have rewritten the criterion by the back door.
+
+`0.3.0` is frozen: level with `0.2.0` on "A and B" and one better on A.

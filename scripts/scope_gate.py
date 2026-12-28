@@ -17,13 +17,16 @@ Titles, abstracts and translations stay under `runs/scope_gate/`, which git igno
 from __future__ import annotations
 
 import argparse
+import copy
 import dataclasses
 import hashlib
 import json
 import random
 import re
 import sys
+import threading
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -47,6 +50,7 @@ SEED = 20261229
 HALVES = ("tuning", "sealed")
 EACH = 40
 CUT = 3
+AT_ONCE = 8  # calls to the model side by side
 MIN_ABSTRACT = 200  # characters; anything shorter is a stub, not an abstract
 AHEAD = 10  # candidates fetched per week, enough to pass over those without an abstract
 VERSIONS = ("scope/gate@0.1.0", "scope/gate@0.2.0", "scope/gate@0.3.0")  # first and two edits
@@ -183,11 +187,32 @@ def load_half(half: str) -> list[dict]:
 
 class Usage(UsageState):
     """The spend caps count here. The service's own tally is under `content/`,
-    which this measurement must not touch."""
+    which this measurement must not touch. Calls run side by side, so each adds
+    what it spent to the file under a lock instead of writing back what it read."""
+
+    lock = threading.RLock()
 
     @classmethod
     def path(cls) -> Path:
         return OUT / "llm_usage.json"
+
+    @classmethod
+    def load(cls) -> "Usage":
+        with cls.lock:
+            state = super().load()
+        state.__dict__["_read"] = copy.deepcopy(state)
+        return state
+
+    def save(self) -> None:
+        read = self.__dict__.pop("_read")
+        with self.lock:
+            now = UsageState.load.__func__(type(self))
+            for f in ("calls", "input_tokens", "output_tokens", "thinking_tokens", "cost_usd"):
+                setattr(now, f, round(getattr(now, f) + getattr(self, f) - getattr(read, f), 6))
+            for name, spent in self.by_task.items():
+                for f, value in spent.items():
+                    now.task(name)[f] = round(now.task(name)[f] + value - read.task(name)[f], 6)
+            UsageState.save(now)
 
 
 def prompt_now(client: LLMClient) -> dict:
@@ -225,8 +250,10 @@ def run(half: str) -> None:
     if target.exists():
         sys.exit(f"{target.name} exists; a version is run once")
     answers, usd, tokens = {}, 0.0, Counter()
-    for p in load_half(half):
-        got, resp = gate.ask(p["title"], p["abstract"], p["id"], client)
+    papers = load_half(half)
+    with ThreadPoolExecutor(AT_ONCE) as pool:
+        replies = list(pool.map(lambda p: gate.ask(p["title"], p["abstract"], p["id"], client), papers))
+    for p, (got, resp) in zip(papers, replies):
         if got is None:
             sys.exit(f"unusable answer for {p['id']}; nothing written")
         answers[p["row"]] = got

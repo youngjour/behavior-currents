@@ -217,7 +217,7 @@ llm:
   # daily run. The prompt may be edited twice at most, 0.2.0 and 0.3.0, before it
   # is frozen; `scripts/scope_gate.py` refuses any other version.
   scope_gate:
-    prompt_version: "scope/gate@0.1.0"
+    prompt_version: "scope/gate@0.3.0"
     max_tokens: 400
 
 gate:

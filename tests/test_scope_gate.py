@@ -60,6 +60,16 @@ def test_spend_is_counted_beside_the_run_and_not_under_content(folder):
     assert (service.read_bytes() if service.exists() else None) == before
 
 
+def test_calls_side_by_side_lose_no_spend(folder):
+    path, _ = folder
+    many = [paper(str(i), "tuning") for i in range(40)]
+    (path / "papers.json").write_text(json.dumps(many), encoding="utf-8")
+    sg.run("tuning")
+    spent = json.loads((path / "llm_usage.json").read_text())
+    assert spent["calls"] == spent["by_task"]["scope_gate"]["calls"] == 40
+    assert spent["input_tokens"] == 400 and spent["output_tokens"] == 200
+
+
 def test_the_criteria_are_the_same_on_the_page_and_in_the_prompt():
     html = sg.page([paper("1", "tuning")], {})
     data = json.loads(html.split('type="application/json">')[1].split("</script>")[0])
