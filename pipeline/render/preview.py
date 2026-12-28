@@ -166,6 +166,7 @@ def build_card(item: Item) -> dict:
         "affiliation": _affiliation(item),
         "facet_tags": _facet_tags(item),
         "links": _links(item),
+        "judged": item.provenance.scope_gate is not None,
     }
 
 

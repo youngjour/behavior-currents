@@ -153,6 +153,16 @@ body {
    Not the quiet day's styling: the day is not empty and must not look it. */
 .uc-headline--unranked .uc-headline__line { font-weight: 400; color: var(--uc-ink-soft); font-style: italic; }
 
+.uc-editor { margin: 0 0 2.5rem; }
+.uc-editor__label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--uc-ink-soft);
+  margin: 0 0 0.35rem;
+}
+.uc-editor__text { margin: 0; font-family: var(--uc-font-serif); font-size: 1.05rem; line-height: 1.6; }
+
 .uc-cards { display: flex; flex-direction: column; gap: 0; }
 
 /* Two columns from flex, and the fallback is the point: a client that does not
@@ -182,6 +192,8 @@ body {
 /* Keywords italic and faint, per mockup 6a. The mockup's own #9296a0 measures
    2.91:1 and fails AA, so this uses --uc-faint (#686d78, 5.10:1) — the same
    substitution 0j made everywhere else. **The italic is the mockup's.** */
+.uc-card__judged { margin: 0 0 0.35rem; color: var(--uc-faint); }
+.uc-card__judged svg { vertical-align: -1px; }
 .uc-card__facets { font-style: italic; color: var(--uc-faint); }
 .uc-card__was { color: var(--uc-faint); }
 .uc-card__facets { margin: 0; color: var(--uc-faint); }
