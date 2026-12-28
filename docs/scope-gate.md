@@ -116,3 +116,124 @@ written does not support. Of two similar park-access papers one was judged yes o
 no. Bending the prompt to those answers would have rewritten the criterion by the back door.
 
 `0.3.0` is frozen: level with `0.2.0` on "A and B" and one better on A.
+
+## Headline: the sealed 40
+
+**On "A and B" the model agrees with the operator on 25 of 40, 0.625 (95% 0.470-0.758), kappa 0.215
+(95% -0.100 to 0.514).** The kappa interval includes zero, so agreement beyond chance is not shown.
+Answering "no" to every paper would have agreed on 23 of 40. **The gate is not ready to decide what
+is in.** The prompt was run on this half once and has not been edited since.
+
+|  | agree | share | 95% Wilson | kappa | 95% bootstrap | both yes | both no | operator yes, model no | operator no, model yes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A and B | 25/40 | 0.625 | 0.470-0.758 | 0.215 | -0.100 to 0.514 | 8 | 17 | 9 | 6 |
+| question A | 29/40 | 0.725 | 0.572-0.839 | 0.442 | 0.154 to 0.695 | 18 | 11 | 8 | 3 |
+| question B | 29/40 | 0.725 | 0.572-0.839 | 0.442 | 0.163 to 0.697 | 18 | 11 | 8 | 3 |
+| would run it (operator) against A and B (model) | 24/40 | 0.600 | 0.446-0.737 | 0.175 | -0.132 to 0.467 | 8 | 16 | 10 | 6 |
+
+The tuning half gave 0.800 and kappa 0.595 with the same prompt. A drop is expected, because the
+prompt was fitted there; with 40 papers a side, chance is part of it too.
+
+## Which sentence is at fault
+
+Both: A and B agree on 29 of 40 each. On the sealed half:
+
+- **A, digital and simulated settings.** Of the 8 papers where the operator said yes and the model
+  no, 7 are about language models, digital twins, virtual reality, a serious game or a messaging
+  group. The eighth is about daylight and vegetation in Tibet. The operator reads A more widely than
+  "buildings, neighborhoods, cities, or the spatial networks that people move through".
+  The last prompt edit says that a laboratory, a digital space, a natural landscape or a wide region
+  does not count, so **that edit may have cost agreement here**. The tuning half held one paper
+  pointing the other way, on a conversational map interface, and the edit went with the sentence.
+- **A, the other way.** The operator said no and the model yes on women's free bus travel, on
+  neighborhood regeneration and diet, and on the design of green spaces.
+- **B, access computed from maps.** The operator said yes to two such papers, the model no. In the
+  tuning half they said yes to one and no to another. The sentence does not settle whether what
+  people *can* reach is a finding on what they *did*.
+- **B, systems and concepts.** The operator said yes to a trajectory generator, two digital-twin
+  papers, a place-search system and a conceptual chapter, which "not only a method, a framework or
+  a conceptual argument" appears to exclude.
+
+Whether these are the sentence, the operator's reading of it or slips cannot be told apart from one
+pass. **How often the operator agrees with themselves was not measured**, and it caps what any gate
+can reach. Speed does not explain it: 10 of the sealed papers took under 5 seconds and agree on 8;
+the other 30 agree on 17.
+
+## The operator's "A and B" against whether they would run it
+
+They differ on 3 of the sealed 40 and 1 of the tuning 40, 4 of 80 in all. Taken at face value the two
+criteria together track what the operator wants; the trouble is that the model does not read the
+sentences as the operator does. The four:
+
+| title | A | B | would run it |
+| --- | ---: | ---: | ---: |
+| Diagnosing 15-minute community life circle service levels and simulating policy scenarios in a high-density urban core: Shanghai’s Huangpu District | yes | no | yes |
+| Large Language Models in public policy research: methodological opportunities, normative standards, and potential challenges | yes | no | yes |
+| Impact of environmental light and vegetation on refractive development in children: a 15-month cohort study in Qamdo, Tibet | yes | yes | no |
+| DAYLIGHTING AS A BIOPHILIC STRATEGY FOR ENERGYEFFICIENT, CLIMATE-RESPONSIVE ONCOLOGY CENTRES IN HOT CLIMATES A QUALITATIVE ANALYSIS WITH REFERENCE TO MINNA, NIGER STATE, NIGERIA | yes | yes | no |
+
+## Every disagreement on the sealed half
+
+| title | operator A/B | model A/B | model on A | model on B |
+| --- | ---: | ---: | ---: | ---: |
+| No place for soul calling: Cultural factors affecting post-resettlement housing modification of the Wa ethnic group in China | yes/no | yes/yes | The paper focuses on post-resettlement housing modifications within a specific Wa ethnic village built environment in Yunnan, China. | The study collects empirical data through architectural mapping, 3D scanning, and interviews, finding that 95% of households modified their homes to accommodate cultural rituals such as soul calling. |
+| From GPS Points to Travel Patterns: Flexible and Semantic Trajectory Generation with LLMs | no/yes | no/no | The paper focuses on generating synthetic trajectory data for smart city applications using machine learning models rather than studying a specific physical built environment. | The study presents a data generation framework (HTP) using large language models and evaluates its algorithmic performance against baseline computational models without reporting findings on actual human behaviors or opinions. |
+| Psychological evaluation framework for AI-assisted landscape design of green spaces | no/yes | yes/yes | The study focuses on the physical design elements of urban green spaces, which are part of the built environment. | The authors conducted questionnaires to measure how participants' impressions changed in response to different visual features of the green spaces. |
+| 15-Minute Employment Accessibility of Autonomous-Vehicle Feeders: A Case Study of a Shanghai Pilot Demonstration Zone | yes/yes | yes/no | The study focuses on spatial accessibility and transportation networks within specific urban station areas and corridors in Shanghai. | The paper models accessibility based on map network travel times and point-of-interest data rather than observing or surveying actual human travel behavior or perceptions. |
+| Beyond the Rankings: A Tract-Level Spatial Accessibility Analysis of Urban Livability in Fargo, North Dakota, United States | yes/yes | yes/no | The study focuses on spatial accessibility to urban amenities like grocery stores, healthcare, and parks across census tracts and road networks in Fargo, North Dakota. | The paper relies entirely on spatial network modeling and census data to compute accessibility metrics, without observing human behavior or capturing human opinions. |
+| Revisiting sufficientarianism in accessibility research: a review of accessibility poverty | yes/no | yes/yes | The paper focuses on urban transport networks and people's spatial accessibility to essential destinations. | The article is a scoping review of empirical studies that reports how accessibility poverty and access thresholds have been evaluated and experienced in existing literature. |
+| Analyzing Digital Burnout Through the Lens of Attention Restoration Theory and Indian Psychological Frameworks | no/yes | no/no | The paper focuses on digital hyperconnectivity, psychological frameworks, and digital spaces rather than the physical built environment. | The chapter presents a conceptual synthesis and theoretical framework rather than reporting empirical findings on what people actually did or think. |
+| Exploring Arctic Water–Energy–Food Infrastructure Through Facilitated Gameplay: A Study with Southern Canadian Adults | yes/yes | no/yes | The study focuses on participant interactions with a 3D digital serious game (NexusQuest) rather than examining a physical built environment directly. | The paper includes empirical findings based on qualitative analysis of participant discussions, interviews, and pre/post self-ratings of their understanding. |
+| Exploring the impact of women’s free bus services on women’s mobility and quality of life | no/yes | yes/yes | The study focuses on urban public transit networks and spatial zones within the Greater Hyderabad Municipal Corporation region. | The paper uses survey data from 410 women to measure changes in their travel modes, travel costs, and perceptions of quality of life. |
+| Large Language Models in public policy research: methodological opportunities, normative standards, and potential challenges | yes/no | no/no | The paper focuses on public policy research methods and large language models rather than physical buildings, neighborhoods, or urban spatial networks. | The paper presents a conceptual framework and methodological analysis for using large language models without empirical findings on human behavior or attitudes. |
+| Impact of environmental light and vegetation on refractive development in children: a 15-month cohort study in Qamdo, Tibet | yes/yes | no/no | The study focuses on the surrounding natural environment, specifically greenness (NDVI), altitude, and sunlight levels, rather than the built environment or urban spatial networks. | The paper measures physical eye health outcomes (refractive error and myopia progression) via clinical screenings rather than human behavior, actions, or reported thoughts. |
+| Food-Led Neighborhood Regeneration and the Fruit and Vegetable Intake of Local Residents: The Mediating Role of Food Access | no/yes | yes/yes | The paper examines food-led neighborhood regeneration and local food outlet access within urban neighborhoods in Chengdu, China. | The study analyzes data on local residents' actual fruit and vegetable intake in relation to their food access environment. |
+| The Long Shadow of Housing Discrimination: Evidence from Racial Covenants | yes/no | yes/yes | The paper examines the built environment by analyzing parcel-level data, neighborhood formation, public infrastructure placement, and spatial housing segregation in urban neighborhoods. | The study measures actual historical outcomes regarding the racial composition of neighborhood residents and housing price differentials over several decades. |
+| A Scalable, Interoperable Reference Architecture for AI-Enabled Urban Digital Twins: From Geospatial Data Requirements to Operational Deployment | yes/yes | no/no | The paper focuses on the software reference architecture and data infrastructure for urban digital twin systems rather than studying the physical built environment itself. | The study focuses on system performance metrics, data integration patterns, and platform architecture rather than empirical findings about human behavior or perceptions. |
+| Effects of Pedestrian State and Lateral Distance on Discomfort During Encounters with Autonomous Mobile Robots | yes/yes | no/yes | The study was conducted using a virtual reality environment rather than a real-world physical built environment. | The paper evaluated human participants' perceived discomfort levels and discomfort distances during simulated encounters with robots. |
+| From WhatsApp to Third Place: Storytelling, Social Ties and Disaster Recovery Among Older Adults | yes/yes | no/yes | The study focuses on a WhatsApp-based digital platform rather than physical buildings, urban neighborhoods, or real-world spatial environments. | The paper includes empirical findings from individual evaluation interviews with 24 older earthquake survivors who shared their experiences and feelings about participating in online gatherings. |
+| Advancing high-stakes workforce training and learning with emerging digital twin technologies | yes/yes | no/no | The paper focuses on digital twin technologies and virtual simulation systems for workforce training rather than physical built environments. | The research is a bibliometric analysis of existing literature on digital twins and does not collect or report empirical data on human behavior or opinions. |
+| Atmosphere-Aware Place Discovery: Semantic Urban Mapping with Multimodal Vibe Enrichment | yes/yes | yes/no | The paper focuses on urban environments, specifically points of interest and neighborhoods within London. | The study evaluates a computational retrieval system using an algorithmic benchmark rather than empirical observations, surveys, or behavioral data of actual human users. |
+| Contextual Word Association to Explore Implicit Regional Biases in LLMs | yes/no | no/no | The study focuses on regional biases within artificial intelligence large language models rather than physical buildings, neighborhoods, or urban spatial networks. | The paper evaluates the output associations of language models under different persona prompts rather than empirical human behavior or opinions. |
+
+## The tuning 40: the sample the prompt was fitted to
+
+Not evidence of how well the gate works. `scope/gate@0.3.0`:
+
+|  | agree | share | 95% Wilson | kappa | 95% bootstrap | both yes | both no | operator yes, model no | operator no, model yes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A and B | 32/40 | 0.800 | 0.652-0.895 | 0.595 | 0.340 to 0.833 | 13 | 19 | 6 | 2 |
+| question A | 33/40 | 0.825 | 0.681-0.913 | 0.632 | 0.360 to 0.849 | 21 | 12 | 4 | 3 |
+| question B | 31/40 | 0.775 | 0.625-0.877 | 0.548 | 0.268 to 0.796 | 17 | 14 | 5 | 4 |
+| would run it (operator) against A and B (model) | 33/40 | 0.825 | 0.681-0.913 | 0.641 | 0.389 to 0.850 | 13 | 20 | 5 | 2 |
+
+| title | operator A/B | model A/B | model on A | model on B |
+| --- | ---: | ---: | ---: | ---: |
+| Methodological specification, scoring framework and construct validation for the Small Area Quality of Life Index (SA-QoLI) | yes/no | no/no | The paper focuses on the development and validation of an index at the level of small geographic areas across the country of Ireland. | The abstract only outlines the methodological specifications, scoring framework, data corrections, and validation protocols for an index, without presenting empirical results on human behavior or perceptions. |
+| The Impact of Urban Verticality on Gendered Patterns of Melanoma Incidence Across U.S. States | yes/yes | no/no | landscape-level analysis covers broad regions and whole U.S. states rather than specific local built environments, cities, or neighborhoods. | The paper uses state-level health registry data on melanoma incidence rates rather than measuring human behaviors, perceptions, or direct human actions. |
+| Emotional benefits of Forest School programmes for primary school children | yes/yes | no/yes | The study focuses on natural forest environments rather than the built environment of buildings, neighborhoods, or cities. | The paper measures changes in emotional states, positive/negative affect, and self-esteem reported by primary school children before and after participating in a session. |
+| DAYLIGHTING AS A BIOPHILIC STRATEGY FOR ENERGYEFFICIENT, CLIMATE-RESPONSIVE ONCOLOGY CENTRES IN HOT CLIMATES A QUALITATIVE ANALYSIS WITH REFERENCE TO MINNA, NIGER STATE, NIGERIA | yes/yes | yes/no | The paper examines the architectural design, specifically daylighting strategies and building orientation, of oncology healthcare facilities located in Minna, Nigeria. | The study relies entirely on a qualitative synthesis of existing literature and design precedents to construct a framework, without gathering new empirical data on actual human behavior or perceptions. |
+| An uncertainty-driven approach to assessing urban thermal comfort across intra- and inter-city scales: insights from multiple cities | no/no | yes/no | The paper focuses on evaluating outdoor thermal conditions and spatial indicators across eight Iranian cities. | The study only calculates spatial indicators using remote sensing, census data, and expert criterion weighting, without reporting empirical findings on human behavior or perceptions. |
+| An Integrated Spatial Data Infrastructure for Sustainable Tourism Planning: Development and Implementation in the Lake Ohrid Region | no/no | yes/no | The study focuses on the Lake Ohrid region, specifically examining the built environment through tourism infrastructure, transportation networks, and cultural heritage sites. | The research relies on map-based spatial modeling and suitability evaluations rather than measuring actual human behavior, perceptions, or choices. |
+| Large Language Models as Research Assistants: A Cross-Disciplinary Systematic Literature Review | no/no | no/yes | The study focuses on the application of large language models in academic research environments rather than physical buildings, neighborhoods, or urban spatial networks. | The paper synthesizes empirical findings on how human researchers perform when using AI assistants, including specific speed improvements and behavioral metrics. |
+| Racial residential segregation and food insecurity: Examining disparities in Black-White food insecurity across U.S. metropolitan areas | no/no | yes/yes | The paper focuses on racial residential segregation across U.S. metropolitan areas, which involves the spatial organization and neighborhoods of cities. | The study reports empirical findings on food insecurity disparities among Black and White human households based on data analysis. |
+| Moral norms and consumer innovativeness independently explain sustainable tourism behavior among Vietnamese Generation Z | no/no | no/yes | The study focuses on tourists' psychological drivers and general sustainable tourism behaviors rather than specific physical built environments or spatial networks. | The study uses survey data from 302 Vietnamese Generation Z tourists to measure how moral norms and consumer innovativeness influence their reported sustainable behaviors. |
+| Tax on Expressiveness: Users’ One-Way Adaptation in CUI–GIS Interaction | yes/yes | no/yes | The paper focuses on the software user interface design of conversational geographic information systems (GIS), which is a digital tool rather than the built environment itself. | The study evaluates human behavior by analyzing real-world interaction sequences and user repair strategies when encountering system rejections. |
+| Multimodal urban park service accessibility and spatial distributional inequality through a multiscale assessment | yes/yes | yes/no | The study focuses on the spatial distribution and accessibility of urban parks across residential communities in Nanjing. | The paper uses spatial accessibility modeling and API-derived travel data to calculate park service metrics, without examining actual human behaviors, preferences, or perceptions. |
+| SOCA: A Conversational Agent for Facility Location Problems | yes/yes | yes/no | The paper focuses on developing a computational tool (a conversational agent) for facility location problems across spatial environments. | The study demonstrates technical feasibility and software performance through worked examples, leaving human usability studies for future work. |
+| Compact City Development and Environmental Sustainability in Port Harcourt Metropolis: Challenges, Prospects, and Planning Implications | yes/no | yes/yes | The study focuses on urban planning and environmental sustainability within the Port Harcourt Metropolis. | The paper includes empirical findings from questionnaires administered to key informants regarding their perceptions and opinions on compact city development. |
+| Dark Fantasy, Medieval Aesthetics, Liminal Spaces, and the Backrooms: A Conceptual Essay on Atmospheric Media, Attention, and Psychological Distance | no/yes | no/no | The paper focuses on digital visual culture and virtual atmospheric environments rather than physical built environments. | The paper is a conceptual essay proposing theoretical arguments and frameworks rather than presenting empirical findings about human behavior or thoughts. |
+
+## Cost
+
+160 calls on the 80 papers, three passes over the tuning half and one over the sealed, $0.275. The
+sealed pass was $0.0718 for 40, so about $0.80 a week for the 455 or so papers with an abstract.
+
+## What this does not say
+
+- One operator, one pass, 40 papers. The operator worked with a Korean translation beside the
+  original; the model saw the original only.
+- Only papers with an abstract, and only those citing three or more works of the review.
+- These 80 are now spent. A changed criterion or prompt needs a new sealed sample.
+- Nothing is wired into the daily run. The collector, the classifier and the decision logic are
+  untouched, and no label from #6, #7 or here trained anything.
