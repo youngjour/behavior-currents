@@ -1,0 +1,8 @@
+{
+ "version": "scope/gate@0.3.0",
+ "model": "gemini-3.5-flash",
+ "prompt_sha256": "a45bf3c5495b14f1b7697dbe510aaddfcf9a62f40ab09123132f040f1b565e96",
+ "sealed_ids_sha256": "6f6b2490f2e044208d6cd2b7744d1c131e082761cf8807149390e49467dc537b",
+ "sealed": 40,
+ "at": "2026-12-28T14:08:58+00:00"
+}
