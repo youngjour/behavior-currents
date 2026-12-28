@@ -159,10 +159,14 @@
       A day is the citable unit — there is no issue number, and inventing one
       here would make this page the source of a fact that exists nowhere else.
     </p>
+    {% if example.date %}
     <pre class="uc-doc__cite">Behavior Currents ({{ stats.first_month.split(' ')[-1] }}–).
 Institute for Latent Publics.
 Issue {{ example.date }}. {{ example.url }}
 Accessed &lt;date&gt;.</pre>
+    {% else %}
+    <p class="uc-doc__note">No issue has been published yet, so there is no day to cite.</p>
+    {% endif %}
     <p class="uc-doc__note">
       If you are citing what we selected or scored, cite the day. If you are
       citing a paper we listed, cite the paper — its identifier is in the

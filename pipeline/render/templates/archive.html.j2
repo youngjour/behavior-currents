@@ -37,6 +37,11 @@
 
   <header class="uc-archive__masthead">
     <h1 class="uc-archive__h1">Archive</h1>
+    {%- if not month %}
+
+    <p class="uc-archive__summary">No issue has been published yet.</p>
+    {%- else %}
+
     <p class="uc-archive__summary">
       {{ stats.published_days }} issues since {{ stats.first_month }} ·
       {{ stats.total_published }} papers published ·
@@ -45,10 +50,13 @@
       Quiet days are kept: each still reviews what appeared. A day we could not
       see is marked as that, and never as a quiet one.
     </p>
+    {%- endif %}
+
   </header>
 
   {#- The tabs. The current month is a `span`, not a link to itself — a tab that
       navigates to the page you are on is a dead control that looks live. -#}
+  {% if tabs %}
   <nav class="uc-tabs" aria-label="Archive by month">
     {% for tab in tabs %}
     {% if tab.current %}
@@ -58,6 +66,7 @@
     {% endif %}
     {% endfor %}
   </nav>
+  {% endif %}
 
   {% if month %}
   <section class="uc-month">

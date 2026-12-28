@@ -78,7 +78,11 @@ jobs:
           # `main`, not `github.sha`: on a `workflow_run` event that SHA is the
           # commit the daily run started from, and the issue it just published
           # is in the commit after it.
-          ref: main
+          #
+          # A person dispatching this from another branch gets that branch, so
+          # that a fix to the build can be seen to work before it is merged
+          # (issue #4). The deploy below is for `main` alone.
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
           fetch-depth: 1
 
       - name: Install uv
@@ -131,6 +135,9 @@ jobs:
 
   deploy:
     needs: build
+    # Only `main` reaches the web. A dispatch from any other branch stops at the
+    # build. `workflow_run` always runs on the default branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

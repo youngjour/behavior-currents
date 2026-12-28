@@ -82,6 +82,20 @@ def load_issues() -> list[Issue]:
     return sorted(out, key=lambda i: i.date)
 
 
+def archive_is_empty() -> bool:
+    """True when no issue has been published yet, which is a normal state (#4).
+
+    Decided by the files and not by `load_issues`, which passes over a file it
+    cannot read. An archive whose every issue is unreadable is broken, and
+    calling it empty would turn a real failure into a green build, so that
+    raises instead.
+    """
+    files = list((paths.CONTENT / "issues").glob("*.json"))
+    if files and not load_issues():
+        raise RuntimeError(f"{len(files)} issue files in the archive and none of them can be read")
+    return not files
+
+
 def item_index() -> dict[str, Item]:
     return {it.work_key: it for it in store.iter_items()}
 
@@ -498,10 +512,11 @@ def build_home(out: Optional[Path] = None) -> Path:
     # Derived, like every other number on this page: the description a search
     # engine shows is the same sentence the page opens with, built from the
     # archive rather than typed into the template.
+    scope = f"{stats['arxiv_categories']} arXiv categories and {stats['journals']} journals. "
     description = (
-        f"{stats['arxiv_categories']} arXiv categories and {stats['journals']} journals. "
-        f"{stats['published_days']} issues since {stats['first_month']}; "
+        f"{scope}{stats['published_days']} issues since {stats['first_month']}; "
         f"{stats['total_published']} papers worth your time, and the quiet days said so."
+        if rows else f"{scope}No issue has been published yet."
     )
     html = env.get_template("home.html.j2").render(
         head_extras=Markup(head_extras(
@@ -585,6 +600,11 @@ def build_archive(out: Optional[Path] = None) -> list[Path]:
     Returns every path written. Mockup 6b's tabs are real navigation: each is an
     `<a href>` to a page that exists, so the archive works with JavaScript off,
     in a feed reader, and for a crawler.
+
+    With no issues there are no months and the landing page is still written,
+    saying so (#4). Every page's navigation, the home page and the sitemap name
+    `archive.html`; one page that exists is simpler than four places that each
+    have to know when not to link to it.
     """
     issues = load_issues()
     items = item_index()
@@ -597,7 +617,7 @@ def build_archive(out: Optional[Path] = None) -> list[Path]:
     raw_css = (TEMPLATE_DIR / "base.css.j2").read_text(encoding="utf-8")
     written: list[Path] = []
 
-    for i, month in enumerate(months):
+    for i, month in enumerate(months or [None]):
         newest = i == 0
         # `archive.html` sits beside `assets/`; `archive/2026-07.html` is a
         # directory deeper, and a font path that is right for one is a 404 for
@@ -610,18 +630,19 @@ def build_archive(out: Optional[Path] = None) -> list[Path]:
         month_desc = (
             f"Behavior Currents issues from {month['label']}: {month['published']} "
             f"published, {month['quiet']} quiet, {month['missing']} not seen."
+            if month else "Behavior Currents archive. No issue has been published yet."
         )
         html = env.get_template("archive.html.j2").render(
             head_extras=Markup(head_extras(
                 root,
                 description=month_desc,
                 path="archive.html" if newest else f"archive/{month['key']}.html",
-                title=f"Behavior Currents — Archive — {month['label']}",
+                title="Behavior Currents — Archive" + (f" — {month['label']}" if month else ""),
             )),
             nav=nav_links(root, lead),
             stats=stats,
             month=month,
-            tabs=_month_tabs(months, month["key"], root),
+            tabs=_month_tabs(months, month["key"], root) if month else [],
             root=root,
             # `or 1` on the outside too: an archive whose every row published
             # nothing gives `max(...)` of 0, and the bar width divides by

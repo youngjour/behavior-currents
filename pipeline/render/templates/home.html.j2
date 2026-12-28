@@ -33,7 +33,9 @@
     </h1>
     <p class="uc-mission__lede">
       {{ stats.arxiv_categories }} arXiv categories, {{ stats.journals }} journals —
-      {% if stats.range_low == stats.range_high %}
+      {% if not rows %}
+      no issue has been published yet.
+      {% elif stats.range_low == stats.range_high %}
       about {{ stats.range_low }} papers a day worth your time.
       {% else %}
       the {{ stats.range_low }}–{{ stats.range_high }} papers a day worth your time.
@@ -81,6 +83,7 @@
   </section>
   {% endif %}
 
+  {% if rows %}
   <section class="uc-archive">
     <div class="uc-archive__head">
       <h2 class="uc-archive__title">Archive — last {{ rows|length }} days</h2>
@@ -121,6 +124,7 @@
     </p>
     {% with issue_href = "issues/" %}{% include "_archive_rows.html.j2" %}{% endwith %}
   </section>
+  {% endif %}
 
   {#- How this is made (Launch A, A2). No separate About page — YJUN's call —
       and this is the page somebody arriving from a search result lands on, so
