@@ -29,6 +29,12 @@
     {% if card.affiliation %}
     <p class="uc-card__affiliation">{{ card.affiliation }}</p>
     {% endif %}
+    {% if card.judged %}
+    <p class="uc-card__judged" title="A model read the abstract and judged this paper in scope">
+      <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M1.5 1.5h6l7 7-6 6-7-7z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg>
+      scope judged by a model
+    </p>
+    {% endif %}
     {% if card.facet_tags %}
     <p class="uc-card__facets">
       {% for tag in card.facet_tags %}<span class="uc-tag" data-entity-id="{{ tag.id }}">{{ tag.label }}</span>{% if not loop.last %}<span class="uc-tag__sep"> · </span>{% endif %}{% endfor %}

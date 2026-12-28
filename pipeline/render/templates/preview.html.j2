@@ -28,6 +28,9 @@
       doing that in the verdict while the page undid it two lines later. So a
       silent source's clause is dropped rather than shown as zero: we did query
       those categories, and what we cannot claim is that they contributed. -#}
+  {% if issue.trial %}
+  <p class="uc-scanmeta">{{ issue.trial }}</p>
+  {% else %}
   <p class="uc-scanmeta">
     {% if 'arXiv' not in silent %}{{ scan_meta.arxiv_categories }} arXiv categories<span class="uc-scanmeta__sep">·</span>
     {% endif %}
@@ -38,6 +41,7 @@
     <span class="uc-scanmeta__unreadable">{{ scan_meta.unreadable_count }} without an open abstract</span>
     {%- endif %}
   </p>
+  {% endif %}
 
   {#- And it says so in words, including what it does **not** mean. The mark
       stands beside `not seen`, `filled in later` and `no headline`: lowercase,
@@ -195,6 +199,13 @@
   </section>
   {% endif %}
 
+  {% if issue.editor_note %}
+  <section class="uc-editor">
+    <p class="uc-editor__label">Editor's note</p>
+    <p class="uc-editor__text">{{ issue.editor_note }}</p>
+  </section>
+  {% endif %}
+
   <div class="uc-cards">
     {% for card in cards %}{% include "item_card.html.j2" %}{% endfor %}
   </div>
@@ -234,11 +245,19 @@
       created this section was "title, authors, whatever is available", and a
       record with no abstract is exactly where a byline does the most work. -#}
   <section class="uc-also">
+    {% if issue.trial %}
+    <h2 class="uc-also__title">Not judged</h2>
+    <p class="uc-also__note">
+      These appeared the same week and cite the same literature. Their abstracts
+      are not openly available, so nobody has judged whether they belong here.
+    </p>
+    {% else %}
     <h2 class="uc-also__title">Also published today</h2>
     <p class="uc-also__note">
       These appeared today in journals we track. Their abstracts are not openly
       available, so we cannot summarise them.
     </p>
+    {% endif %}
     <ul class="uc-also__list">
       {% for row in unreadable %}
       <li class="uc-also__item" data-work-key="{{ row.work_key }}">

@@ -461,6 +461,18 @@
       "title": "Date",
       "type": "string"
     },
+    "editor_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Editor Note"
+    },
     "headline": {
       "$ref": "#/$defs/Headline"
     },
@@ -513,6 +525,18 @@
         }
       ],
       "default": null
+    },
+    "trial": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trial"
     },
     "unreadable": {
       "items": {

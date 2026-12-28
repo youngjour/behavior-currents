@@ -591,6 +591,17 @@
           "title": "Pipeline Version",
           "type": "string"
         },
+        "scope_gate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LlmProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "tokens": {
           "$ref": "#/$defs/Tokens"
         }

@@ -290,6 +290,10 @@ class Provenance(StrictModel):
     # abstract" stopped being the same statement; the enrichment order is
     # openalex → crossref → springer_api, and `none` is a measurable outcome.
     abstract_source: AbstractSource = "none"
+    # The model and prompt that judged this paper in scope from its abstract
+    # (`pipeline/scope_gate.py`, issue #13). None when no model judged it. The
+    # card carries a small tag mark when it is set.
+    scope_gate: Optional[LlmProvenance] = None
 
 
 class Review(StrictModel):
@@ -537,6 +541,12 @@ class Issue(StrictModel):
     # written before phase 0i has none, and because a day with no measured
     # connection legitimately produces very little.
     synthesis: Optional[Synthesis] = None
+    # One paragraph on why these papers, in the editor's voice (issue #13).
+    editor_note: Optional[str] = None
+    # Set only on an issue made to be looked at and not published. Says how its
+    # papers were chosen, and replaces the scan line, which would otherwise
+    # claim categories and journals that such an issue never read.
+    trial: Optional[str] = None
     run_id: Optional[str] = None
 
     @property
