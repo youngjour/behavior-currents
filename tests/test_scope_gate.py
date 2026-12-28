@@ -33,6 +33,8 @@ def folder(tmp_path, monkeypatch):
     papers = [paper("1", "tuning"), paper("2", "sealed")]
     (tmp_path / "papers.json").write_text(json.dumps(papers), encoding="utf-8")
     (tmp_path / "key.json").write_text(json.dumps({"rows": papers}), encoding="utf-8")
+    # #9 is a closed measurement; its steps are tested as of its last prompt version.
+    monkeypatch.setattr(LLMClient, "prompt_version", sg.VERSIONS[-1])
     asked = []
 
     def caller(system, user):
@@ -76,6 +78,21 @@ def test_the_criteria_are_the_same_on_the_page_and_in_the_prompt():
     prompt = gate.system_prompt()
     assert [c["text"] for c in data["criteria"]] == list(gate.CRITERIA.values())
     assert all(c in prompt for c in gate.CRITERIA.values()) and "{{" not in prompt
+
+
+def test_the_settled_prompt_asks_about_behavior_before_outcomes():
+    """#11, B-2. The other order drops environment-behavior-health studies whole."""
+    prompt = gate.system_prompt()
+    assert all(c in prompt for c in gate.READINGS.values())
+    assert prompt.index("something people did, or on an opinion") < prompt.index("no such finding, only")
+    assert "stays yes when the paper also reports a disease" in " ".join(prompt.split())
+
+
+def test_the_settled_prompt_is_not_one_that_was_measured():
+    assert cfg("llm.scope_gate.prompt_version") not in sg.VERSIONS
+    doc = (sg.ROOT / "docs" / "scope-gate.md").read_text(encoding="utf-8")
+    assert "Adopted on the operator's authority · κ not measured" in doc
+    assert "0.215" in doc and "-0.100 to 0.514" in doc
 
 
 def test_two_preferences_are_kept_out_of_the_gate():
@@ -125,7 +142,7 @@ def test_an_edited_prompt_cannot_open_the_sealed_half(folder, monkeypatch):
 
 
 def test_a_third_edit_is_refused(folder, monkeypatch):
-    assert len(sg.VERSIONS) == 3 and cfg("llm.scope_gate.prompt_version") in sg.VERSIONS
+    assert len(sg.VERSIONS) == 3
     monkeypatch.setattr(LLMClient, "prompt_version", "scope/gate@0.4.0")
     with pytest.raises(SystemExit, match="two edits is the limit"):
         sg.run("tuning")

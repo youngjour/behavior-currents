@@ -244,7 +244,7 @@ def run(half: str) -> None:
     client = LLMClient(task="scope_gate")
     now = prompt_now(client)
     if now["version"] not in VERSIONS:
-        sys.exit(f"{now['version']}: two edits is the limit. Stop and report.")
+        sys.exit(f"{now['version']}: two edits is the limit, and #9 is closed. Stop and report.")
     require_open(half, now)
     target = answers_path(half, now["version"])
     if target.exists():

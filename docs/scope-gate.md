@@ -1,5 +1,10 @@
 # A gate that reads the abstract, and how far it agrees with the operator
 
+> **Adopted on the operator's authority · κ not measured** (운영자 권한으로 채택됨 · κ 미측정),
+> 2026-12-28, issue #11. The criteria in force are under "The criteria in force" at the end. The
+> only agreement ever measured is that of an earlier prompt, `0.3.0`: 25 of 40 on the sealed half,
+> kappa 0.215 (95% -0.100 to 0.514).
+
 What issue #9 asked for, made with `scripts/scope_gate.py` and `pipeline/scope_gate.py`. This part
 was written on 2026-12-28, **before any of the 80 papers was judged and before the model was asked
 about any of them**. Results are added below it and do not change it.
@@ -237,3 +242,75 @@ sealed pass was $0.0718 for 40, so about $0.80 a week for the 455 or so papers w
 - These 80 are now spent. A changed criterion or prompt needs a new sealed sample.
 - Nothing is wired into the daily run. The collector, the classifier and the decision logic are
   untouched, and no label from #6, #7 or here trained anything.
+
+---
+
+# The criteria in force (issue #11, 2026-12-28)
+
+**Adopted on the operator's authority · κ not measured.** The operator read the disagreements above
+and took the model's reading wherever the two differed. Everything above this line is the record of
+#9 and is unchanged, apart from the note at the top.
+
+A paper is in when **both** A and B hold. Translated from the Korean of the issue:
+
+- **A.** It is about the built environment: buildings, neighborhoods, cities, or the spatial
+  networks that people move through.
+- **A-1.** Digital and virtual settings are not the built environment. Studies of language models,
+  digital twins, virtual reality, games or messaging groups are out. So are laboratory settings.
+- **B.** It has a finding on what people actually did in that environment, or on what they think:
+  not only a method, a framework or a conceptual argument.
+- **B-1.** Access computed from maps is not something people did: "can reach" is a calculation, not
+  an observation. The same goes for prices and other computed measures.
+- **B-2.** Health comes in as behavior and not as disease. Walking, exercise and sitting time are
+  things people did. Short sight, refraction, incidence and prevalence are things that happened to
+  them. Findings from observation, surveys and interviews count.
+
+The prompt is `scope/gate@1.0.0`. The two leanings of #7, about qualitative work and about education
+and cognitive science, are still not in it. The guidance written for `0.2.0` and `0.3.0` stays where
+the criteria do not replace it: residents of a place and the siting of facilities count for A, a
+wide region or a natural landscape does not.
+
+## B-2 is asked in order
+
+1. Is there a finding on something people did or an opinion they hold? Then **B holds**, even if a
+   disease outcome is reported beside it.
+2. Is there no such finding, only what happened to bodies? Then **B does not hold**.
+
+The order matters because the usual design in work on the built environment and physical activity
+runs from environment to behavior to health. "Health is out" would drop the main body of that
+tradition. The operator's words: *"physical activity 등 실제 사람들의 활동과 관련된 것이지 근시나 아동
+굴절 등 특정 질병과 관련된 것은 아닙니다."* (It is about what people actually do, such as physical
+activity, and not about particular diseases such as short sight or refraction in children.)
+
+## Why the kappa above does not grade this gate
+
+- **It stands as measured**: 25 of 40, kappa 0.215 (95% -0.100 to 0.514, which includes zero), where
+  answering "no" to everything agrees on 23 of 40.
+- **It is about another prompt**, and the sample is spent: the judge changed the criteria after
+  seeing the disagreements. What it measured is how widely the operator read the sentences at the
+  time, which the operator has since said was too widely.
+- **The sign of the measure turned over.** On question A the tuning half agreed on 35 of 40 with
+  `0.1.0`, 32 with `0.2.0` and 33 with `0.3.0`. The operator now sides with the model where they
+  differed, so on A agreement with their labels fell as the gate moved toward what they want.
+  The order of events matters. The fall to 32 came with `0.2.0`, before any sentence on digital
+  spaces. That sentence came with `0.3.0`, and the tuning half shows no loss from it: the one
+  digital paper there was already a "no" to the model in every version. The two papers `0.3.0`
+  newly lost went on the wide-region and landscape wording. Where the digital reading shows is the
+  sealed half: 7 of the 8 papers on which only the operator said yes to A.
+
+Agreement with the operator is therefore no longer the target. Neither the operator's agreement with
+themselves nor agreement on a new sample is to be measured: the operator has deferred to the model,
+so neither number would change what is done.
+
+## The four papers that did not fit
+
+| paper | now |
+| --- | --- |
+| Large Language Models in public policy research | the operator calls their answer a mistake; A-1 also excludes it |
+| Daylighting in oncology centres, Minna | the operator calls their answer a mistake |
+| 15-minute life circles, Huangpu District, Shanghai | B-1, access computed from maps |
+| Refractive development in children, Qamdo, Tibet | B-2, an outcome of disease |
+
+**This is a fit, not a measurement.** A-1, B-1 and B-2 were written after looking at these four
+papers, so that they account for them says nothing about the next paper. It is a sign that the
+criteria point the way the operator wants, and no count of agreement is drawn from it.
