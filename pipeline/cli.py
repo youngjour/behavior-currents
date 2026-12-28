@@ -757,11 +757,17 @@ def site(
     whose own description disagrees with its own data is doing the thing this
     one exists not to do.
     """
-    from .render.site import build_design_review, build_site
+    from .render.site import archive_is_empty, build_design_review, build_site
 
+    # First, so that an archive nobody can read fails before anything is built.
+    empty = archive_is_empty()
     for key, value in build_site().items():
         typer.echo(f"[OK] {key:<9} — {value}")
-    if review:
+    if review and empty:
+        # An empty archive is not a failure, and not reviewing is not a success:
+        # it is said. Anything the review raises on a real archive still exits 1.
+        typer.echo("[SKIPPED] review — no issue has been published yet, so there is no screen to review")
+    elif review:
         typer.echo(f"[OK] {'review':<9} — {build_design_review()}")
 
 
