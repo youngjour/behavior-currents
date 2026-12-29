@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import re
 import statistics
@@ -33,10 +34,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "runs" / "journal_whitelist"
 LIST = ROOT / "vocab" / "sources" / "journals.notion_list.md"
+CORPUS = ROOT / "vocab" / "sources" / "journals.review_corpus.yaml"
+ALIASES = ROOT / "vocab" / "sources" / "venue_aliases.yaml"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import httpx  # noqa: E402
+import yaml  # noqa: E402
 
 import one_issue as issue13  # noqa: E402
 import scope_gate as measured  # noqa: E402
@@ -53,11 +57,10 @@ TEMPLATE = Path(__file__).with_name("journal_whitelist.html")
 SEED = 20261231
 SAMPLED = 20  # papers put to the gate for one journal
 FEWEST = 10  # k>=3 papers a journal needs before (b) looks at it
-FROM_CORPUS, FROM_RECENT = 50, 30  # how many (a) and (b) each bring
+FROM_CORPUS, FROM_RECENT = 150, 30  # how many (a) and (b) each bring, before overlaps
 TITLES = 5
+ALIVE = 2025  # a journal with nothing since is one this service cannot read
 SETTLED = issue13.SETTLED
-# Named in issue #18 as one to check, and in neither (a) nor (b).
-NAMED = "Journal of Housing and the Built Environment"
 # Rows whose title is no title OpenAlex records. Each was looked up and read.
 BY_HAND = {
     "Journal of Urbanism": "S59829311",  # recorded with its subtitle
@@ -65,10 +68,10 @@ BY_HAND = {
     "ISPRS Archives (International Archives of the Photogrammetry, Remote Sensing and Spatial "
     "Information Sciences)": "S2737215817",
 }
-# Ids of an earlier title, or a second id, of the same journal. `issn_l` does not
-# join these: a new title is given a new ISSN.
-FORMER = {
-    "S4210169418": "S4210191690",  # Environment and Planning B: Planning and Design
+# Earlier titles, or second ids, of a journal that `venue_aliases.yaml` does not
+# hold yet. `issn_l` does not join these: a new title is given a new ISSN. Kept
+# here because that file also feeds counts of the running pipeline.
+MORE_FORMER = {
     "S5352200": "S4210204712",  # Environment and Planning C: Government and Policy
     "S25756285": "S159637997",  # Transportation Research Part A: General
     "S182208834": "S159637997",  # Transportation Research, before the parts
@@ -77,10 +80,21 @@ FORMER = {
     "S2764939010": "S2737215817",  # ISPRS Archives, second id
     "S16273689": "S104597489",  # Landscape and Planning
     "S90493266": "S104597489",  # Urban Ecology, merged into Landscape and Urban Planning
-    "S4210179328": "S79990064",  # Journal of the American Institute of Planners
-    "S152953893": "S2764498735",  # Annals of the Association of American Geographers
     "S142973085": "S4210216782",  # Journal of Housing for the Elderly
+    "S4210210174": "S189706386",  # Cartography and Geographic Information Systems
+    "S4210179682": "S32670438",  # Urban Affairs Quarterly
+    "S4210194109": "S4210178838",  # Journal of Transportation Engineering, now Part A: Systems
+    "S35412551": "S4210235286",  # Physical Review E, print ISSN changed
+    "S4210224030": "S4210235286",  # Physical Review E, under its longer first title
 }
+FORMER = MORE_FORMER | {p["previous"]: p["current"] for p in
+                        yaml.safe_load(ALIASES.read_text(encoding="utf-8"))["pairs"]}
+# The operator's second decision: no journal devoted to aging is added.
+AGING = re.compile(r"geront|ag(e)?ing\b|geriat|elderly|dementia", re.I)
+# The operator's fourth decision: these are in, and the gate has to deal with them.
+MEGA = {"Sustainability", "PLoS ONE", "Scientific Reports", "Buildings", "Land",
+        "ISPRS International Journal of Geo-Information"}
+MEGA_FAMILIES = re.compile(r"(Frontiers in|BMC) ")
 # Typed "journal" by OpenAlex, but proceedings or a series of working papers.
 NOT_JOURNALS = {"Transportation research procedia", "Procedia Computer Science",
                 "Arbeitsberichte Verkehrs- und Raumplanung"}
@@ -88,7 +102,6 @@ PUBLISHERS = {"ACS": "American Chemical Society", "BMC": "BioMed Central"}  # as
 PARTS = "Transportation Research Part A-F"
 # Rows the operator has to confirm. Counted both ways until then; none is removed here.
 SETTLE = [
-    "International Journal of Environmental Research and Public Health",
     "Transportation Research Part B: Methodological",
     "Transportation Research Part E: Logistics and Transportation Review",
     "ISPRS Archives (International Archives of the Photogrammetry, Remote Sensing and Spatial "
@@ -96,8 +109,6 @@ SETTLE = [
     "Journal of Architectural and Planning Research",
 ]
 WHY = dict(zip(SETTLE, [
-    "Publishes a great many papers and lost its Web of Science listing in 2023, so it could have "
-    "filled the pool. Counted: {recent} papers in 26 weeks, about one a week.",
     "One of the six journals in your row \"Transportation Research Part A-F\". This part is about "
     "methods. Proposed: out.",
     "One of the six journals in your row \"Transportation Research Part A-F\". This part is about "
@@ -254,6 +265,26 @@ def sources(ids: list[str]) -> dict[str, dict]:
     return found
 
 
+def corpus_journals() -> dict[str, dict]:
+    """The review's own list, earlier titles joined to the present one first."""
+    out: dict[str, dict] = {}
+    for x in yaml.load(CORPUS.read_text(encoding="utf-8"), getattr(yaml, "CSafeLoader", yaml.SafeLoader))["sources"]:
+        e = out.setdefault(current(x["id"]), {"works": 0, "since": 0.0, "last": 0, "issn": set(), "parts": []})
+        e["works"] += x["included_works"]
+        e["since"] += x["included_works"] * (x["share_since_2015"] or 0)
+        e["last"] = max(e["last"], x["last_year"] or 0)
+        e["issn"] |= set(x["issn"])
+        e["parts"].append((x["id"], x["name"], x["included_works"]))
+    for e in out.values():
+        e["since"] = round(e["since"] / e["works"], 2)
+    return out
+
+
+def is_mega(source: dict) -> bool:
+    name = source["display_name"]
+    return not AGING.search(name) and (name in MEGA or bool(MEGA_FAMILIES.match(name)))
+
+
 def held(data: dict) -> tuple[Counter, Counter]:
     """(works in the corpus, k>=3 papers in 26 weeks) by journal, former titles joined."""
     corpus, recent = Counter(), Counter()
@@ -289,13 +320,13 @@ def count() -> None:
         print("  ", t[:60], "26 weeks:", sum(series), "median", statistics.median(series[:SETTLED]), "most", max(series))
 
 
-def rest(data: dict, about: dict[str, dict], listed: set[str]) -> list[str]:
-    """Journals that are not on the list. Repositories, preprint servers, book
-    platforms, book series and conferences are not journals."""
-    corpus, recent = held(data)
-    return [i for i in corpus | recent
-            if i in about and about[i]["type"] == "journal" and i not in listed
-            and about[i]["display_name"] not in NOT_JOURNALS]
+def rest(about: dict[str, dict], listed: set[str]) -> list[str]:
+    """Journals still to be judged: not on the list, not decided already, not
+    ended, and a journal at all."""
+    return [i for i, s in about.items()
+            if s["type"] == "journal" and i not in listed and not is_mega(s)
+            and not AGING.search(s["display_name"]) and s["display_name"] not in NOT_JOURNALS
+            and (s["last_publication_year"] or 0) >= ALIVE]
 
 
 def most(counts: dict[str, float], n: int) -> list[str]:
@@ -311,10 +342,12 @@ def ask_gate() -> None:
     papers6.OUT = measured.OUT = OUT
     llm.UsageState = measured.Usage
     data, listed = frame(), listed_ids()
-    corpus, recent = held(data)
-    about = sources([i for i in corpus | recent if i])
-    others = rest(data, about, set(listed.values()))
-    looked = set(most({i: corpus[i] for i in others}, FROM_CORPUS)) | {i for i in others if recent[i] >= FEWEST}
+    _, recent = held(data)
+    works = corpus_journals()
+    about = sources([i for i in works | recent if i])
+    others = rest(about, set(listed.values()))
+    looked = set(most({i: works[i]["works"] for i in others if i in works}, FROM_CORPUS))
+    looked |= {i for i, s in about.items() if recent[i] >= FEWEST and s["type"] == "journal"}
     looked |= {listed[t] for t in SETTLE}
     sample = {j: drawn(data, j) for j in sorted(looked)}
     ids = sorted({w for v in sample.values() for w in v})
@@ -359,50 +392,74 @@ def reference(s: dict) -> str:
         f"CWTS core list: {'yes' if 'cwts-core' in lists else 'no'}",
         f"Norwegian register: {'level ' + norway if norway else 'not listed'}",
         f"2-year mean citedness {stats.get('2yr_mean_citedness') or 0:.1f}",
-        f"h-index {stats.get('h_index')}", f"{s['works_count']:,} works in all"])
+        "Scopus: not checked", f"h-index {stats.get('h_index')}", f"{s['works_count']:,} works in all"])
+
+
+def interval(sampled: int, passed: int, population: int) -> tuple[int, int]:
+    """The 95% interval for how many of `population` pass, exact for a draw
+    without replacement: every total that would not make this sample a surprise."""
+    if sampled >= population:
+        return passed, passed
+    draws = math.comb(population, sampled)
+
+    def chance(total: int, low: int, high: int) -> float:
+        return sum(math.comb(total, x) * math.comb(population - total, sampled - x)
+                   for x in range(low, high + 1)) / draws
+
+    fits = [t for t in range(passed, population - (sampled - passed) + 1)
+            if chance(t, passed, sampled) > 0.025 and chance(t, 0, passed) > 0.025]
+    return fits[0], fits[-1]
 
 
 def passing(papers: list[dict], recent: int) -> str:
     """How the page puts it. Papers without an abstract are named, or a publisher
     that withholds them would read as a journal nothing of which is in scope."""
     n, unread = sum(p["in"] for p in papers), sum(not p["abstract"] for p in papers)
-    said = f"{n} of {len(papers)}"
     if len(papers) < recent:
-        said += f" looked at, so about {round(estimate(papers, recent))} of {recent}"
+        low, high = interval(len(papers), n, recent)
+        said = (f"estimated {round(estimate(papers, recent))} (95% interval {low} to {high}), "
+                f"from {n} of {len(papers)} drawn")
+    else:
+        said = f"{n} (all counted)"
     return said + (f"; {unread} have no abstract to read" if unread else "")
 
 
 def candidates() -> tuple[list[dict], dict]:
     """What the page shows, and how the candidates came about."""
-    data, listed = frame(), listed_ids()
+    data, listed, works = frame(), listed_ids(), corpus_journals()
     asked = json.loads((OUT / "sampled.json").read_text(encoding="utf-8"))["journals"]
-    corpus, recent = held(data)
-    about = sources([i for i in corpus | recent if i])
-    others = rest(data, about, set(listed.values()))
-    guess = {i: estimate(asked[i], recent[i]) for i in others if i in asked}
-    a = most({i: corpus[i] for i in others}, FROM_CORPUS)
-    b = most(guess, FROM_RECENT)
-    named = [i for i in others if about[i]["display_name"] == NAMED]
+    _, recent = held(data)
+    about = sources([i for i in works | recent if i])
+    about |= sources([i for i in listed.values() if i not in about])
+    others = set(rest(about, set(listed.values())))
+    a = most({i: works[i]["works"] for i in others if i in works}, FROM_CORPUS)
+    guess = {i: estimate(v, recent[i]) for i, v in asked.items() if i not in listed.values()}
+    top = most(guess, FROM_RECENT)
+    b = [i for i in top if i in others]
     title_of = {listed[t]: t for t in SETTLE}
     entries = []
-    for i in list(dict.fromkeys([*title_of, *a, *b, *named])):
-        s, papers = about.get(i) or sources([i])[i], asked[i]
+    for i in dict.fromkeys([*title_of, *a, *b]):
+        s, papers, held_ = about[i], asked[i], works.get(i, {"works": 0, "since": None, "last": None})
         passed = [p for p in papers if p["in"]]
-        rng = random.Random(f"{SEED}:titles:{i}")
         unread = [p for p in papers if not p["abstract"]]
+        rng = random.Random(f"{SEED}:titles:{i}")
         shown = rng.sample(passed, min(TITLES, len(passed)))
         shown += rng.sample(unread, min(TITLES - len(shown), len(unread)))
         entries.append({
             "id": i, "name": title_of.get(i, s["display_name"]), "settle": i in title_of,
             "who": " · ".join(x for x in (s["host_organization_name"], f"ISSN {s['issn_l']}", s["type"]) if x),
-            "corpus": corpus[i], "recent": recent[i],
-            "estimate": guess.get(i, estimate(papers, recent[i])), "sampled": len(papers), "passed": len(passed),
+            "corpus": held_["works"], "since": held_["since"], "recent": recent[i],
+            "estimate": estimate(papers, recent[i]), "sampled": len(papers), "passed": len(passed),
             "unread": len(unread), "passing": passing(papers, recent[i]),
             "from": [n for n, ids in (("a", a), ("b", b)) if i in ids],
             "titles": [{"id": p["id"], "text": p["title"],
-                        "venue": "" if p["abstract"] else "no abstract, so the gate has not read it"} for p in shown], "reference": reference(s)})
-    facts = {"a": len(a), "b": len(b), "both": len(set(a) & set(b)), "others": len(others),
-             "named": len(named), "last_a": corpus[a[-1]], "last_b": guess[b[-1]]}
+                        "venue": "" if p["abstract"] else "no abstract, so the gate has not read it"} for p in shown],
+            "reference": reference(s)})
+    mega = [i for i in dict.fromkeys(most({i: works[i]["works"] for i in works if i in about and is_mega(about[i])}, FROM_CORPUS) + top)
+            if is_mega(about[i]) and (i in top or works[i]["works"] >= works[a[-1]]["works"])]
+    facts = {"a": len(a), "b": len(b), "both": len(set(a) & set(b)), "last_a": works[a[-1]]["works"],
+             "last_b": round(guess[top[-1]], 1),
+             "mega": [(i, about[i]["display_name"], works.get(i, {}).get("works", 0), recent[i]) for i in mega]}
     return order(entries), facts
 
 
@@ -414,7 +471,7 @@ def page() -> None:
     of = {i: t for t, i in listed_ids().items()}
     texts = {}
     for e in entries:
-        e["why"] = WHY.get(of.get(e["id"]), "").format(recent=e["recent"])
+        e["why"] = WHY.get(of.get(e["id"]), "")
         for key, text in [(e["id"], e["why"]), *((t["id"], t["text"]) for t in e["titles"])]:
             if text:
                 texts[key] = text

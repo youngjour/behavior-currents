@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -54,14 +55,36 @@ def test_of_several_hits_the_publisher_decides_and_no_publisher_stops():
         jw.choose(entry | {"publisher": "Wiley"})
 
 
-def test_only_journals_off_the_list_are_candidates_and_former_titles_are_joined():
-    old, new = next(iter(jw.FORMER.items()))
-    data = {"corpus": {old: 5, new: 2, "S7": 3, "S8": 9}, "recent": [["W1", 0, old], ["W2", 1, "S9"]]}
-    corpus, recent = jw.held(data)
+def test_former_titles_are_joined_before_anything_is_counted():
+    old, new = "S4210169418", "S4210191690"  # Environment and Planning B, from venue_aliases.yaml
+    corpus, recent = jw.held({"corpus": {old: 5, new: 2}, "recent": [["W1", 0, old]]})
     assert corpus[new] == 7 and recent[new] == 1 and old not in corpus
-    about = {new: {"type": "journal", "display_name": "a"}, "S7": {"type": "journal", "display_name": "b"},
-             "S8": {"type": "repository", "display_name": "c"}, "S9": {"type": "journal", "display_name": "d"}}
-    assert sorted(jw.rest(data, about, {new})) == ["S7", "S9"]
+    works = jw.corpus_journals()
+    assert works[new]["works"] == 270 and old not in works
+    assert works["S2764498735"]["works"] == 112  # Annals of the AAG
+    assert not set(jw.FORMER) & set(jw.FORMER.values())
+
+
+def test_what_is_decided_already_is_not_asked_again():
+    def journal(name, **more):
+        return {"type": "journal", "display_name": name, "last_publication_year": 2026} | more
+    about = {"listed": journal("a"), "open": journal("Facilities"), "repo": journal("c", type="repository"),
+             "ended": journal("d", last_publication_year=2015), "aging": journal("Ageing and Society"),
+             "geriatrics": journal("BMC Geriatrics"), "mega": journal("Land"), "family": journal("Frontiers in Psychology"),
+             "not": journal("Frontiers of Architectural Research"), "policy": journal("Land Use Policy")}
+    assert jw.rest(about, {"listed"}) == ["open", "not", "policy"]
+
+
+def test_the_interval_holds_the_truth_as_often_as_it_says():
+    assert jw.interval(20, 7, 20) == (7, 7)
+    low, high = jw.interval(20, 6, 200)
+    assert 20 < low < 60 < high < 110
+    for total in (0, 13, 60, 200):
+        covered = 0.0
+        for x in range(max(0, 20 - (200 - total)), min(20, total) + 1):
+            chance = math.comb(total, x) * math.comb(200 - total, 20 - x) / math.comb(200, 20)
+            covered += chance * (jw.interval(20, x, 200)[0] <= total <= jw.interval(20, x, 200)[1])
+        assert covered >= 0.95
 
 
 def test_impact_does_not_order_the_page():
@@ -79,8 +102,9 @@ def test_the_estimate_scales_the_share_let_in():
 
 def test_papers_without_an_abstract_are_named_beside_the_count():
     papers = [{"in": True, "abstract": True}] * 2 + [{"in": False, "abstract": False}] * 18
-    assert jw.passing(papers, 40) == "2 of 20 looked at, so about 4 of 40; 18 have no abstract to read"
-    assert jw.passing(papers[:2], 2) == "2 of 2"
+    assert jw.passing(papers, 40) == (
+        "estimated 4 (95% interval 2 to 10), from 2 of 20 drawn; 18 have no abstract to read")
+    assert jw.passing(papers[:2], 2) == "2 (all counted)"
 
 
 def test_the_page_loads_nothing_and_its_output_is_ignored():
