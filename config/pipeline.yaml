@@ -220,6 +220,12 @@ llm:
   scope_gate:
     prompt_version: "scope/gate@1.0.0"
     max_tokens: 400
+  # Question C (issue #25): a study protocol, the validation of an instrument, or a
+  # laboratory experiment. Apart from the scope gate, which stays frozen. Not
+  # called by the daily run.
+  paper_kind:
+    prompt_version: "paper/kind@0.1.0"
+    max_tokens: 300
 
 gate:
   # Low-volume, high-yield categories skip the keyword gate entirely (PRD §5.3).
