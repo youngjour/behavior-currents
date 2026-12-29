@@ -56,6 +56,8 @@ FEWEST = 10  # k>=3 papers a journal needs before (b) looks at it
 FROM_CORPUS, FROM_RECENT = 50, 30  # how many (a) and (b) each bring
 TITLES = 5
 SETTLED = issue13.SETTLED
+# Named in issue #18 as one to check, and in neither (a) nor (b).
+NAMED = "Journal of Housing and the Built Environment"
 # Rows whose title is no title OpenAlex records. Each was looked up and read.
 BY_HAND = {
     "Journal of Urbanism": "S59829311",  # recorded with its subtitle
@@ -93,6 +95,16 @@ SETTLE = [
     "Information Sciences)",
     "Journal of Architectural and Planning Research",
 ]
+WHY = dict(zip(SETTLE, [
+    "Publishes a great many papers and lost its Web of Science listing in 2023, so it could have "
+    "filled the pool. Counted: {recent} papers in 26 weeks, about one a week.",
+    "One of the six journals in your row \"Transportation Research Part A-F\". This part is about "
+    "methods. Proposed: out.",
+    "One of the six journals in your row \"Transportation Research Part A-F\". This part is about "
+    "logistics. Proposed: out.",
+    "Conference proceedings, not a journal. Proposed: out, as for the other conferences.",
+    "Your list marks it as discontinued, so no new papers can come from it. Proposed: out.",
+]))
 PREDICTED = {  # docs/journal-whitelist.md, registered before anything was matched
     "W7203815826": "1 marijuana", "W7214133985": "1 acoustics", "W7214110220": "1 playlist",
     "W7214398303": "1 nature-based", "W7214519417": "1 ESPAM", "W7214036677": "1 Bali campus",
@@ -307,8 +319,8 @@ def ask_gate() -> None:
     sample = {j: drawn(data, j) for j in sorted(looked)}
     ids = sorted({w for v in sample.values() for w in v})
     works = issue13.records(ids)
-    with ThreadPoolExecutor(measured.AT_ONCE) as pool:
-        texts = dict(zip(works, pool.map(issue13.readable_text, works.values())))
+    # One after another: where OpenAlex has no abstract this asks Crossref's public pool.
+    texts = {i: issue13.readable_text(w) for i, w in works.items()}
     asked = [i for i in ids if texts.get(i)]
     # One deliberate batch, so the per-run stop is lifted to the cumulative one, which stays.
     client = llm.LLMClient(task="scope_gate", max_calls_this_run=llm.cfg("llm.max_calls_total"))
@@ -333,10 +345,101 @@ def estimate(papers: list[dict], recent: int) -> float:
     return recent * sum(p["in"] for p in papers) / len(papers) if papers else 0.0
 
 
+def order(entries: list[dict]) -> list[dict]:
+    """The operator's own rows first, then by works in the corpus. Impact plays no part."""
+    own = [e for e in entries if e["settle"]]
+    return own + sorted((e for e in entries if not e["settle"]),
+                        key=lambda e: (-e["corpus"], -e["estimate"], e["name"]))
+
+
+def reference(s: dict) -> str:
+    stats, lists = s["summary_stats"] or {}, set(s["listed_in"] or [])
+    norway = next((n for n in "21" if f"norway-{n}" in lists), None)
+    return "; ".join([
+        f"CWTS core list: {'yes' if 'cwts-core' in lists else 'no'}",
+        f"Norwegian register: {'level ' + norway if norway else 'not listed'}",
+        f"2-year mean citedness {stats.get('2yr_mean_citedness') or 0:.1f}",
+        f"h-index {stats.get('h_index')}", f"{s['works_count']:,} works in all"])
+
+
+def passing(papers: list[dict], recent: int) -> str:
+    """How the page puts it. Papers without an abstract are named, or a publisher
+    that withholds them would read as a journal nothing of which is in scope."""
+    n, unread = sum(p["in"] for p in papers), sum(not p["abstract"] for p in papers)
+    said = f"{n} of {len(papers)}"
+    if len(papers) < recent:
+        said += f" looked at, so about {round(estimate(papers, recent))} of {recent}"
+    return said + (f"; {unread} have no abstract to read" if unread else "")
+
+
+def candidates() -> tuple[list[dict], dict]:
+    """What the page shows, and how the candidates came about."""
+    data, listed = frame(), listed_ids()
+    asked = json.loads((OUT / "sampled.json").read_text(encoding="utf-8"))["journals"]
+    corpus, recent = held(data)
+    about = sources([i for i in corpus | recent if i])
+    others = rest(data, about, set(listed.values()))
+    guess = {i: estimate(asked[i], recent[i]) for i in others if i in asked}
+    a = most({i: corpus[i] for i in others}, FROM_CORPUS)
+    b = most(guess, FROM_RECENT)
+    named = [i for i in others if about[i]["display_name"] == NAMED]
+    title_of = {listed[t]: t for t in SETTLE}
+    entries = []
+    for i in list(dict.fromkeys([*title_of, *a, *b, *named])):
+        s, papers = about.get(i) or sources([i])[i], asked[i]
+        passed = [p for p in papers if p["in"]]
+        rng = random.Random(f"{SEED}:titles:{i}")
+        unread = [p for p in papers if not p["abstract"]]
+        shown = rng.sample(passed, min(TITLES, len(passed)))
+        shown += rng.sample(unread, min(TITLES - len(shown), len(unread)))
+        entries.append({
+            "id": i, "name": title_of.get(i, s["display_name"]), "settle": i in title_of,
+            "who": " · ".join(x for x in (s["host_organization_name"], f"ISSN {s['issn_l']}", s["type"]) if x),
+            "corpus": corpus[i], "recent": recent[i],
+            "estimate": guess.get(i, estimate(papers, recent[i])), "sampled": len(papers), "passed": len(passed),
+            "unread": len(unread), "passing": passing(papers, recent[i]),
+            "from": [n for n, ids in (("a", a), ("b", b)) if i in ids],
+            "titles": [{"id": p["id"], "text": p["title"],
+                        "venue": "" if p["abstract"] else "no abstract, so the gate has not read it"} for p in shown], "reference": reference(s)})
+    facts = {"a": len(a), "b": len(b), "both": len(set(a) & set(b)), "others": len(others),
+             "named": len(named), "last_a": corpus[a[-1]], "last_b": guess[b[-1]]}
+    return order(entries), facts
+
+
+def page() -> None:
+    papers6.OUT = OUT
+    entries, facts = candidates()
+    path = OUT / "korean.json"  # {work id or journal id: Korean}; made outside this script
+    korean = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    of = {i: t for t, i in listed_ids().items()}
+    texts = {}
+    for e in entries:
+        e["why"] = WHY.get(of.get(e["id"]), "").format(recent=e["recent"])
+        for key, text in [(e["id"], e["why"]), *((t["id"], t["text"]) for t in e["titles"])]:
+            if text:
+                texts[key] = text
+        e["why_ko"] = korean.get(e["id"], "")
+        for t in e["titles"]:
+            t["ko"] = korean.get(t["id"], "")
+    left = {k: v for k, v in texts.items() if k not in korean}
+    (OUT / "to_translate.json").write_text(json.dumps(left, ensure_ascii=False, indent=0), encoding="utf-8")
+    (OUT / "candidates.json").write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
+    shown = [[e["id"], [t["id"] for t in e["titles"]]] for e in entries]
+    drop = {"estimate", "sampled", "passed", "unread", "from"}
+    blob = json.dumps({"sample": measured.digest(json.dumps(shown))[:12],
+                       "rows": [{k: v for k, v in e.items() if k not in drop} for e in entries]},
+                      ensure_ascii=False).replace("<", "\\u003c")
+    (OUT / "judge.html").write_text(TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", blob),
+                                    encoding="utf-8", newline="\n")
+    print(facts, "| shown", len(entries), "of them on the list", sum(e["settle"] for e in entries),
+          "| titles", sum(len(e["titles"]) for e in entries), "untranslated", len(left))
+    print("open", OUT / "judge.html")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("step", choices=["match", "count", "gate"])
-    {"match": match, "count": count, "gate": ask_gate}[parser.parse_args().step]()
+    parser.add_argument("step", choices=["match", "count", "gate", "page"])
+    {"match": match, "count": count, "gate": ask_gate, "page": page}[parser.parse_args().step]()
 
 
 if __name__ == "__main__":
