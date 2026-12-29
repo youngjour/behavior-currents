@@ -112,3 +112,12 @@ Arbeitsberichte Verkehrs- und Raumplanung.
 count as not in scope: 17 of the 20 looked at from Habitat International, 13 of 20 from Transport
 Policy. The page says so beside each count. Judged on the readable papers alone, two more journals
 would have come up: Applied Spatial Analysis and Policy, and Environmental Impact Assessment Review.
+
+## Two decisions
+
+- **The list is a gate, not a bonus.** The operator asked for filtering. A bonus would still let in
+  the venues that made this issue necessary, only lower down.
+- **Preprints are left out, on purpose.** A preprint has no journal, so a list of journals cannot
+  speak for it. The loss is small: the seven arXiv categories bring 1.0% of the papers citing three
+  or more works (`docs/scope-volume-survey.md`), and 7 of the 159 of that week sit in a repository.
+  A preprint comes in when a listed journal publishes it.
