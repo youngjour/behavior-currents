@@ -62,6 +62,7 @@ kbd { font: inherit; font-weight: 700; margin-right: .35rem; }
   <div id="why"></div>
   <table><tbody>
     <tr><th scope="row">Works in the review's corpus</th><td id="corpus"></td></tr>
+    <tr><th scope="row">Share of those published since 2015</th><td id="since"></td></tr>
     <tr><th scope="row">Papers of the last 26 weeks citing 3 or more of the review's works</th><td id="recent"></td></tr>
     <tr><th scope="row">Of those, in scope by the gate</th><td id="passing"></td></tr>
   </tbody></table>
@@ -142,6 +143,7 @@ function show() {
   $("who").textContent = current.who;
   $("why").replaceChildren(...(current.why ? pair(current.why, current.why_ko) : []));
   $("corpus").textContent = current.corpus;
+  $("since").textContent = current.since === null ? "–" : Math.round(100 * current.since) + "%";
   $("recent").textContent = current.recent;
   $("passing").textContent = current.passing;
   $("titles_head").textContent = "Recent papers, drawn at random from those in scope";
