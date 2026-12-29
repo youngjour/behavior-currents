@@ -129,6 +129,96 @@ That is enough here, because the counts serve to rank and not to measure.
 and they count as not in scope: 17 of the 20 drawn from Habitat International. The intervals do not
 cover this. The page names the number beside each count.
 
+## The list, and what passes both
+
+The operator judged all 161 rows on 2026-12-29: **128 in, 33 out**. The four open rows of the list
+are out. The result is `vocab/sources/journals.whitelist.yaml`, **224 journals**: 84 of the
+operator's list, 12 megajournals, 121 from the review's corpus and 7 from recent papers. It was
+committed (`5a0b2651`) before the 26 weeks were counted. The answers with their times are in
+`runs/labels/journal_whitelist.jsonl`; the median answer took 3 seconds, and 44 took less than 2.
+
+For these counts every paper in the journals was put to the gate, so they are **counts and not
+estimates**: 4,101 papers with an abstract, no unusable answer. Papers of 26 weeks, k of 3 or more,
+median and range over the 23 settled weeks (`scripts/journal_whitelist.py tally`):
+
+| | journals | that week, of 159 | pass in 26 weeks | weekly median | range |
+|---|---:|---:|---:|---:|---:|
+| the operator's list as written | 88 | 15 | 515 | 21 | 9–31 |
+| the same without the four rows judged out | 84 | 15 | 508 | 20 | 7–31 |
+| with the additions, **without megajournals** | 212 | **37** | 1,288 | **48** | 30–67 |
+| with the additions **and the megajournals** | 224 | **70** | 2,007 | **75** | 62–100 |
+
+The week of 2026-09-21 is a thin one for these lists: 37 against a median of 48.
+
+**One of the seven suspect records is back**: the laboratory study of acoustics, in Frontiers in
+Built Environment, a megajournal. The other six stay out, and so do both duplicate pairs.
+
+The page's estimates held up: the full count lies inside the 95% interval shown for 58 of the 62
+journals that had been sampled.
+
+### By journal, 26 weeks
+
+| without megajournals | pass | share | median k | | with megajournals | pass | share | median k |
+|---|---:|---:|---:|---|---|---:|---:|---:|
+| Cities | 78 | 6.1% | 8 | | Sustainability | 172 | 8.6% | 6 |
+| Urban Science | 51 | 4.0% | 6 | | Buildings | 165 | 8.2% | 7 |
+| TR Interdisciplinary Perspectives | 44 | 3.4% | 7 | | Land | 102 | 5.1% | 7 |
+| J. Asian Architecture and Building Eng. | 43 | 3.3% | 6 | | Cities | 78 | 3.9% | 8 |
+| Journal of Urban Mobility | 42 | 3.3% | 11 | | Frontiers in Public Health | 69 | 3.4% | 6 |
+| Urban Forestry & Urban Greening | 34 | 2.6% | 11 | | Scientific Reports | 58 | 2.9% | 6.5 |
+| Humanities and Social Sciences Comm. | 32 | 2.5% | 5 | | Urban Science | 51 | 2.5% | 6 |
+| Wellbeing, Space and Society | 32 | 2.5% | 6.5 | | TR Interdisciplinary Perspectives | 44 | 2.2% | 7 |
+| Journal of Transport Geography | 28 | 2.2% | 7.5 | | Frontiers in Psychology | 44 | 2.2% | 8 |
+| Urban Studies | 26 | 2.0% | 6 | | J. Asian Architecture and Building Eng. | 43 | 2.1% | 6 |
+| TR Part A | 25 | 1.9% | 6 | | Journal of Urban Mobility | 42 | 2.1% | 11 |
+| Cities & Health | 25 | 1.9% | 11 | | Urban Forestry & Urban Greening | 34 | 1.7% | 11 |
+| Architecture | 22 | 1.7% | 6.5 | | Humanities and Social Sciences Comm. | 32 | 1.6% | 5 |
+| Transportation Research Record | 21 | 1.6% | 5 | | Wellbeing, Space and Society | 32 | 1.6% | 6.5 |
+| Health & Place | 20 | 1.6% | 6 | | Journal of Transport Geography | 28 | 1.4% | 7.5 |
+| Frontiers of Architectural Research | 20 | 1.6% | 9.5 | | Frontiers in Sustainable Cities | 26 | 1.3% | 7 |
+| Sustainable Cities and Society | 19 | 1.5% | 6 | | Urban Studies | 26 | 1.3% | 6 |
+| Journal of Urban Management | 19 | 1.5% | 6 | | TR Part A | 25 | 1.2% | 6 |
+| Discover Cities | 18 | 1.4% | 5.5 | | Cities & Health | 25 | 1.2% | 11 |
+| Journal of Transport & Health | 18 | 1.4% | 4.5 | | ISPRS IJGI | 25 | 1.2% | 9 |
+
+In the single week nothing stands out: without megajournals the 37 papers sit in 29 journals and
+none has more than 3; with them the 70 sit in 39, led by Sustainability and Land with 6 each, then
+Buildings and Frontiers in Public Health with 5.
+
+**These numbers do not call for a cap by journal.** The largest journal of a week holds 8% of it at
+the median without megajournals and 10% with them, and never more than 18%. **What does concentrate
+is the publisher**: with the megajournals, MDPI brings 28% of what passes and Frontiers 8%; without
+them, MDPI brings 8%. A cap by journal would not change that.
+
+### By citations to the review (k)
+
+| k | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 or more | median |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| the operator's list as written | 82 | 65 | 54 | 49 | 36 | 26 | 20 | 183 | 7 |
+| with the additions, without megajournals | 226 | 180 | 139 | 121 | 94 | 60 | 51 | 417 | 6 |
+| with the additions and the megajournals | 350 | 280 | 213 | 175 | 159 | 106 | 84 | 640 | 6 |
+
+### What the gate cannot read
+
+**Of the 97 papers of that week without an abstract, 54 are in journals of the list**, and the
+megajournals add none. Over 26 weeks it is 1,129 of 5,198 papers (22%), and **1,050 of those 1,129
+are Elsevier's: half of what Elsevier published here cannot be read by the gate** (1,050 of 2,114).
+Cities alone has 160 such papers beside the 78 that pass. So the counts above are low for exactly the
+journals the operator values, and high in share for the open publishers.
+
+### Two ways to make an issue
+
+Side by side, without a recommendation.
+
+| | ten chosen papers | everything that passed that week |
+|---|---|---|
+| without megajournals | about 1 in 5 of 48 | 48 at the median, 30 to 67 |
+| with megajournals | about 1 in 8 of 75 | 75 at the median, 62 to 100 |
+| on the operator's list alone | 1 in 2 of 21; some weeks have fewer than ten | 21 at the median, 9 to 31 |
+| promise to the reader | "ten papers we chose" | "everything this week from the journals we read" |
+| still needed | a way to choose, which does not exist | nothing to choose with; every error of the gate is printed |
+| what the promise hides | how the ten were chosen | the 22% without an abstract, so "everything" would not be true as it stands |
+
 ## The list and the gate, both
 
 A journal list is not enough by itself. The operator's list was made for choosing where to submit,

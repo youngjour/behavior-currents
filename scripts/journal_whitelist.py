@@ -4,6 +4,9 @@
     uv run python scripts/journal_whitelist.py count   # what the list keeps, against the predictions
     uv run python scripts/journal_whitelist.py gate    # asks the scope gate about a sample a journal
     uv run python scripts/journal_whitelist.py page    # the journals the list lacks, to be judged
+    uv run python scripts/journal_whitelist.py build   # the whitelist, from the operator's answers
+    uv run python scripts/journal_whitelist.py all     # asks the gate about every paper of 26 weeks
+    uv run python scripts/journal_whitelist.py tally   # the counts of docs/journal-whitelist.md
 
 Candidates come from two places: (a) the journals the review's corpus sits in, and
 (b) the journals that papers the scope gate lets in have appeared in over the last
@@ -586,12 +589,78 @@ def ask_all(at_most: int) -> None:
     print("no record", len(ids) - len(found), "| unusable answers", sum(a is None for a in answers.values()))
 
 
+def lists_compared() -> dict[str, set[str]]:
+    """The lists every count is given for."""
+    chosen = whitelist()
+    ids, mega = {j["id"] for j in chosen}, {j["id"] for j in chosen if j["megajournal"]}
+    own = {j["id"] for j in chosen if j["from"] == "operator_list"}
+    return {"the operator's list as written": set(listed_ids().values()),
+            "the same without the four rows judged out": own,
+            "with the additions, without megajournals": ids - mega,
+            "with the additions and the megajournals": ids}
+
+
+def tally() -> None:
+    """Every number of the report, from what is stored. Asks nothing."""
+    papers6.OUT = OUT
+    done = json.loads((OUT / "all.json").read_text(encoding="utf-8"))["papers"]
+    data = frame()
+    cites = {r["id"]: r["k"] for r in traditions7.load_frame()}
+    about = {i: s["display_name"] for i, s in sources([j["id"] for j in whitelist()]).items()}
+    house = {j["id"]: j["publisher"] for j in whitelist()}
+    papers = []
+    for week in range(survey.WEEKS):  # a paper deposited twice in a week counts once, as in #13
+        papers += issue13.once_each([
+            {"id": w, "week": week, "journal": current(s), "k": cites[w], **done[w], "title": done[w]["title"] or ""}
+            for w, n, s in data["recent"] if n == week and w in done])
+    parts = issue13.split(issue13.load())
+    where = {w: current(s) for w, _, s in data["recent"]}
+    kept_in = {}
+    for name, keep in lists_compared().items():
+        mine = [p for p in papers if p["journal"] in keep]
+        passed = kept_in[name] = [p for p in mine if p["in"]]
+        series = [sum(p["week"] == n for p in passed) for n in range(survey.WEEKS)]
+        week = [p for p in parts["in"] if where.get(p["id"]) in keep]
+        unread = sum(where.get(p["id"]) in keep for p in parts["unread"])
+        print(f"\n## {name}: {len(keep)} journals\n"
+              f"that week {len(week)} of {len(parts['in'])}; without an abstract {unread} of {len(parts['unread'])}\n"
+              f"26 weeks: {len(mine)} papers, {sum(not p['abstract'] for p in mine)} without an abstract, "
+              f"{len(passed)} pass; median of {SETTLED} weeks {statistics.median(series[:SETTLED])}, "
+              f"range {min(series[:SETTLED])} to {max(series[:SETTLED])}; weeks {series}\n"
+              f"k of those that pass: {sorted(Counter(min(p['k'], 10) for p in passed).items())} (10 is 10 or more), "
+              f"median {statistics.median(p['k'] for p in passed)}")
+        for i, why in PREDICTED.items():
+            if where.get(i) in keep:
+                print("   suspect back in:", i, why, "|", about.get(where[i]))
+    for name in list(lists_compared())[2:]:
+        passed = kept_in[name]
+        week_of = {p["id"] for p in parts["in"]}
+        for label, some in (("26 weeks", passed), ("that week", [p for p in passed if p["id"] in week_of])):
+            n = Counter(p["journal"] for p in some)
+            print(f"\n## top 20, {label}, {name}: {len(some)} papers in {len(n)} journals; "
+                  f"top 1 {n.most_common(1)[0][1] / len(some):.0%}, top 5 {sum(c for _, c in n.most_common(5)) / len(some):.0%}")
+            for i, c in n.most_common(20):
+                print(f"{c:4} {c / len(some):5.1%}  median k {statistics.median(p['k'] for p in some if p['journal'] == i):g}  {about[i]}")
+            print("publishers", [(h, c, f"{c / len(some):.0%}") for h, c in Counter(house[p["journal"]] for p in some).most_common(6)])
+        most_ = [max(Counter(p["journal"] for p in passed if p["week"] == n).values()) for n in range(SETTLED)]
+        share = [m / sum(p["week"] == n for p in passed) for n, m in enumerate(most_)]
+        print(f"largest journal of a week: median {statistics.median(most_)} papers and {statistics.median(share):.0%}, at most {max(share):.0%}")
+    asked = json.loads((OUT / "sampled.json").read_text(encoding="utf-8"))["journals"]
+    held_, right, total = held(data)[1], 0, 0
+    for i in {j["id"] for j in whitelist()}:
+        if i in asked and held_[i] > len(asked[i]):
+            low, high = interval(len(asked[i]), sum(p["in"] for p in asked[i]), held_[i])
+            true = sum(done[w]["in"] for w, _, s in data["recent"] if current(s) == i)
+            total, right = total + 1, right + (low <= true <= high)
+    print(f"\nestimates shown on the page: the count is inside the 95% interval for {right} of {total} journals")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("step", choices=["match", "count", "gate", "page", "build", "all"])
+    parser.add_argument("step", choices=["match", "count", "gate", "page", "build", "all", "tally"])
     parser.add_argument("--at-most", type=int, default=2500, help="cumulative calls `all` may reach")
     args = parser.parse_args()
-    {"match": match, "count": count, "gate": ask_gate, "page": page, "build": build,
+    {"match": match, "count": count, "gate": ask_gate, "page": page, "build": build, "tally": tally,
      "all": lambda: ask_all(args.at_most)}[args.step]()
 
 
