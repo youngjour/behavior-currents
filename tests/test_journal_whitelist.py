@@ -6,6 +6,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -128,8 +129,30 @@ def test_the_whitelist_is_the_operators_list_and_verdicts_and_nothing_else():
     assert not ids & set(jw.FORMER)
 
 
-def test_no_entry_claims_an_index_nobody_checked():
-    for j in jw.whitelist():
+def test_not_measured_and_measured_without_a_label_are_two_values():
+    """`none`: nobody looked. `checked_no_label`: somebody did, and got no label."""
+    assert jw.index_source(source("A")) == "none"
+    assert jw.index_source(source("A", listed_in=None)) == "none"
+    assert jw.index_source(source("A", listed_in=[])) == "checked_no_label"
+
+
+def test_other_lists_are_not_an_index_label():
+    lists = ["cwts-core", "erih-plus", "anvur-class-a", "norway-1", "scielo"]
+    assert jw.index_source(source("A", listed_in=lists)) == "checked_no_label"
+
+
+@pytest.mark.parametrize("label", ["scopus", "SSCI", "wos-scie", "ahci"])
+def test_a_label_that_does_turn_up_is_not_passed_over(label):
+    with pytest.raises(SystemExit, match="index label to record"):
+        jw.index_source(source("A", listed_in=["cwts-core", label]))
+
+
+def test_every_entry_says_where_its_index_label_stands():
+    journals = jw.whitelist()
+    # `jcr_notion` is the operator's own label, kept as written; the rest was checked.
+    assert Counter(j["index_source"] for j in journals) == {"jcr_notion": 84, "checked_no_label": 140}
+    for j in journals:
         assert j["wos_index"] is None
         assert (j["index_source"] == "jcr_notion") == (j["from"] == "operator_list")
-        assert (j["index"] is None) == (j["index_source"] == "none")
+        # Only the operator's list brings a label. The other two values never do.
+        assert (j["index"] is None) == (j["index_source"] in {"none", "checked_no_label"})

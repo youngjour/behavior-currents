@@ -1,6 +1,10 @@
 # The journals this service reads
 
-Issue #18. A quality axis, beside the scope gate and not in place of it.
+Issue #18. A list of journals, beside the scope gate and not in place of it.
+
+**224 journals, megajournals included. A week brings 75 papers at the median (62 to 100). Of what
+passes, 28% is MDPI's and 8% is Frontiers'.** (Operator's decision, 2026-12-29, issue #21; without
+the megajournals it would be 212 journals and 48 papers a week.)
 
 ## Predictions, registered before anything was matched
 
@@ -237,27 +241,54 @@ must not be read as "SCI journals".
   but also ESCI, AHCI, three listed in Scopus only and one discontinued.
 - **For journals that are added**, Scopus was to stand in. Scopus is broader than SCIE and SSCI and
   is a weak floor at best. OpenAlex turned out to have no `is_indexed_in_scopus`, nor any other
-  field on Scopus or Web of Science, so **this has not been checked for any journal**.
+  field on Scopus or Web of Science. What it does have was read for all 224, and gives no label
+  (next section).
 - Every entry of the final list records where its index label comes from, and `wos_index` stays empty
   until the Master Journal List can be read.
+
+| `index_source` | journals | what it says |
+|---|---:|---|
+| `jcr_notion` | 84 | The label is the one the operator wrote down from the JCR. It is never overwritten. |
+| `checked_no_label` | 140 | **Whether the journal is indexed was checked, and no SCIE, SSCI, AHCI or Scopus label was obtained.** It does not mean that the journal is not indexed. |
+| `none` | 0 | Not checked. A journal whose lists have not been read gets this value. |
+
+"Measured, and nothing came of it" and "not measured" are different facts, so they are different
+values (issue #21). The two sources stay visibly mixed.
 
 **No measure of impact was used, neither to order the journals nor to judge them.** The page sorts
 by the works the review's corpus holds. `2yr_mean_citedness` and the h-index stand in small print at
 the foot of each entry, as the issue asked.
 
-## The megajournals: in, for now
+### What OpenAlex offers instead is not a gate
 
-The operator lets them in and leaves them to the gate and to a quality axis: Sustainability, PLoS
-ONE, Scientific Reports, Buildings, Land, ISPRS International Journal of Geo-Information, and, of
-the Frontiers and BMC families, the six that the corpus or the last 26 weeks bring up (Frontiers in
-Psychology, in Public Health, in Built Environment, in Sustainable Cities; BMC Public Health, BMC
-Health Services Research). The field does publish there: Sustainability alone holds 251 works of the
-corpus.
+OpenAlex names the lists a journal is on (`listed_in`) and has a flag, `is_core`. Both were read for
+the 224 journals on 2026-12-29:
 
-**This is provisional, because the quality axis does not exist yet.** There is only the scope gate,
-and in #13 it let through a laboratory study, a survey on medical marijuana and records with nothing
-but a title. Megajournals do not change how often it errs. They put more papers behind each error.
-Every count is therefore given with them and without them.
+| | |
+|---|---|
+| journals with an empty `listed_in` | **0** |
+| `is_core: true` | **221 of 224** (false: Contemporary Sociology, TeMA, Transport Problems) |
+| `is_core` against membership of `cwts-core` | **the same for all 224**, so it adds nothing |
+
+**A gate that 221 of 224 pass is not a gate.** Do not bring it back as a quality filter. Nor are
+these lists an index label: `cwts-core`, `erih-plus`, `anvur-class-a` or `norway-1` is not SCIE or
+SSCI, and is to be called by its own name. Until the Scopus Source List or the Master Journal List
+is at hand, **the operator's judgement of each journal is the only real test of quality here**.
+
+## The megajournals: in
+
+**Decided by the operator on 2026-12-29 (issue #21).** They are let in and left to the gate and to a
+quality axis: Sustainability, PLoS ONE, Scientific Reports, Buildings, Land, ISPRS International
+Journal of Geo-Information, and, of the Frontiers and BMC families, the six that the corpus or the
+last 26 weeks bring up (Frontiers in Psychology, in Public Health, in Built Environment, in
+Sustainable Cities; BMC Public Health, BMC Health Services Research). The field does publish there:
+Sustainability alone holds 251 works of the corpus.
+
+**The decision presumes a quality axis, and that axis does not exist yet** (#19). There is only the
+scope gate, and in #13 it let through a laboratory study, a survey on medical marijuana and records
+with nothing but a title. The laboratory study is back in through one of these megajournals,
+Frontiers in Built Environment. Megajournals do not change how often the gate errs. They put more
+papers behind each error. Every count is therefore given with them and without them.
 
 ## Two decisions
 

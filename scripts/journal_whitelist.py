@@ -103,6 +103,7 @@ MEGA_FAMILIES = re.compile(r"(Frontiers in|BMC) ")
 # Typed "journal" by OpenAlex, but proceedings or a series of working papers.
 NOT_JOURNALS = {"Transportation research procedia", "Procedia Computer Science",
                 "Arbeitsberichte Verkehrs- und Raumplanung"}
+LABEL_NAMES = {"scie", "ssci", "ahci", "scopus"}  # the only lists that count as an index label (#21)
 PUBLISHERS = {"ACS": "American Chemical Society", "BMC": "BioMed Central"}  # as OpenAlex spells them
 PARTS = "Transportation Research Part A-F"
 # Rows the operator has to confirm. Counted both ways until then; none is removed here.
@@ -283,6 +284,24 @@ def corpus_journals() -> dict[str, dict]:
     for e in out.values():
         e["since"] = round(e["since"] / e["works"], 2)
     return out
+
+
+def index_source(source: dict) -> str:
+    """Where the index label of an added journal stands: `none` or `checked_no_label`.
+
+    `none` is "not measured": the record in hand does not say which lists the journal
+    is on. `checked_no_label` is "measured, and no label came of it": the lists were
+    read, and none is SCIE, SSCI, AHCI or Scopus. It does not say that the journal is
+    in none of the four. A list that is one of them stops the build, because neither
+    value would then be true.
+    """
+    lists = source.get("listed_in")
+    if lists is None:
+        return "none"
+    label = [name for name in lists if LABEL_NAMES & set(re.split(r"\W+", name.lower()))]
+    if label:
+        sys.exit(f"{source['display_name']} has an index label to record: {label}")
+    return "checked_no_label"
 
 
 def is_mega(source: dict) -> bool:
@@ -523,12 +542,15 @@ def build() -> None:
         if given.get(i, {}).get("verdict") != "out":
             kept[i] = {"from": "operator_list", "index": t["index"], "index_source": "jcr_notion"}
     for i, *_ in facts["mega"]:
-        kept.setdefault(i, {"from": "operator_decision", "index": None, "index_source": "none"})
+        kept.setdefault(i, {"from": "operator_decision", "index": None})
     for e in entries:
         if not e["settle"] and given[e["id"]]["verdict"] == "in":
             kept[e["id"]] = {"from": "review_corpus" if "a" in e["from"] else "recent_papers",
-                             "index": None, "index_source": "none"}
+                             "index": None}
     about = sources(list(kept))
+    for i, k in kept.items():
+        if k["from"] != "operator_list":  # the operator's own labels are never overwritten
+            k["index_source"] = index_source(about[i])
     journals = [{
         "id": i, "name": about[i]["display_name"], "issn_l": about[i]["issn_l"], "issn": about[i]["issn"],
         "former_ids": sorted(old for old, new in FORMER.items() if new == i),
@@ -541,8 +563,12 @@ def build() -> None:
            for e in entries if given[e["id"]]["verdict"] == "out"]
     head = ("# Journals this service reads (issue #18). Written by `scripts/journal_whitelist.py build`.\n"
             "# The quality test is the operator's judgement of each journal. No indexing standard was\n"
-            "# applied. `index` is what the operator's own list says (jcr_notion); for journals added to\n"
-            "# it nothing was checked (none). `wos_index` stays empty until it can be read from the source.\n"
+            "# applied. `index_source` says where `index` comes from:\n"
+            "#   jcr_notion        the label the operator's own list gives, from the JCR\n"
+            "#   checked_no_label  checked, and no SCIE, SSCI, AHCI or Scopus label was obtained;\n"
+            "#                     this does not mean that the journal is not indexed\n"
+            "#   none              not checked\n"
+            "# `wos_index` stays empty until it can be read from the source.\n"
             "# A paper also has to pass the scope gate. Nothing in the pipeline reads this file yet.\n")
     WHITELIST.write_text(head + yaml.safe_dump({"journals": journals, "judged_out": out}, sort_keys=False,
                                                allow_unicode=True, width=120), encoding="utf-8", newline="\n")
