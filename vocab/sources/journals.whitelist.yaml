@@ -1,0 +1,3228 @@
+# Journals this service reads (issue #18). Written by `scripts/journal_whitelist.py build`.
+# The quality test is the operator's judgement of each journal. No indexing standard was
+# applied. `index` is what the operator's own list says (jcr_notion); for journals added to
+# it nothing was checked (none). `wos_index` stays empty until it can be read from the source.
+# A paper also has to pass the scope gate. Nothing in the pipeline reads this file yet.
+journals:
+- id: S80150607
+  name: Journal of Transport Geography
+  issn_l: 0966-6923
+  issn:
+  - 0966-6923
+  - 1873-1236
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 341
+- id: S137445289
+  name: Cities
+  issn_l: 0264-2751
+  issn:
+  - 0264-2751
+  - 1873-6084
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 285
+- id: S4210191690
+  name: 'Environment and Planning B: Urban Analytics and City Science'
+  issn_l: 2399-8083
+  issn:
+  - 2399-8083
+  - 2399-8091
+  former_ids:
+  - S4210169418
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 270
+- id: S10134376
+  name: Sustainability
+  issn_l: 2071-1050
+  issn:
+  - 2071-1050
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 251
+- id: S104597489
+  name: Landscape and Urban Planning
+  issn_l: 0169-2046
+  issn:
+  - 0169-2046
+  - 1872-6062
+  former_ids:
+  - S16273689
+  - S90493266
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI, SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 241
+- id: S159637997
+  name: 'Transportation Research Part A: Policy and Practice'
+  issn_l: 0965-8564
+  issn:
+  - 0965-8564
+  - 1879-2375
+  former_ids:
+  - S182208834
+  - S25756285
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI (varies by part)
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 233
+- id: S32271328
+  name: Journal of Environmental Psychology
+  issn_l: 0272-4944
+  issn:
+  - 0272-4944
+  - 1522-9610
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 229
+- id: S145575934
+  name: 'Transportation Research Record: Journal of the Transportation Research Board'
+  issn_l: 0361-1981
+  issn:
+  - 0361-1981
+  - 2169-4052
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 224
+- id: S43487215
+  name: Health & Place
+  issn_l: 1353-8292
+  issn:
+  - 1353-8292
+  - 1873-2054
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI, SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 223
+- id: S136896044
+  name: Environment and Behavior
+  issn_l: 0013-9165
+  issn:
+  - 0013-9165
+  - 1552-390X
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 206
+- id: S62009534
+  name: Transportation
+  issn_l: 0049-4488
+  issn:
+  - 0049-4488
+  - 1572-9435
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 193
+- id: S60115552
+  name: Computers, Environment and Urban Systems
+  issn_l: 0198-9715
+  issn:
+  - 0198-9715
+  - 1873-7587
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 176
+- id: S15239247
+  name: International Journal of Environmental Research and Public Health
+  issn_l: 1660-4601
+  issn:
+  - 1660-4601
+  - 1661-7827
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: operator_list
+  index: SCOPUS
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 164
+- id: S50366009
+  name: Urban Studies
+  issn_l: 0042-0980
+  issn:
+  - 0042-0980
+  - 1360-063X
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 155
+- id: S79990064
+  name: Journal of the American Planning Association
+  issn_l: 0194-4363
+  issn:
+  - 0194-4363
+  - 1939-0130
+  former_ids:
+  - S4210179328
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 153
+- id: S56464651
+  name: Building and Environment
+  issn_l: 0360-1323
+  issn:
+  - 0360-1323
+  - 1873-684X
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 150
+- id: S45181156
+  name: 'Transportation Research Part D: Transport and Environment'
+  issn_l: 1361-9209
+  issn:
+  - 1361-9209
+  - 1879-2340
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI (varies by part)
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 148
+- id: S106822843
+  name: Social Science & Medicine
+  issn_l: 0277-9536
+  issn:
+  - 0277-9536
+  - 1873-5347
+  former_ids:
+  - S4210188596
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI, SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 137
+- id: S87933477
+  name: 'Environment and Planning A: Economy and Space'
+  issn_l: 0308-518X
+  issn:
+  - 0308-518X
+  - 1472-3409
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 133
+- id: S163634330
+  name: Sustainable Cities and Society
+  issn_l: 2210-6707
+  issn:
+  - 2210-6707
+  - 2210-6715
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 126
+- id: S202381698
+  name: PLoS ONE
+  issn_l: 1932-6203
+  issn:
+  - 1932-6203
+  former_ids: []
+  publisher: Public Library of Science
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 123
+- id: S2764498735
+  name: Annals of the American Association of Geographers
+  issn_l: 2469-4452
+  issn:
+  - 2469-4452
+  - 2469-4460
+  former_ids:
+  - S152953893
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 112
+- id: S115443327
+  name: Applied Geography
+  issn_l: 0143-6228
+  issn:
+  - 0143-6228
+  - 1873-7730
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 108
+- id: S111872859
+  name: International Journal of Geographical Information Science
+  issn_l: 1365-8816
+  issn:
+  - 1365-8816
+  - 0269-3798
+  - 1362-3087
+  - 1365-8824
+  former_ids:
+  - S4210181446
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 104
+- id: S99909709
+  name: Urban forestry & urban greening
+  issn_l: 1610-8167
+  issn:
+  - 1610-8167
+  - 1618-8667
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 100
+- id: S6846437
+  name: Energy and Buildings
+  issn_l: 0378-7788
+  issn:
+  - 0378-7788
+  - 1872-6178
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 95
+- id: S64511102
+  name: 'Transportation Research Part C: Emerging Technologies'
+  issn_l: 0968-090X
+  issn:
+  - 0968-090X
+  - 1879-2359
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI (varies by part)
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 95
+- id: S2764431341
+  name: ISPRS International Journal of Geo-Information
+  issn_l: 2220-9964
+  issn:
+  - 2220-9964
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 89
+- id: S195759676
+  name: American Journal of Preventive Medicine
+  issn_l: 0749-3797
+  issn:
+  - 0749-3797
+  - 1873-2607
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 87
+- id: S186558940
+  name: Transport Policy
+  issn_l: 0967-070X
+  issn:
+  - 0967-070X
+  - 1879-310X
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 84
+- id: S200299299
+  name: Journal of Planning Education and Research
+  issn_l: 0739-456X
+  issn:
+  - 0739-456X
+  - 1552-6577
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 82
+- id: S194388667
+  name: Transport Reviews
+  issn_l: 0144-1647
+  issn:
+  - 0144-1647
+  - 1464-5327
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 76
+- id: S28612791
+  name: International Journal of Health Geographics
+  issn_l: 1476-072X
+  issn:
+  - 1476-072X
+  former_ids: []
+  publisher: BioMed Central
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 72
+- id: S4210229294
+  name: Habitat International
+  issn_l: 0197-3975
+  issn:
+  - 0197-3975
+  - 1873-5428
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 69
+- id: S168049282
+  name: American Journal of Public Health
+  issn_l: 0090-0036
+  issn:
+  - 0090-0036
+  - 0271-4353
+  - 1541-0048
+  - 2330-9687
+  former_ids: []
+  publisher: American Public Health Association
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 68
+- id: S159894308
+  name: Geographical Analysis
+  issn_l: 0016-7363
+  issn:
+  - 0016-7363
+  - 1538-4632
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 67
+- id: S196734849
+  name: Scientific Reports
+  issn_l: 2045-2322
+  issn:
+  - 2045-2322
+  former_ids: []
+  publisher: Nature Portfolio
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 64
+- id: S2764874763
+  name: Travel Behaviour and Society
+  issn_l: 2214-367X
+  issn:
+  - 2214-367X
+  - 2214-3688
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 63
+- id: S4210191137
+  name: Buildings
+  issn_l: 2075-5309
+  issn:
+  - 2075-5309
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 62
+- id: S112590812
+  name: Journal of Transport and Land Use
+  issn_l: 1938-7849
+  issn:
+  - 1938-7849
+  former_ids: []
+  publisher: University of Minnesota
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 62
+- id: S35062419
+  name: Journal of Urban Design
+  issn_l: 1357-4809
+  issn:
+  - 1357-4809
+  - 1469-9664
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 59
+- id: S2738397068
+  name: Land
+  issn_l: 2073-445X
+  issn:
+  - 2073-445X
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 58
+- id: S4210217249
+  name: 'HERD: Health Environments Research & Design Journal'
+  issn_l: 1937-5867
+  issn:
+  - 1937-5867
+  - 2167-5112
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 54
+- id: S145410213
+  name: American Journal of Community Psychology
+  issn_l: 0091-0562
+  issn:
+  - 0091-0562
+  - 1573-2770
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 51
+- id: S92068807
+  name: Journal of Planning Literature
+  issn_l: 0885-4122
+  issn:
+  - 0885-4122
+  - 1552-6593
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 47
+- id: S2764685396
+  name: Journal of Transport & Health
+  issn_l: 2214-1405
+  issn:
+  - 2214-1405
+  - 2214-1413
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 46
+- id: S9692511
+  name: Frontiers in Psychology
+  issn_l: 1664-1078
+  issn:
+  - 1664-1078
+  former_ids: []
+  publisher: Frontiers Media
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 45
+- id: S8081180
+  name: Preventive Medicine
+  issn_l: 0091-7435
+  issn:
+  - 0091-7435
+  - 1096-0260
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 43
+- id: S153445956
+  name: Urban Geography
+  issn_l: 0272-3638
+  issn:
+  - 0272-3638
+  - 1938-2847
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 43
+- id: S182748528
+  name: International Journal of Behavioral Nutrition and Physical Activity
+  issn_l: 1479-5868
+  issn:
+  - 1479-5868
+  former_ids: []
+  publisher: BioMed Central
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 42
+- id: S200437886
+  name: BMC Public Health
+  issn_l: 1471-2458
+  issn:
+  - 1471-2458
+  former_ids: []
+  publisher: BioMed Central
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 38
+- id: S80485027
+  name: Land Use Policy
+  issn_l: 0264-8377
+  issn:
+  - 0264-8377
+  - 1873-5754
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 38
+- id: S4210170012
+  name: Frontiers of Architectural Research
+  issn_l: 2095-2635
+  issn:
+  - 2095-2635
+  - 2095-2643
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 36
+- id: S156988948
+  name: Journal of Epidemiology & Community Health
+  issn_l: 0141-7681
+  issn:
+  - 0141-7681
+  - 0142-467X
+  - 0143-005X
+  - 1470-2738
+  former_ids: []
+  publisher: BMJ
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 34
+- id: S4210205300
+  name: Journal of Urban Planning and Development
+  issn_l: 0733-9488
+  issn:
+  - 0733-9488
+  - 1943-5444
+  former_ids: []
+  publisher: American Society of Civil Engineers
+  from: operator_list
+  index: SSCI, SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 34
+- id: S67739838
+  name: The Professional Geographer
+  issn_l: 0033-0124
+  issn:
+  - 0033-0124
+  - 1467-9272
+  former_ids: []
+  publisher: Routledge
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 34
+- id: S193412822
+  name: Progress in Human Geography
+  issn_l: 0309-1325
+  issn:
+  - 0309-1325
+  - 1477-0288
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 33
+- id: S6814119
+  name: Tourism Management
+  issn_l: 0261-5177
+  issn:
+  - 0261-5177
+  - 1879-3193
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 33
+- id: S859791518
+  name: Transactions in GIS
+  issn_l: 1361-1682
+  issn:
+  - 1361-1682
+  - 1467-9671
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 33
+- id: S173943867
+  name: Environmental Research
+  issn_l: 0013-9351
+  issn:
+  - 0013-9351
+  - 1096-0953
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 32
+- id: S148874517
+  name: Facilities
+  issn_l: 0263-2772
+  issn:
+  - 0263-2772
+  - 1758-7131
+  former_ids: []
+  publisher: Emerald Publishing Limited
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 31
+- id: S123313652
+  name: GeoJournal
+  issn_l: 0343-2521
+  issn:
+  - 0343-2521
+  - 1572-9893
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 31
+- id: S144150890
+  name: Journal of Geographical Systems
+  issn_l: 1435-5930
+  issn:
+  - 1435-5930
+  - 1435-5949
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 31
+- id: S157620343
+  name: American Sociological Review
+  issn_l: 0003-1224
+  issn:
+  - 0003-1224
+  - 1939-8271
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 30
+- id: S50885219
+  name: Building Research & Information
+  issn_l: 0961-3218
+  issn:
+  - 0961-3218
+  - 1466-4321
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 30
+- id: S137773608
+  name: Nature
+  issn_l: 0028-0836
+  issn:
+  - 0028-0836
+  - 1476-4687
+  former_ids: []
+  publisher: Nature Portfolio
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 30
+- id: S62510030
+  name: International Journal of Sustainable Transportation
+  issn_l: 1556-8318
+  issn:
+  - 1556-8318
+  - 1556-8334
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 29
+- id: S122498148
+  name: Leisure Sciences
+  issn_l: 0149-0400
+  issn:
+  - 0149-0400
+  - 1521-0588
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 29
+- id: S10446503
+  name: Environmental Health Perspectives
+  issn_l: 0091-6765
+  issn:
+  - 0091-6765
+  - 1552-9924
+  former_ids: []
+  publisher: National Institute of Environmental Health Sciences
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 28
+- id: S169586356
+  name: Geoforum
+  issn_l: 0016-7185
+  issn:
+  - 0016-7185
+  - 1872-9398
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 28
+- id: S2764478331
+  name: Journal of Building Engineering
+  issn_l: 2352-7102
+  issn:
+  - 2352-7102
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 28
+- id: S64187185
+  name: Nature Communications
+  issn_l: 2041-1723
+  issn:
+  - 2041-1723
+  former_ids: []
+  publisher: Nature Portfolio
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 28
+- id: S122471516
+  name: American Journal of Sociology
+  issn_l: 0002-9602
+  issn:
+  - 0002-9602
+  - 1537-5390
+  former_ids: []
+  publisher: University of Chicago Press
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 27
+- id: S189706386
+  name: Cartography and Geographic Information Science
+  issn_l: 1523-0406
+  issn:
+  - 1523-0406
+  - 1545-0465
+  former_ids:
+  - S4210210174
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 27
+- id: S143381477
+  name: Environment International
+  issn_l: 0160-4120
+  issn:
+  - 0160-4120
+  - 1873-6750
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 27
+- id: S135539873
+  name: Public Opinion Quarterly
+  issn_l: 0033-362X
+  issn:
+  - 0033-362X
+  - 1537-5331
+  former_ids: []
+  publisher: Oxford University Press
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 27
+- id: S52340619
+  name: Journal of Urban Health
+  issn_l: 0028-7091
+  issn:
+  - 0028-7091
+  - 1099-3460
+  - 1468-2869
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 26
+- id: S59829311
+  name: 'Journal of Urbanism: International Research on Placemaking and Urban Sustainability'
+  issn_l: 1754-9183
+  issn:
+  - 1754-9183
+  - 1754-9175
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SCOPUS
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 26
+- id: S79909490
+  name: American Journal of Health Promotion
+  issn_l: 0890-1171
+  issn:
+  - 0890-1171
+  - 2168-6602
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 25
+- id: S85907422
+  name: Geographical Review
+  issn_l: 0016-7428
+  issn:
+  - 0016-7428
+  - 1931-0846
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 25
+- id: S24809831
+  name: Journal of Housing and the Built Environment
+  issn_l: 1566-4910
+  issn:
+  - 1566-4910
+  - 1573-7772
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 25
+- id: S101788309
+  name: Papers of the Regional Science Association
+  issn_l: 0486-2902
+  issn:
+  - 0486-2902
+  - 1056-8190
+  - 1435-5957
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 25
+- id: S69773766
+  name: URBAN DESIGN International
+  issn_l: 1357-5317
+  issn:
+  - 1357-5317
+  - 1468-4519
+  - 1468-5419
+  former_ids: []
+  publisher: Palgrave Macmillan
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 25
+- id: S38825547
+  name: Economic Geography
+  issn_l: 0013-0095
+  issn:
+  - 0013-0095
+  - 1944-8287
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 23
+- id: S175414165
+  name: European Planning Studies
+  issn_l: 0965-4313
+  issn:
+  - 0965-4313
+  - 1469-5944
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 23
+- id: S130252234
+  name: Transportation Science
+  issn_l: 0041-1655
+  issn:
+  - 0041-1655
+  - 1526-5447
+  former_ids: []
+  publisher: Institute for Operations Research and the Management Sciences
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 23
+- id: S2504380752
+  name: EPJ Data Science
+  issn_l: 2193-1127
+  issn:
+  - 2193-1127
+  former_ids: []
+  publisher: Springer Nature
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 22
+- id: S2595931848
+  name: Frontiers in Public Health
+  issn_l: 2296-2565
+  issn:
+  - 2296-2565
+  former_ids: []
+  publisher: Frontiers Media
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 22
+- id: S3880285
+  name: Science
+  issn_l: 0036-8075
+  issn:
+  - 0036-8075
+  - 0193-4511
+  - 1095-9203
+  former_ids: []
+  publisher: American Association for the Advancement of Science
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 22
+- id: S153850590
+  name: Building Simulation
+  issn_l: 1996-3599
+  issn:
+  - 1996-3599
+  - 1996-8744
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 21
+- id: S132076093
+  name: Planning Theory & Practice
+  issn_l: 1464-9357
+  issn:
+  - 1464-9357
+  - 1470-000X
+  former_ids: []
+  publisher: Routledge
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 21
+- id: S4210230100
+  name: Transportation Research Interdisciplinary Perspectives
+  issn_l: 2590-1982
+  issn:
+  - 2590-1982
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 21
+- id: S4210174142
+  name: Urban Science
+  issn_l: 2413-8851
+  issn:
+  - 2413-8851
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 21
+- id: S113591250
+  name: Annual Review of Public Health
+  issn_l: 0163-7525
+  issn:
+  - 0163-7525
+  - 1545-2093
+  former_ids: []
+  publisher: Annual Reviews
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 20
+- id: S36975478
+  name: Journal of Urban Technology
+  issn_l: 1063-0732
+  issn:
+  - 1063-0732
+  - 1466-1853
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 20
+- id: S134774064
+  name: Landscape Research
+  issn_l: 0142-6397
+  issn:
+  - 0142-6397
+  - 1469-9710
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 20
+- id: S153485742
+  name: Socio-Economic Planning Sciences
+  issn_l: 0038-0121
+  issn:
+  - 0038-0121
+  - 1873-6041
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 20
+- id: S61274580
+  name: Annual Review of Sociology
+  issn_l: 0360-0572
+  issn:
+  - 0360-0572
+  - 1545-2115
+  former_ids: []
+  publisher: Annual Reviews
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 19
+- id: S52853039
+  name: Housing Policy Debate
+  issn_l: 1051-1482
+  issn:
+  - 1051-1482
+  - 2152-050X
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 19
+- id: S4210206302
+  name: Humanities and Social Sciences Communications
+  issn_l: 2055-1045
+  issn:
+  - 2055-1045
+  - 2662-9992
+  former_ids: []
+  publisher: Palgrave Macmillan
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 19
+- id: S2764866340
+  name: Nature Human Behaviour
+  issn_l: 2397-3374
+  issn:
+  - 2397-3374
+  former_ids: []
+  publisher: Nature Portfolio
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 19
+- id: S47767497
+  name: Progress in Planning
+  issn_l: 0305-9006
+  issn:
+  - 0305-9006
+  - 1873-4510
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 19
+- id: S4210181853
+  name: Urban Planning
+  issn_l: 2183-7635
+  issn:
+  - 2183-7635
+  former_ids: []
+  publisher: Cogitatio
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 19
+- id: S59432305
+  name: Journal of Building Performance Simulation
+  issn_l: 1940-1493
+  issn:
+  - 1940-1493
+  - 1940-1507
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 18
+- id: S65528657
+  name: Journal of Regional Science
+  issn_l: 0022-4146
+  issn:
+  - 0022-4146
+  - 1467-9787
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 18
+- id: S158923391
+  name: Journal of Urban Affairs
+  issn_l: 0735-2166
+  issn:
+  - 0735-2166
+  - 1467-9906
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 18
+- id: S4210216941
+  name: Journal of Urban Mobility
+  issn_l: 2667-0917
+  issn:
+  - 2667-0917
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 18
+- id: S80684715
+  name: Networks and Spatial Economics
+  issn_l: 1566-113X
+  issn:
+  - 1566-113X
+  - 1572-9427
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 18
+- id: S23642417
+  name: Society & Natural Resources
+  issn_l: 0894-1920
+  issn:
+  - 0894-1920
+  - 1521-0723
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 18
+- id: S2764593084
+  name: Energy Research & Social Science
+  issn_l: 2214-6296
+  issn:
+  - 2214-6296
+  - 2214-6326
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 17
+- id: S144771191
+  name: IEEE Transactions on Intelligent Transportation Systems
+  issn_l: 1524-9050
+  issn:
+  - 1524-9050
+  - 1558-0016
+  former_ids: []
+  publisher: Institute of Electrical and Electronics Engineers
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 17
+- id: S25809236
+  name: Journal of Quantitative Criminology
+  issn_l: 0748-4518
+  issn:
+  - 0748-4518
+  - 1573-7799
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 17
+- id: S157485431
+  name: Journal of Travel Research
+  issn_l: 0047-2875
+  issn:
+  - 0047-2875
+  - 1552-6763
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 17
+- id: S161221444
+  name: City and Community
+  issn_l: 1535-6841
+  issn:
+  - 1535-6841
+  - 1540-6040
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 16
+- id: S92592804
+  name: Journal of Leisure Research
+  issn_l: 0022-2216
+  issn:
+  - 0022-2216
+  - 2159-6417
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 16
+- id: S81124448
+  name: Mobilities
+  issn_l: 1745-0101
+  issn:
+  - 1745-0101
+  - 1745-011X
+  former_ids: []
+  publisher: Routledge
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 16
+- id: S4121042
+  name: Spatial Cognition and Computation
+  issn_l: 1387-5868
+  issn:
+  - 1387-5868
+  - 1542-7633
+  - 1573-9252
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 16
+- id: S188336720
+  name: Accident Analysis & Prevention
+  issn_l: 0001-4575
+  issn:
+  - 0001-4575
+  - 1879-2057
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S80146597
+  name: American Psychologist
+  issn_l: 0003-066X
+  issn:
+  - 0003-066X
+  - 1935-990X
+  former_ids: []
+  publisher: American Psychological Association
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S30543418
+  name: Demography
+  issn_l: 0070-3370
+  issn:
+  - 0070-3370
+  - 1533-7790
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S113611870
+  name: Environmental Modelling & Software
+  issn_l: 1364-8152
+  issn:
+  - 1364-8152
+  - 1873-6726
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S84775595
+  name: IEEE Transactions on Visualization and Computer Graphics
+  issn_l: 1077-2626
+  issn:
+  - 1077-2626
+  - 1941-0506
+  - 2160-9306
+  former_ids: []
+  publisher: Institute of Electrical and Electronics Engineers
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S100777832
+  name: Journal of Asian Architecture and Building Engineering
+  issn_l: 1346-7581
+  issn:
+  - 1346-7581
+  - 1347-2852
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S44455300
+  name: Journal of Environmental Management
+  issn_l: 0301-4797
+  issn:
+  - 0301-4797
+  - 1095-8630
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S28036099
+  name: Journal of Rural Studies
+  issn_l: 0743-0167
+  issn:
+  - 0743-0167
+  - 1873-1392
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S147692640
+  name: Journal of Urban Economics
+  issn_l: 0094-1190
+  issn:
+  - 0094-1190
+  - 1095-9068
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S39263009
+  name: Research in Transportation Economics
+  issn_l: 0739-8859
+  issn:
+  - 0739-8859
+  - 1875-7979
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S9536269
+  name: Sociological Methods & Research
+  issn_l: 0049-1241
+  issn:
+  - 0049-1241
+  - 1552-8294
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S70779598
+  name: Transportation Letters
+  issn_l: 1942-7867
+  issn:
+  - 1942-7867
+  - 1942-7875
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S51141438
+  name: 'Transportation Research Part F: Traffic Psychology and Behaviour'
+  issn_l: 1369-8478
+  issn:
+  - 1369-8478
+  - 1873-5517
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI (varies by part)
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S32670438
+  name: Urban Affairs Review
+  issn_l: 1078-0874
+  issn:
+  - 1078-0874
+  - 1552-8332
+  former_ids:
+  - S4210179682
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 15
+- id: S2764993483
+  name: Ain Shams Engineering Journal
+  issn_l: 2090-4479
+  issn:
+  - 2090-4479
+  - 2090-4495
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S4210199948
+  name: Annals of GIS
+  issn_l: 1082-4006
+  issn:
+  - 1082-4006
+  - 1947-5683
+  - 1947-5691
+  - 2374-9318
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S140500131
+  name: Architectural Science Review
+  issn_l: 0003-8628
+  issn:
+  - 0003-8628
+  - 1758-9622
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: AHCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S2764739077
+  name: Case Studies on Transport Policy
+  issn_l: 2213-624X
+  issn:
+  - 2213-624X
+  - 2213-6258
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S67613863
+  name: Criminology
+  issn_l: 0011-1384
+  issn:
+  - 0011-1384
+  - 1745-9125
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S106956883
+  name: European Transport Research Review
+  issn_l: 1866-8887
+  issn:
+  - 1866-8887
+  - 1867-0717
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S131312518
+  name: Journal of Artificial Societies and Social Simulation
+  issn_l: 1460-7425
+  issn:
+  - 1460-7425
+  former_ids: []
+  publisher: University of Surrey
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S72553257
+  name: Journal of Community Psychology
+  issn_l: 0090-4392
+  issn:
+  - 0090-4392
+  - 1520-6629
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S92470662
+  name: Journal of Environmental Planning and Management
+  issn_l: 0964-0568
+  issn:
+  - 0964-0568
+  - 1360-0559
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S2755080209
+  name: Journal of Physical Activity and Health
+  issn_l: 1543-3080
+  issn:
+  - 1543-3080
+  - 1543-5474
+  former_ids: []
+  publisher: Human Kinetics
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S59780895
+  name: Planning Theory
+  issn_l: 1473-0952
+  issn:
+  - 1473-0952
+  - 1741-3052
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S29331042
+  name: Political Analysis
+  issn_l: 1047-1987
+  issn:
+  - 1047-1987
+  - 1476-4989
+  former_ids: []
+  publisher: Cambridge University Press
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S2607323502
+  name: Scientific Data
+  issn_l: 2052-4463
+  issn:
+  - 2052-4463
+  former_ids: []
+  publisher: Nature Portfolio
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S112952035
+  name: Social Indicators Research
+  issn_l: 0303-8300
+  issn:
+  - 0303-8300
+  - 1573-0921
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 14
+- id: S4789869
+  name: Contemporary Sociology A Journal of Reviews
+  issn_l: 0094-3061
+  issn:
+  - 0094-3061
+  - 1939-8638
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S4210219814
+  name: 'Environment and Planning D: Society and Space'
+  issn_l: 0263-7758
+  issn:
+  - 0263-7758
+  - 1472-3433
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S4210179989
+  name: International Journal of Applied Earth Observation and Geoinformation
+  issn_l: 0303-2434
+  issn:
+  - 0303-2434
+  - 1569-8432
+  - 1872-826X
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S4210183932
+  name: International Journal of Architectural Research Archnet-IJAR
+  issn_l: 1938-7806
+  issn:
+  - 1938-7806
+  - 2631-6862
+  former_ids: []
+  publisher: Emerald Publishing Limited
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S118082279
+  name: International Journal of Urban and Regional Research
+  issn_l: 0309-1317
+  issn:
+  - 0309-1317
+  - 1468-2427
+  former_ids: []
+  publisher: Wiley
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S82902237
+  name: Local Environment
+  issn_l: 1354-9839
+  issn:
+  - 1354-9839
+  - 1469-6711
+  former_ids: []
+  publisher: Routledge
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S43295729
+  name: Remote Sensing
+  issn_l: 2072-4292
+  issn:
+  - 2072-4292
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S68497187
+  name: Renewable and Sustainable Energy Reviews
+  issn_l: 1364-0321
+  issn:
+  - 1364-0321
+  - 1879-0690
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S4210184358
+  name: Smart Cities
+  issn_l: 2624-6511
+  issn:
+  - 2624-6511
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 13
+- id: S51885707
+  name: Annals of Tourism Research
+  issn_l: 0160-7383
+  issn:
+  - 0160-7383
+  - 1873-7722
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S12898181
+  name: BMC Health Services Research
+  issn_l: 1472-6963
+  issn:
+  - 1472-6963
+  former_ids: []
+  publisher: BioMed Central
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 12
+- id: S4210175573
+  name: Computational Urban Science
+  issn_l: 2730-6852
+  issn:
+  - 2730-6852
+  former_ids: []
+  publisher: Springer Nature
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S158780706
+  name: European journal of transport and infrastructure research
+  issn_l: 1567-7133
+  issn:
+  - 1567-7133
+  - 1567-7141
+  former_ids: []
+  publisher: TU Delft OPEN Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S70424273
+  name: Geography Compass
+  issn_l: 1749-8198
+  issn:
+  - 1749-8198
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S39476178
+  name: Housing Studies
+  issn_l: 0267-3037
+  issn:
+  - 0267-3037
+  - 1466-1810
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S199162493
+  name: International Journal of Digital Earth
+  issn_l: 1753-8947
+  issn:
+  - 1753-8947
+  - 1753-8955
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S4210217848
+  name: JAMA Network Open
+  issn_l: 2574-3805
+  issn:
+  - 2574-3805
+  former_ids: []
+  publisher: American Medical Association
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S2898527796
+  name: Journal of Urban Management
+  issn_l: 2226-5856
+  issn:
+  - 2226-5856
+  - 2589-0360
+  former_ids: []
+  publisher: Elsevier BV
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S53517189
+  name: Planning Practice and Research
+  issn_l: 0269-7459
+  issn:
+  - 0269-7459
+  - 1360-0583
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S175672440
+  name: Regional Studies
+  issn_l: 0034-3404
+  issn:
+  - 0034-3404
+  - 1360-0591
+  former_ids: []
+  publisher: Routledge
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S31976903
+  name: Transactions of the Institute of British Geographers
+  issn_l: 0020-2754
+  issn:
+  - 0020-2754
+  - 1475-5661
+  former_ids: []
+  publisher: Wiley
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S4210223291
+  name: npj Urban Sustainability
+  issn_l: 2661-8001
+  issn:
+  - 2661-8001
+  former_ids: []
+  publisher: Nature Portfolio
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 12
+- id: S139338987
+  name: Environmental Research Letters
+  issn_l: 1748-9326
+  issn:
+  - 1748-9326
+  former_ids: []
+  publisher: IOP Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S15470582
+  name: Epidemiology
+  issn_l: 1044-3983
+  issn:
+  - 1044-3983
+  - 1531-5487
+  former_ids: []
+  publisher: Lippincott Williams & Wilkins
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S2764671211
+  name: International Journal of Urban Sciences
+  issn_l: 1226-5934
+  issn:
+  - 1226-5934
+  - 2161-6779
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S85906241
+  name: Journal of Interior Design
+  issn_l: 0147-0418
+  issn:
+  - 0147-0418
+  - 1071-7641
+  - 1939-1668
+  former_ids: []
+  publisher: SAGE Publishing
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S4210178838
+  name: 'Journal of Transportation Engineering, Part A: Systems'
+  issn_l: 2473-2893
+  issn:
+  - 2473-2893
+  - 2473-2907
+  former_ids:
+  - S4210194109
+  publisher: American Society of Civil Engineers
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S169988927
+  name: Journal of the Operational Research Society
+  issn_l: 0160-5682
+  issn:
+  - 0160-5682
+  - 1476-9360
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S2475403985
+  name: Preventing Chronic Disease
+  issn_l: 1545-1151
+  issn:
+  - 1545-1151
+  former_ids: []
+  publisher: Centers for Disease Control and Prevention
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S4210177949
+  name: 'Transportmetrica A: Transport Science'
+  issn_l: 2324-9935
+  issn:
+  - 2324-9935
+  - 2324-9943
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 11
+- id: S13389975
+  name: International Journal of Epidemiology
+  issn_l: 0300-5771
+  issn:
+  - 0300-5771
+  - 1464-3685
+  former_ids: []
+  publisher: Oxford University Press
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 10
+- id: S126936603
+  name: International Regional Science Review
+  issn_l: 0160-0176
+  issn:
+  - 0160-0176
+  - 1552-6925
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 10
+- id: S29984966
+  name: Journal of Personality and Social Psychology
+  issn_l: 0022-3514
+  issn:
+  - 0022-3514
+  - 1939-1315
+  former_ids: []
+  publisher: American Psychological Association
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 10
+- id: S4210228084
+  name: Nature Computational Science
+  issn_l: 2662-8457
+  issn:
+  - 2662-8457
+  former_ids: []
+  publisher: Nature Portfolio
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 10
+- id: S2764672113
+  name: SSM - Population Health
+  issn_l: 2352-8273
+  issn:
+  - 2352-8273
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 10
+- id: S116072112
+  name: Tourism Geographies
+  issn_l: 1461-6688
+  issn:
+  - 1461-6688
+  - 1470-1340
+  former_ids: []
+  publisher: Taylor & Francis
+  from: review_corpus
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 10
+- id: S4210220597
+  name: Cities & Health
+  issn_l: 2374-8834
+  issn:
+  - 2374-8834
+  - 2374-8842
+  former_ids: []
+  publisher: Taylor & Francis
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 8
+- id: S2597036347
+  name: Frontiers in Built Environment
+  issn_l: 2297-3362
+  issn:
+  - 2297-3362
+  former_ids: []
+  publisher: Frontiers Media
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 8
+- id: S100141487
+  name: Growth and Change
+  issn_l: 0017-4815
+  issn:
+  - 0017-4815
+  - 1468-2257
+  former_ids: []
+  publisher: Wiley
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 8
+- id: S173339282
+  name: ISPRS Journal of Photogrammetry and Remote Sensing
+  issn_l: 0924-2716
+  issn:
+  - 0924-2716
+  - 1872-8235
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 8
+- id: S4390297069
+  name: Nature Cities
+  issn_l: 2731-9997
+  issn:
+  - 2731-9997
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 8
+- id: S107631327
+  name: Regional Science and Urban Economics
+  issn_l: 0166-0462
+  issn:
+  - 0166-0462
+  - 1879-2308
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 8
+- id: S4210197372
+  name: Wellbeing, Space and Society
+  issn_l: 2666-5581
+  issn:
+  - 2666-5581
+  former_ids: []
+  publisher: Elsevier BV
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 8
+- id: S4210204712
+  name: 'Environment and Planning C: Politics and Space'
+  issn_l: 2399-6544
+  issn:
+  - 2399-6544
+  - 2399-6552
+  former_ids:
+  - S5352200
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 6
+- id: S165666656
+  name: Sustainable Development
+  issn_l: 0968-0802
+  issn:
+  - 0968-0802
+  - 1099-1719
+  former_ids: []
+  publisher: Wiley
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 6
+- id: S4210235149
+  name: Frontiers in Sustainable Cities
+  issn_l: 2624-9634
+  issn:
+  - 2624-9634
+  former_ids: []
+  publisher: Frontiers Media
+  from: operator_decision
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: true
+  corpus_works: 5
+- id: S10201666
+  name: Health Education & Behavior
+  issn_l: 1090-1981
+  issn:
+  - 1090-1981
+  - 1552-6127
+  former_ids:
+  - S4210212820
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 5
+- id: S32664174
+  name: Planning Perspectives
+  issn_l: 0266-5433
+  issn:
+  - 0266-5433
+  - 1466-4518
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI, AHCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 5
+- id: S71324801
+  name: Forests
+  issn_l: 1999-4907
+  issn:
+  - 1999-4907
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 4
+- id: S53056352
+  name: Open House International
+  issn_l: 0168-2601
+  issn:
+  - 0168-2601
+  - 2633-9838
+  former_ids: []
+  publisher: Emerald Publishing Limited
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 4
+- id: S39307421
+  name: Technological Forecasting and Social Change
+  issn_l: 0040-1625
+  issn:
+  - 0040-1625
+  - 1873-5509
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 4
+- id: S4210179043
+  name: Discover Sustainability
+  issn_l: 2662-9984
+  issn:
+  - 2662-9984
+  former_ids: []
+  publisher: Springer Nature
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 3
+- id: S110451752
+  name: Environmental Health and Preventive Medicine
+  issn_l: 1342-078X
+  issn:
+  - 1342-078X
+  - 1347-4715
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 3
+- id: S13479253
+  name: Environmental Science & Technology
+  issn_l: 0013-936X
+  issn:
+  - 0013-936X
+  - 1520-5851
+  former_ids: []
+  publisher: American Chemical Society
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 3
+- id: S98349058
+  name: Spatial and Spatio-temporal Epidemiology
+  issn_l: 1877-5845
+  issn:
+  - 1877-5845
+  - 1877-5853
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 3
+- id: S5407042847
+  name: Discover Cities
+  issn_l: 3004-8311
+  issn:
+  - 3004-8311
+  former_ids: []
+  publisher: Springer Science+Business Media
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 2
+- id: S155125020
+  name: Health Policy and Planning
+  issn_l: 0268-1080
+  issn:
+  - 0268-1080
+  - 1460-2237
+  former_ids: []
+  publisher: Oxford University Press
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 2
+- id: S2765024721
+  name: TeMA
+  issn_l: 1970-9870
+  issn:
+  - 1970-9870
+  - 1970-9889
+  former_ids: []
+  publisher: University of Naples Federico II
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 2
+- id: S141734234
+  name: Transport
+  issn_l: 1648-3480
+  issn:
+  - 1648-3480
+  - 1648-4142
+  former_ids: []
+  publisher: Vilnius Gediminas Technical University
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 2
+- id: S4210239238
+  name: City and Environment Interactions
+  issn_l: 2590-2520
+  issn:
+  - 2590-2520
+  former_ids: []
+  publisher: Elsevier BV
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S126499095
+  name: European Urban and Regional Studies
+  issn_l: 0969-7764
+  issn:
+  - 0969-7764
+  - 1461-7145
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S130778407
+  name: International Journal of Environmental Health Research
+  issn_l: 0960-3123
+  issn:
+  - 0960-3123
+  - 1369-1619
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S4210233941
+  name: International Journal of Housing Policy
+  issn_l: 1461-6718
+  issn:
+  - 1461-6718
+  - 1473-3269
+  - 1949-1247
+  - 1949-1255
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S20798355
+  name: Journal of Environmental Policy & Planning
+  issn_l: 1522-7200
+  issn:
+  - 1522-7200
+  - 1523-908X
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S146663148
+  name: Journal of Public Health Management and Practice
+  issn_l: 1078-4659
+  issn:
+  - 1078-4659
+  - 1550-5022
+  former_ids: []
+  publisher: Lippincott Williams & Wilkins
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S2738126797
+  name: Transport Problems
+  issn_l: 1896-0596
+  issn:
+  - 1896-0596
+  - 2300-861X
+  former_ids: []
+  publisher: Silesian University of Technology
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 1
+- id: S113313948
+  name: Advances in Space Research
+  issn_l: 0273-1177
+  issn:
+  - 0273-1177
+  - 1879-1948
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S4210182026
+  name: Architecture
+  issn_l: 2673-8945
+  issn:
+  - 2673-8945
+  former_ids: []
+  publisher: Multidisciplinary Digital Publishing Institute
+  from: recent_papers
+  index: null
+  index_source: none
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S2764539601
+  name: Archives of Public Health
+  issn_l: 0778-7367
+  issn:
+  - 0778-7367
+  - 2049-3258
+  former_ids: []
+  publisher: BioMed Central
+  from: operator_list
+  index: SSCI, SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S4210188408
+  name: Digital Health
+  issn_l: 2055-2076
+  issn:
+  - 2055-2076
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S176903982
+  name: Health Promotion Practice
+  issn_l: 1524-8399
+  issn:
+  - 1524-8399
+  - 1552-6372
+  former_ids: []
+  publisher: SAGE Publishing
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S77368557
+  name: Health and Quality of Life Outcomes
+  issn_l: 1477-7525
+  issn:
+  - 1477-7525
+  former_ids: []
+  publisher: BioMed Central
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S2737742028
+  name: International Journal of Preventive Medicine
+  issn_l: 2008-7802
+  issn:
+  - 2008-7802
+  - 2008-8213
+  former_ids: []
+  publisher: Medknow
+  from: operator_list
+  index: ESCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S4210232579
+  name: Internet Interventions
+  issn_l: 2214-7829
+  issn:
+  - 2214-7829
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S52721111
+  name: Journal of Real Estate Research
+  issn_l: 0896-5803
+  issn:
+  - 0896-5803
+  - 2691-1175
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S2898245483
+  name: One Health
+  issn_l: 2352-7714
+  issn:
+  - 2352-7714
+  former_ids: []
+  publisher: Elsevier BV
+  from: operator_list
+  index: SCIE
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S107551278
+  name: The International Journal of Health Planning and Management
+  issn_l: 0749-6753
+  issn:
+  - 0749-6753
+  - 1099-1751
+  former_ids: []
+  publisher: Wiley
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S129906632
+  name: The Social Science Journal
+  issn_l: 0362-3319
+  issn:
+  - 0362-3319
+  - 1873-5355
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+- id: S196493665
+  name: Traffic Injury Prevention
+  issn_l: 1538-9588
+  issn:
+  - 1538-9588
+  - 1538-957X
+  former_ids: []
+  publisher: Taylor & Francis
+  from: operator_list
+  index: SCIE, SSCI
+  index_source: jcr_notion
+  wos_index: null
+  megajournal: false
+  corpus_works: 0
+judged_out:
+- id: S96305778
+  name: 'Transportation Research Part B: Methodological'
+  from: operator_list
+- id: S173966628
+  name: 'Transportation Research Part E: Logistics and Transportation Review'
+  from: operator_list
+- id: S2737215817
+  name: ISPRS Archives (International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences)
+  from: operator_list
+- id: S153642237
+  name: Journal of Architectural and Planning Research
+  from: operator_list
+- id: S125754415
+  name: Proceedings of the National Academy of Sciences
+  from: review_corpus
+- id: S103321696
+  name: European Journal of Operational Research
+  from: review_corpus
+- id: S24688465
+  name: 'Physica A: Statistical Mechanics and its Applications'
+  from: review_corpus
+- id: S172073041
+  name: Automation in Construction
+  from: review_corpus
+- id: S170967050
+  name: American Journal of Epidemiology
+  from: review_corpus
+- id: S123149298
+  name: Safety Science
+  from: review_corpus
+- id: S86852077
+  name: The Science of The Total Environment
+  from: review_corpus
+- id: S109565702
+  name: Applied Energy
+  from: review_corpus
+- id: S2764375719
+  name: Choice Reviews Online
+  from: review_corpus
+- id: S168863142
+  name: Journal of Social Issues
+  from: review_corpus
+- id: S2764830010
+  name: International Journal of Disaster Risk Reduction
+  from: review_corpus
+- id: S129150467
+  name: Journal of The Royal Society Interface
+  from: review_corpus
+- id: S194154261
+  name: Ecological Indicators
+  from: review_corpus
+- id: S58516903
+  name: Journal of Cleaner Production
+  from: review_corpus
+- id: S4210235286
+  name: Physical review. E
+  from: review_corpus
+- id: S167854760
+  name: Journal of Sustainable Tourism
+  from: review_corpus
+- id: S2764388848
+  name: Ecosystem Services
+  from: review_corpus
+- id: S198098182
+  name: Energies
+  from: review_corpus
+- id: S160215590
+  name: Fire Safety Journal
+  from: review_corpus
+- id: S115427279
+  name: Public Health Nutrition
+  from: review_corpus
+- id: S136211407
+  name: Ecological Economics
+  from: review_corpus
+- id: S167074060
+  name: Tijdschrift voor Economische en Sociale Geografie
+  from: review_corpus
+- id: S125775545
+  name: Operations Research
+  from: review_corpus
+- id: S14981607
+  name: 'Geografiska Annaler: Series B, Human Geography'
+  from: review_corpus
+- id: S132049688
+  name: Obesity Reviews
+  from: review_corpus
+- id: S167943036
+  name: 'Journal of Statistical Mechanics: Theory and Experiment'
+  from: review_corpus
+- id: S173256270
+  name: Computers & Operations Research
+  from: review_corpus
+- id: S30806240
+  name: Cartographica The International Journal for Geographic Information and Geovisualization
+  from: review_corpus
+- id: S14544163
+  name: Medicine & Science in Sports & Exercise
+  from: review_corpus

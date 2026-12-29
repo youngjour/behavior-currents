@@ -36,6 +36,8 @@ OUT = ROOT / "runs" / "journal_whitelist"
 LIST = ROOT / "vocab" / "sources" / "journals.notion_list.md"
 CORPUS = ROOT / "vocab" / "sources" / "journals.review_corpus.yaml"
 ALIASES = ROOT / "vocab" / "sources" / "venue_aliases.yaml"
+WHITELIST = ROOT / "vocab" / "sources" / "journals.whitelist.yaml"
+LABELS = ROOT / "runs" / "labels" / "journal_whitelist.jsonl"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -493,10 +495,104 @@ def page() -> None:
     print("open", OUT / "judge.html")
 
 
+def verdicts() -> tuple[list[dict], dict[str, dict]]:
+    """The rows as they were shown, and the operator's answer to each."""
+    entries = json.loads((OUT / "candidates.json").read_text(encoding="utf-8"))
+    given = json.loads((OUT / "journal-whitelist.json").read_text(encoding="utf-8"))
+    shown = [[e["id"], [t["id"] for t in e["titles"]]] for e in entries]
+    if given["sample"] != measured.digest(json.dumps(shown))[:12]:
+        sys.exit("the answers belong to another page")
+    if set(given["rows"]) != {e["id"] for e in entries}:
+        sys.exit("some rows have no answer")
+    return entries, given["rows"]
+
+
+def build() -> None:
+    """Write the whitelist and the record of the judgement. Asks nothing."""
+    papers6.OUT = OUT
+    entries, given = verdicts()
+    _, facts = candidates()
+    works, listed = corpus_journals(), titles(rows(LIST.read_text(encoding="utf-8")))
+    ids = listed_ids()
+    kept: dict[str, dict] = {}
+    for t in listed:
+        i = ids[t["title"]]
+        if given.get(i, {}).get("verdict") != "out":
+            kept[i] = {"from": "operator_list", "index": t["index"], "index_source": "jcr_notion"}
+    for i, *_ in facts["mega"]:
+        kept.setdefault(i, {"from": "operator_decision", "index": None, "index_source": "none"})
+    for e in entries:
+        if not e["settle"] and given[e["id"]]["verdict"] == "in":
+            kept[e["id"]] = {"from": "review_corpus" if "a" in e["from"] else "recent_papers",
+                             "index": None, "index_source": "none"}
+    about = sources(list(kept))
+    journals = [{
+        "id": i, "name": about[i]["display_name"], "issn_l": about[i]["issn_l"], "issn": about[i]["issn"],
+        "former_ids": sorted(old for old, new in FORMER.items() if new == i),
+        "publisher": about[i]["host_organization_name"], **k, "wos_index": None,
+        "megajournal": is_mega(about[i]), "corpus_works": works.get(i, {"works": 0})["works"],
+    } for i, k in kept.items()]
+    journals.sort(key=lambda j: (-j["corpus_works"], j["name"]))
+    out = [{"id": e["id"], "name": e["name"], "from": "operator_list" if e["settle"] else
+            "review_corpus" if "a" in e["from"] else "recent_papers"}
+           for e in entries if given[e["id"]]["verdict"] == "out"]
+    head = ("# Journals this service reads (issue #18). Written by `scripts/journal_whitelist.py build`.\n"
+            "# The quality test is the operator's judgement of each journal. No indexing standard was\n"
+            "# applied. `index` is what the operator's own list says (jcr_notion); for journals added to\n"
+            "# it nothing was checked (none). `wos_index` stays empty until it can be read from the source.\n"
+            "# A paper also has to pass the scope gate. Nothing in the pipeline reads this file yet.\n")
+    WHITELIST.write_text(head + yaml.safe_dump({"journals": journals, "judged_out": out}, sort_keys=False,
+                                               allow_unicode=True, width=120), encoding="utf-8", newline="\n")
+    with LABELS.open("w", encoding="utf-8", newline="\n") as f:
+        for e in entries:
+            g = given[e["id"]]
+            f.write(json.dumps({"openalex_source": e["id"], "name": e["name"], "verdict": g["verdict"],
+                                "at": g["at"], "seconds": g["seconds"], "seconds_wall": g["seconds_wall"]},
+                               ensure_ascii=False, sort_keys=True) + "\n")
+    print(len(journals), "journals", dict(Counter(j["from"] for j in journals)), "| judged out", len(out),
+          "| megajournals", sum(j["megajournal"] for j in journals))
+
+
+def whitelist() -> list[dict]:
+    return yaml.safe_load(WHITELIST.read_text(encoding="utf-8"))["journals"]
+
+
+def ask_all(at_most: int) -> None:
+    """Every paper of 26 weeks in a journal of the whitelist or of the operator's
+    own list, put to the gate. Answers already given come from the cache."""
+    papers6.OUT = measured.OUT = OUT
+    llm.UsageState = measured.Usage
+    keep = {j["id"] for j in whitelist()} | set(listed_ids().values())
+    ids = sorted({w for w, _, s in frame()["recent"] if current(s) in keep})
+    found = issue13.records(ids)
+    texts = {}
+    for n, (i, w) in enumerate(found.items()):  # Crossref is asked one at a time
+        texts[i] = issue13.readable_text(w)
+        if n % 500 == 0:
+            print("read", n, "of", len(found), flush=True)
+    asked = [i for i in ids if texts.get(i)]
+    # The operator allowed this one run to go past the cumulative call cap. The
+    # configuration keeps its value, and the cap on spend stays as it is.
+    client = llm.LLMClient(task="scope_gate", max_calls_this_run=at_most, max_calls_total=at_most)
+    print(f"{len(keep)} journals, {len(ids)} papers, {len(asked)} with an abstract", flush=True)
+    title = {i: clean_text(found[i].get("title")) or "(untitled)" for i in found}
+    with ThreadPoolExecutor(measured.AT_ONCE) as pool:
+        answers = dict(zip(asked, pool.map(lambda i: gate.ask(title[i], texts[i], i, client)[0], asked)))
+    (OUT / "all.json").write_text(json.dumps({
+        "prompt_version": client.prompt_version, "model": client.model,
+        "papers": {i: {"title": title.get(i), "abstract": bool(texts.get(i)), "answered": answers.get(i) is not None,
+                       "in": bool(answers.get(i) and answers[i]["a"] and answers[i]["b"])} for i in ids},
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("no record", len(ids) - len(found), "| unusable answers", sum(a is None for a in answers.values()))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("step", choices=["match", "count", "gate", "page"])
-    {"match": match, "count": count, "gate": ask_gate, "page": page}[parser.parse_args().step]()
+    parser.add_argument("step", choices=["match", "count", "gate", "page", "build", "all"])
+    parser.add_argument("--at-most", type=int, default=2500, help="cumulative calls `all` may reach")
+    args = parser.parse_args()
+    {"match": match, "count": count, "gate": ask_gate, "page": page, "build": build,
+     "all": lambda: ask_all(args.at_most)}[args.step]()
 
 
 if __name__ == "__main__":
