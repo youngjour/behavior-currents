@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import subprocess
 import sys
@@ -112,3 +113,23 @@ def test_the_page_loads_nothing_and_its_output_is_ignored():
     assert "default-src 'none'" in html and "http://" not in html and "https://" not in html
     done = subprocess.run(["git", "check-ignore", "-q", "runs/journal_whitelist/judge.html"], cwd=ROOT)
     assert done.returncode == 0
+
+
+def test_the_whitelist_is_the_operators_list_and_verdicts_and_nothing_else():
+    labels = [json.loads(line) for line in jw.LABELS.read_text(encoding="utf-8").splitlines()]
+    said = {x["openalex_source"]: x["verdict"] for x in labels}
+    journals = jw.whitelist()
+    ids = {j["id"] for j in journals}
+    assert len(ids) == len(journals)
+    assert {i for i, v in said.items() if v == "in"} <= ids
+    assert not {i for i, v in said.items() if v == "out"} & ids
+    # What was not put to the operator was on the list or decided by name.
+    assert {j["from"] for j in journals if j["id"] not in said} == {"operator_list", "operator_decision"}
+    assert not ids & set(jw.FORMER)
+
+
+def test_no_entry_claims_an_index_nobody_checked():
+    for j in jw.whitelist():
+        assert j["wos_index"] is None
+        assert (j["index_source"] == "jcr_notion") == (j["from"] == "operator_list")
+        assert (j["index"] is None) == (j["index_source"] == "none")
